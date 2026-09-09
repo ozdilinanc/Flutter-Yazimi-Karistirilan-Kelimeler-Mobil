@@ -2,7 +2,9 @@
   {
     "id": "w1",
     "correct": "Yalnız",
-    "wrong_variants": ["Yanlız"],
+    "wrong_variants": [
+      "Yanlız"
+    ],
     "category": "Günlük Yaşam",
     "meaning": "Yanında başkaları bulunmayan, tek başına olan.",
     "example_sentence": "Akşamları evde yalnız kalıp kitap okumayı çok seviyorum.",
@@ -11,7 +13,10 @@
   {
     "id": "w2",
     "correct": "Yanlış",
-    "wrong_variants": ["Yalnış", "Yalınş"],
+    "wrong_variants": [
+      "Yalnış",
+      "Yalınş"
+    ],
     "category": "Günlük Yaşam",
     "meaning": "Bir kurala, gerçeğe veya ilkeye uymayan, hatalı.",
     "example_sentence": "Sınavda heyecandan iki soruyu yanlış işaretlemişim.",
@@ -20,7 +25,10 @@
   {
     "id": "w3",
     "correct": "Herkes",
-    "wrong_variants": ["Herkez"],
+    "wrong_variants": [
+      "Herkez",
+      "Herkeş"
+    ],
     "category": "Günlük Yaşam",
     "meaning": "İnsanların bütünü, hepsi.",
     "example_sentence": "Toplantıya herkes tam vaktinde katıldı.",
@@ -29,7 +37,11 @@
   {
     "id": "w4",
     "correct": "Sürpriz",
-    "wrong_variants": ["Süpriz", "Surpriz"],
+    "wrong_variants": [
+      "Süpriz",
+      "Surpriz",
+      "Süprüz"
+    ],
     "category": "Yabancı Kökenli",
     "meaning": "Beklenmeyen, insanı şaşırtan olay veya hediye.",
     "example_sentence": "Doğum günüm için harika bir sürpriz parti hazırlamışlar.",
@@ -38,7 +50,9 @@
   {
     "id": "w5",
     "correct": "Orijinal",
-    "wrong_variants": ["Orjinal"],
+    "wrong_variants": [
+      "Orjinal"
+    ],
     "category": "Yabancı Kökenli",
     "meaning": "Özgün, taklit olmayan, ilk biçimine uygun.",
     "example_sentence": "Müzede tablonun orijinal halini yakından inceledik.",
@@ -47,7 +61,9 @@
   {
     "id": "w6",
     "correct": "Dinozor",
-    "wrong_variants": ["Dinazor"],
+    "wrong_variants": [
+      "Dinazor"
+    ],
     "category": "Bilim & Doğa",
     "meaning": "Mezozoik Çağ'da yaşamış dev sürüngen.",
     "example_sentence": "Çocuklar müzedeki dev dinozor iskeletine hayran kaldı.",
@@ -56,7 +72,10 @@
   {
     "id": "w7",
     "correct": "Şoför",
-    "wrong_variants": ["Şöför", "Şofor"],
+    "wrong_variants": [
+      "Şöför",
+      "Şofor"
+    ],
     "category": "Meslekler",
     "meaning": "Sürücü, mesleği motorlu kara taşıtı kullanmak olan kimse.",
     "example_sentence": "Otobüs şoförü dikkatli bir şekilde durağa yanaştı.",
@@ -65,7 +84,10 @@
   {
     "id": "w8",
     "correct": "Kravat",
-    "wrong_variants": ["Kıravat"],
+    "wrong_variants": [
+      "Kıravat",
+      "Gravat"
+    ],
     "category": "Giyim & Moda",
     "meaning": "Gömlek yakası altına takılan bağ.",
     "example_sentence": "Resmi tören için koyu mavi bir kravat seçti.",
@@ -74,7 +96,9 @@
   {
     "id": "w9",
     "correct": "Tıraş",
-    "wrong_variants": ["Traş"],
+    "wrong_variants": [
+      "Traş"
+    ],
     "category": "Günlük Yaşam",
     "meaning": "Sakal, bıyık veya saçı kesme işi.",
     "example_sentence": "Sabah işe gitmeden önce berbere uğrayıp tıraş oldu.",
@@ -83,7 +107,9 @@
   {
     "id": "w10",
     "correct": "Kirpik",
-    "wrong_variants": ["Kiprik"],
+    "wrong_variants": [
+      "Kiprik"
+    ],
     "category": "Biyoloji & Vücut",
     "meaning": "Göz kapağının kenarındaki kıllar.",
     "example_sentence": "Ağlayınca uzun kirpikleri birbirine yapışmıştı.",
@@ -92,7 +118,9 @@
   {
     "id": "w11",
     "correct": "Kibrit",
-    "wrong_variants": ["Kirbit"],
+    "wrong_variants": [
+      "Kirbit"
+    ],
     "category": "Günlük Yaşam",
     "meaning": "Ucu yanıcı eczalı küçük çöp.",
     "example_sentence": "Sobayı yakmak için kutudan bir kibrit çıkardı.",
@@ -101,7 +129,14 @@
   {
     "id": "w12",
     "correct": "Egzoz",
-    "wrong_variants": ["Egzost", "Eksoz", "Ekzoz", "Egzos"],
+    "wrong_variants": [
+      "Egzost",
+      "Eksoz",
+      "Ekzoz",
+      "Egzos",
+      "Egsoz",
+      "Eksozt"
+    ],
     "category": "Teknoloji & Araç",
     "meaning": "İçten yanmalı motorlarda yanmış gazın dışarı atıldığı boru veya düzenek.",
     "example_sentence": "Arabanın egzoz muayenesi bu ay yenilenmeli.",
@@ -110,7 +145,9 @@
   {
     "id": "w13",
     "correct": "Karnabahar",
-    "wrong_variants": ["Karnıbahar"],
+    "wrong_variants": [
+      "Karnıbahar"
+    ],
     "category": "Yiyecek & İçecek",
     "meaning": "Turpgillerden, çiçekleri etli ve beyaz bir sebze.",
     "example_sentence": "Fırında beşamel soslu karnabahar yemeği yaptı.",
@@ -119,7 +156,9 @@
   {
     "id": "w14",
     "correct": "Komodin",
-    "wrong_variants": ["Komidin"],
+    "wrong_variants": [
+      "Komidin"
+    ],
     "category": "Ev & Eşya",
     "meaning": "Yatak ucuna veya yanına konulan çekmeceli küçük dolap.",
     "example_sentence": "Gece lambasını yatağın yanındaki komodinin üzerine koydu.",
@@ -128,7 +167,9 @@
   {
     "id": "w15",
     "correct": "Doküman",
-    "wrong_variants": ["Döküman"],
+    "wrong_variants": [
+      "Döküman"
+    ],
     "category": "Eğitim & İş",
     "meaning": "Belge, evrak, vesika.",
     "example_sentence": "Projeye ait tüm teknik dokümanları e-posta ile paylaştı.",
@@ -137,7 +178,9 @@
   {
     "id": "w16",
     "correct": "Espri",
-    "wrong_variants": ["Espiri"],
+    "wrong_variants": [
+      "Espiri"
+    ],
     "category": "Sosyal Yaşam",
     "meaning": "İnce, nükteli ve güldürücü söz.",
     "example_sentence": "Yaptığı ince espri salondaki herkesi kahkahaya boğdu.",
@@ -146,7 +189,10 @@
   {
     "id": "w17",
     "correct": "İllüzyon",
-    "wrong_variants": ["İlüzyon"],
+    "wrong_variants": [
+      "İlüzyon",
+      "İlizyon"
+    ],
     "category": "Sanat & Gösteri",
     "meaning": "Yanılsama, gözbağcılık.",
     "example_sentence": "Sihirbazın yaptığı illüzyon gösterisi nefes kesti.",
@@ -155,7 +201,9 @@
   {
     "id": "w18",
     "correct": "Mütevazı",
-    "wrong_variants": ["Mütevazi"],
+    "wrong_variants": [
+      "Mütevazi"
+    ],
     "category": "Kişilik & Duygu",
     "meaning": "Alçakgönüllü, gösterişsiz.",
     "example_sentence": "Çok başarılı bir cerrah olmasına rağmen son derece mütevazı biriydi.",
@@ -164,7 +212,9 @@
   {
     "id": "w19",
     "correct": "Sarımsak",
-    "wrong_variants": ["Sarmısak"],
+    "wrong_variants": [
+      "Sarmısak"
+    ],
     "category": "Yiyecek & İçecek",
     "meaning": "Zambakgillerden, kokulu ve keskin lezzetli dişli kök sebze.",
     "example_sentence": "Yoğurdun içine iki diş sarımsak ezerek ekledi.",
@@ -173,7 +223,10 @@
   {
     "id": "w20",
     "correct": "Şalter",
-    "wrong_variants": ["Şartel"],
+    "wrong_variants": [
+      "Şartel",
+      "Şarter"
+    ],
     "category": "Teknoloji & Araç",
     "meaning": "Elektrik akımını açıp kapamaya yarayan anahtar.",
     "example_sentence": "Aşırı yüklenmeden dolayı evin ana şalteri attı.",
@@ -182,7 +235,10 @@
   {
     "id": "w21",
     "correct": "Menajer",
-    "wrong_variants": ["Menejer"],
+    "wrong_variants": [
+      "Menejer",
+      "Menecer"
+    ],
     "category": "Meslekler",
     "meaning": "Bir sporcunun veya sanatçının mesleki işlerini yöneten kimse.",
     "example_sentence": "Genç futbolcunun menajeri transfer görüşmelerine başladı.",
@@ -191,7 +247,9 @@
   {
     "id": "w22",
     "correct": "Aferin",
-    "wrong_variants": ["Aferim"],
+    "wrong_variants": [
+      "Aferim"
+    ],
     "category": "Sosyal Yaşam",
     "meaning": "Övgü, takdir ve alkış bildiren ünlem.",
     "example_sentence": "Sınavı birincilikle bitiren öğrencisine 'Aferin!' dedi.",
@@ -200,7 +258,11 @@
   {
     "id": "w23",
     "correct": "Alüminyum",
-    "wrong_variants": ["Alimünyum", "Alüminyüm"],
+    "wrong_variants": [
+      "Alimünyum",
+      "Alüminyüm",
+      "Aliminyum"
+    ],
     "category": "Bilim & Doğa",
     "meaning": "Gümüş beyazlığında, hafif ve kolay işlenir bir metal elementi.",
     "example_sentence": "Pencerelerde ısı yalıtımlı alüminyum doğrama tercih edildi.",
@@ -209,7 +271,9 @@
   {
     "id": "w24",
     "correct": "Antrenman",
-    "wrong_variants": ["Antreman"],
+    "wrong_variants": [
+      "Antreman"
+    ],
     "category": "Spor",
     "meaning": "Bir spor dalında veya işte hazırlık çalışması, idman.",
     "example_sentence": "Milli takım yarınki maç öncesi son antrenmanını tamamladı.",
@@ -218,7 +282,9 @@
   {
     "id": "w25",
     "correct": "Erozyon",
-    "wrong_variants": ["Erezyon"],
+    "wrong_variants": [
+      "Erezyon"
+    ],
     "category": "Bilim & Doğa",
     "meaning": "Yer kabuğunu oluşturan kayaların su, rüzgâr etkisiyle aşınması.",
     "example_sentence": "Ağaçlandırma çalışmaları bölgedeki erozyon tehlikesini azalttı.",
@@ -227,7 +293,9 @@
   {
     "id": "w26",
     "correct": "Flüt",
-    "wrong_variants": ["Fülüt"],
+    "wrong_variants": [
+      "Fülüt"
+    ],
     "category": "Sanat & Gösteri",
     "meaning": "Üflemeli bir çalgı türü.",
     "example_sentence": "Müzik dersinde flüt ile İstiklal Marşı'nı çaldık.",
@@ -236,7 +304,9 @@
   {
     "id": "w27",
     "correct": "İnisiyatif",
-    "wrong_variants": ["İnsiyatif"],
+    "wrong_variants": [
+      "İnsiyatif"
+    ],
     "category": "Akademik & Resmi",
     "meaning": "Gerekli kararları kendiliğinden alabilme yeteneği veya öncelik.",
     "example_sentence": "Kriz anında inisiyatif alarak doğru adımları attı.",
@@ -245,7 +315,9 @@
   {
     "id": "w28",
     "correct": "Konservatuvar",
-    "wrong_variants": ["Konservatuar"],
+    "wrong_variants": [
+      "Konservatuar"
+    ],
     "category": "Eğitim & Sanat",
     "meaning": "Müzik, tiyatro ve opera sanatçılarının yetiştirildiği yüksekokul.",
     "example_sentence": "Yetenek sınavlarını kazanıp konservatuvar piyano bölümüne girdi.",
@@ -254,7 +326,11 @@
   {
     "id": "w29",
     "correct": "Laboratuvar",
-    "wrong_variants": ["Laboratuar"],
+    "wrong_variants": [
+      "Laboratuar",
+      "Labaratuar",
+      "Labaratuvar"
+    ],
     "category": "Bilim & Eğitim",
     "meaning": "Deney, tahlil ve araştırmaların yapıldığı özel donanımlı yer.",
     "example_sentence": "Kimya dersi deneylerini fen laboratuvarında yaptık.",
@@ -263,7 +339,9 @@
   {
     "id": "w30",
     "correct": "Kılavuz",
-    "wrong_variants": ["Klavuz"],
+    "wrong_variants": [
+      "Klavuz"
+    ],
     "category": "Eğitim & Bilgi",
     "meaning": "Yol gösteren, rehber; kullanım talimatı içeren kitapçık.",
     "example_sentence": "Cihazı kurmadan önce kullanım kılavuzunu dikkatlice okuyun.",
@@ -272,7 +350,9 @@
   {
     "id": "w31",
     "correct": "Mahvolmak",
-    "wrong_variants": ["Mahfolmak"],
+    "wrong_variants": [
+      "Mahfolmak"
+    ],
     "category": "Duygu & Durum",
     "meaning": "Yok olmak, perişan duruma gelmek.",
     "example_sentence": "Yağan şiddetli dolu yüzünden tüm ekinler mahvoldu.",
@@ -281,7 +361,9 @@
   {
     "id": "w32",
     "correct": "Muhatap",
-    "wrong_variants": ["Muhattap"],
+    "wrong_variants": [
+      "Muhattap"
+    ],
     "category": "Sosyal & Resmi",
     "meaning": "Kendisine hitap edilen kimse, söz yöneltilen kişi.",
     "example_sentence": "Şikayetimi iletebilmek için yetkili bir muhatap arıyorum.",
@@ -290,7 +372,9 @@
   {
     "id": "w33",
     "correct": "Müstahak",
-    "wrong_variants": ["Müstehak"],
+    "wrong_variants": [
+      "Müstehak"
+    ],
     "category": "Deyim & Günlük",
     "meaning": "Kazanılmış, hak edilmiş (genellikle olumsuz durumlar için).",
     "example_sentence": "Verilen tavsiyeleri dinlemediği için başına gelenler ona müstahak.",
@@ -299,7 +383,12 @@
   {
     "id": "w34",
     "correct": "Poğaça",
-    "wrong_variants": ["Poça", "Pohça", "Poaça"],
+    "wrong_variants": [
+      "Poça",
+      "Pohça",
+      "Poaça",
+      "Boğça"
+    ],
     "category": "Yiyecek & İçecek",
     "meaning": "Mayalı hamurdan yapılan, peynirli veya kıymalı küçük çörek.",
     "example_sentence": "Sabah kahvaltısı için fırından sıcacık peynirli poğaça aldım.",
@@ -308,7 +397,9 @@
   {
     "id": "w35",
     "correct": "Profesör",
-    "wrong_variants": ["Profösör"],
+    "wrong_variants": [
+      "Profösör"
+    ],
     "category": "Akademik & Resmi",
     "meaning": "En yüksek akademik unvana sahip öğretim üyesi.",
     "example_sentence": "Tıp fakültesindeki profesör konferansta yeni tedaviyi anlattı.",
@@ -317,7 +408,9 @@
   {
     "id": "w36",
     "correct": "Prosedür",
-    "wrong_variants": ["Presedür"],
+    "wrong_variants": [
+      "Presedür"
+    ],
     "category": "Akademik & Resmi",
     "meaning": "Bir amaca ulaşmak için izlenen işlem yolu veya usul.",
     "example_sentence": "Vize başvurusu sırasında gerekli tüm prosedürleri uyguladık.",
@@ -326,7 +419,9 @@
   {
     "id": "w37",
     "correct": "Restoran",
-    "wrong_variants": ["Restorant"],
+    "wrong_variants": [
+      "Restorant"
+    ],
     "category": "Mekan & Hizmet",
     "meaning": "Yemek yenilen lokanta.",
     "example_sentence": "Deniz kenarındaki balık restoranında akşam yemeği yedik.",
@@ -335,7 +430,10 @@
   {
     "id": "w38",
     "correct": "Röportaj",
-    "wrong_variants": ["Ropörtaj", "Röportaç"],
+    "wrong_variants": [
+      "Ropörtaj",
+      "Röportaç"
+    ],
     "category": "Medya & İletişim",
     "meaning": "Bir soruşturma veya mülakata dayanan gazete/tv haberi.",
     "example_sentence": "Ünlü yazarla yeni kitabı hakkında kapsamlı bir röportaj yapıldı.",
@@ -344,7 +442,9 @@
   {
     "id": "w39",
     "correct": "Silahşor",
-    "wrong_variants": ["Silahşör"],
+    "wrong_variants": [
+      "Silahşör"
+    ],
     "category": "Tarih & Edebiyat",
     "meaning": "Silah kullanmada usta olan kimse.",
     "example_sentence": "Alexandre Dumas'nın Üç Silahşor romanını keyifle bitirdim.",
@@ -353,7 +453,9 @@
   {
     "id": "w40",
     "correct": "Şefkat",
-    "wrong_variants": ["Şevkat"],
+    "wrong_variants": [
+      "Şevkat"
+    ],
     "category": "Duygu & Davranış",
     "meaning": "Sevecenlik, koruyucu ve içten sevgi.",
     "example_sentence": "Annesinin şefkat dolu bakışları onu hemen sakinleştirdi.",
@@ -362,7 +464,9 @@
   {
     "id": "w41",
     "correct": "Şofben",
-    "wrong_variants": ["Şohben"],
+    "wrong_variants": [
+      "Şohben"
+    ],
     "category": "Ev & Eşya",
     "meaning": "Gaz veya elektrikle çalışan su ısıtıcısı.",
     "example_sentence": "Banyodaki arızalı şofben için teknik servis çağırdık.",
@@ -371,7 +475,10 @@
   {
     "id": "w42",
     "correct": "Tabii ki",
-    "wrong_variants": ["Tabiki", "Tabi ki"],
+    "wrong_variants": [
+      "Tabiki",
+      "Tabi ki"
+    ],
     "category": "Günlük Konuşma",
     "meaning": "Elbette, şüphesiz.",
     "example_sentence": "Bize katılmak istersen tabii ki yerimiz var.",
@@ -380,7 +487,9 @@
   {
     "id": "w43",
     "correct": "Teessüf",
-    "wrong_variants": ["Teesüf"],
+    "wrong_variants": [
+      "Teesüf"
+    ],
     "category": "Sosyal & Resmi",
     "meaning": "Üzüntü, acınma veya kınama bildiren söz.",
     "example_sentence": "Bu haksız tavrınızdan ötürü size teessüf ederim.",
@@ -389,7 +498,9 @@
   {
     "id": "w44",
     "correct": "Unvan",
-    "wrong_variants": ["Ünvan"],
+    "wrong_variants": [
+      "Ünvan"
+    ],
     "category": "Akademik & Resmi",
     "meaning": "Bir kimsenin meslek veya makam bakımından durumu, san.",
     "example_sentence": "Yıllar süren tez çalışmalarının ardından doçent unvanını aldı.",
@@ -398,7 +509,9 @@
   {
     "id": "w45",
     "correct": "Vejetaryen",
-    "wrong_variants": ["Vejeteryan"],
+    "wrong_variants": [
+      "Vejeteryan"
+    ],
     "category": "Yiyecek & Yaşam",
     "meaning": "Bitkisel besinlerle beslenen, et yemeyen kimse.",
     "example_sentence": "Kardeşim iki yıldır vejetaryen beslenme tarzını benimsedi.",
@@ -407,7 +520,9 @@
   {
     "id": "w46",
     "correct": "Yayınevi",
-    "wrong_variants": ["Yayın evi"],
+    "wrong_variants": [
+      "Yayın evi"
+    ],
     "category": "Birleşik Sözcükler",
     "meaning": "Kitap, dergi yayımlayan ticari kuruluş.",
     "example_sentence": "Kitabın ikinci baskısı tanınmış bir yayınevi tarafından basıldı.",
@@ -416,7 +531,9 @@
   {
     "id": "w47",
     "correct": "Kupür",
-    "wrong_variants": ["Küpür"],
+    "wrong_variants": [
+      "Küpür"
+    ],
     "category": "Medya & Basın",
     "meaning": "Gazete veya dergilerden kesilmiş yazı parçası.",
     "example_sentence": "Dedesi eski gazete kupürlerini albümde özenle saklardı.",
@@ -425,7 +542,9 @@
   {
     "id": "w48",
     "correct": "Muzip",
-    "wrong_variants": ["Muzıp"],
+    "wrong_variants": [
+      "Muzıp"
+    ],
     "category": "Kişilik & Duygu",
     "meaning": "Takılgan, şakacı, yaramaz.",
     "example_sentence": "Gözlerindeki muzip pırıltıyla arkadaşlarına şaka yapıyordu.",
@@ -434,7 +553,10 @@
   {
     "id": "w49",
     "correct": "Züccaciye",
-    "wrong_variants": ["Züccaciye", "Zücacaciye"],
+    "wrong_variants": [
+      "Züccaciye",
+      "Zücacaciye"
+    ],
     "category": "Ticaret & Ev",
     "meaning": "Cam, porselen vb. maddelerden yapılmış ev eşyası satan dükkân.",
     "example_sentence": "Yeni fincan takımını mahalledeki züccaciyeden aldık.",
@@ -443,10 +565,3066 @@
   {
     "id": "w50",
     "correct": "Hristiyan",
-    "wrong_variants": ["Hıristiyan"],
+    "wrong_variants": [
+      "Hıristiyan"
+    ],
     "category": "Kültür & İnanç",
     "meaning": "İsa Mesih'in dinine mensup kimse.",
     "example_sentence": "Tarihi Hristiyan eserleri müzede sergileniyor.",
     "tip": "TDK güncel imlasında başta 'ı' yoktur: Hristiyan."
+  },
+  {
+    "id": "w51",
+    "correct": "Amblem",
+    "wrong_variants": [
+      "Ablem"
+    ],
+    "category": "Teknoloji & Tasarım",
+    "meaning": "Bir kurumu, markayı veya ürünü simgeleyen görsel işaret, simge.",
+    "example_sentence": "Şirketin yeni amblemi herkes tarafından çok beğenildi.",
+    "tip": "‘b’ harfinden önce ‘n’ değil, ‘m’ harfi gelir: Amblem."
+  },
+  {
+    "id": "w52",
+    "correct": "Acayip",
+    "wrong_variants": [
+      "Acaip"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Alışılmadık, garip, tuhaf.",
+    "example_sentence": "Sokakta yürürken çok acayip bir ses duyduk.",
+    "tip": "Son hecesinde ‘y’ harfi bulunur: A-ca-yip."
+  },
+  {
+    "id": "w53",
+    "correct": "Acente",
+    "wrong_variants": [
+      "Acenta"
+    ],
+    "category": "Ticaret & İş",
+    "meaning": "Bir kuruluşun işlerini yürüten yetkili şube veya aracı kurum.",
+    "example_sentence": "Uçak biletini tatil acentesinden temin ettik.",
+    "tip": "Son harfi ‘a’ değil, ‘e’ harfidir: Acente."
+  },
+  {
+    "id": "w54",
+    "correct": "Ajitasyon",
+    "wrong_variants": [
+      "Acitasyon"
+    ],
+    "category": "Duygu & Davranış",
+    "meaning": "kışkırtma, duygu sömürüsü yapma",
+    "example_sentence": "Tartışma sırasında ajitasyon yapmayı bırakmalısın.",
+    "tip": "‘c’ harfiyle değil, ‘j’ harfiyle yazılır: Ajitasyon."
+  },
+  {
+    "id": "w55",
+    "correct": "Adale",
+    "wrong_variants": [
+      "Adele"
+    ],
+    "category": "Sağlık & Vücut",
+    "meaning": "Kas dokusu, vücuttaki kas.",
+    "example_sentence": "Ağır spor antrenmanından sonra adale ağrısı çekti.",
+    "tip": "İlk harften sonra ‘d’ gelir ve ‘a’ ile devam eder: A-da-le."
+  },
+  {
+    "id": "w56",
+    "correct": "Aforoz",
+    "wrong_variants": [
+      "Afaroz"
+    ],
+    "category": "Kültür & İnanç",
+    "meaning": "Hristiyanlıkta cemaatten kovma cezası, darılıp biriyle konuşmama, uzaklaştırma",
+    "example_sentence": "Orta Çağ'da kilise düşünürleri kolayca aforoz edebiliyordu.",
+    "tip": "İlk iki sesli harf ‘a’ ve ‘o’ şeklindedir: Aforoz."
+  },
+  {
+    "id": "w57",
+    "correct": "Afili",
+    "wrong_variants": [
+      "Afilli"
+    ],
+    "category": "Günlük Konuşma",
+    "meaning": "gösterişli, çalımlı",
+    "example_sentence": "Üzerine çok afili bir deri ceket giymişti.",
+    "tip": "Tek ‘l’ harfiyle yazılır: A-fi-li."
+  },
+  {
+    "id": "w58",
+    "correct": "Aşçı",
+    "wrong_variants": [
+      "Ahçı"
+    ],
+    "category": "Meslekler",
+    "meaning": "Yemek pişirmeyi meslek edinen kimse.",
+    "example_sentence": "Restoranın baş aşçısı enfes tatlılar hazırladı.",
+    "tip": "Sertleşme kuralı gereği ‘ş’ ve ‘ç’ harfleri yan yana gelir: Aşçı."
+  },
+  {
+    "id": "w59",
+    "correct": "Ahbap",
+    "wrong_variants": [
+      "Ahpap"
+    ],
+    "category": "Sosyal Yaşam",
+    "meaning": "Kendisiyle yakın ilişki kurulmuş olan dost, arkadaş.",
+    "example_sentence": "Eski bir ahbapla yıllar sonra çarşıda karşılaştık.",
+    "tip": "Son harfi ‘p’ değil, ‘b’ ile biter: Ahbap."
+  },
+  {
+    "id": "w60",
+    "correct": "Akupunktur",
+    "wrong_variants": [
+      "Akapunktur"
+    ],
+    "category": "Sağlık & Tıp",
+    "meaning": "iğne batırılarak yapılan tedavi",
+    "example_sentence": "Boyun fıtığı için akupunktur seanslarına başladı.",
+    "tip": "‘a’ değil ‘u’ harfi içerir: A-ku-punk-tur."
+  },
+  {
+    "id": "w61",
+    "correct": "Alarm",
+    "wrong_variants": [
+      "Alarım"
+    ],
+    "category": "Ev & Eşya",
+    "meaning": "Tehlikeyi haber veren sesli veya ışıklı uyarıcı düzenek.",
+    "example_sentence": "Sabah işe geç kalmamak için iki farklı alarm kurdu.",
+    "tip": "Son hecede ‘ı’ harfi bulunmaz: A-larm."
+  },
+  {
+    "id": "w62",
+    "correct": "Alerji",
+    "wrong_variants": [
+      "Allerji"
+    ],
+    "category": "Sağlık & Tıp",
+    "meaning": "Vücudun bazı maddelere karşı gösterdiği aşırı duyarlılık tepkisi.",
+    "example_sentence": "Bahar aylarında polen alerjisi yüzünden sürekli hapşırıyor.",
+    "tip": "Tek ‘l’ harfi ile yazılır: A-ler-ji."
+  },
+  {
+    "id": "w63",
+    "correct": "Alabora",
+    "wrong_variants": [
+      "Alobora"
+    ],
+    "category": "Denizcilik & Terim",
+    "meaning": "geminin yan yatması",
+    "example_sentence": "Fırtınaya yakalanan balıkçı teknesi alabora oldu.",
+    "tip": "İkinci hecede ‘a’ harfi bulunur: A-la-bo-ra."
+  },
+  {
+    "id": "w64",
+    "correct": "Amortisör",
+    "wrong_variants": [
+      "Amartisör"
+    ],
+    "category": "Araç & Teknoloji",
+    "meaning": "Motorlu taşıtlarda sarsıntıları hafifleten yaylı düzenek.",
+    "example_sentence": "Çukurlara sert girince arabanın amortisörü patladı.",
+    "tip": "İlk hecede ‘o’ sesi yer alır: A-mor-ti-sör."
+  },
+  {
+    "id": "w65",
+    "correct": "Ambulans",
+    "wrong_variants": [
+      "Ambülans"
+    ],
+    "category": "Sağlık & Acil",
+    "meaning": "Hasta ve yaralıları hastaneye ulaştıran donanımlı özel taşıt.",
+    "example_sentence": "Trafik kazasının ardından olay yerine hemen ambulans çağrıldı.",
+    "tip": "‘ü’ harfi içermez, Fransızca ‘ambulance’ kökenlidir: Am-bu-lans."
+  },
+  {
+    "id": "w66",
+    "correct": "Ambar",
+    "wrong_variants": [
+      "Anbar"
+    ],
+    "category": "Tarım & Depo",
+    "meaning": "Tahıl, eşya veya ürünlerin saklandığı büyük depo.",
+    "example_sentence": "Hasat edilen buğdaylar çuvallarla ambara taşındı.",
+    "tip": "‘b’ harfinden önce ‘n’ değil ‘m’ kuralı geçerlidir: Am-bar."
+  },
+  {
+    "id": "w67",
+    "correct": "Amfi",
+    "wrong_variants": [
+      "Anfi"
+    ],
+    "category": "Eğitim & Sanat",
+    "meaning": "basamaklı olarak yükselen büyük derslik",
+    "example_sentence": "Hukuk fakültesinin tarihi amfisinde konferans düzenlendi.",
+    "tip": "‘n’ harfiyle değil ‘m’ ile yazılır: Am-fi."
+  },
+  {
+    "id": "w68",
+    "correct": "Anatomi",
+    "wrong_variants": [
+      "Anotomi"
+    ],
+    "category": "Bilim & Tıp",
+    "meaning": "Canlıların yapısını ve organlarını inceleyen bilim dalı.",
+    "example_sentence": "Tıp fakültesi birinci sınıfta yoğun bir anatomi eğitimi verilir.",
+    "tip": "İkinci hece ‘a’ harfi içerir: A-na-to-mi."
+  },
+  {
+    "id": "w69",
+    "correct": "Antrparantez",
+    "wrong_variants": [
+      "Antiparantez"
+    ],
+    "category": "Günlük Konuşma",
+    "meaning": "Söz arasında, sırası gelmişken belirtilen kısa açıklama.",
+    "example_sentence": "Antrparantez belirteyim ki bu teklif sadece yarına kadar geçerlidir.",
+    "tip": "Fransızca ‘entre parenthèses’ kökenlidir: Antr-pa-ran-tez."
+  },
+  {
+    "id": "w70",
+    "correct": "Aperitif",
+    "wrong_variants": [
+      "Aparatif",
+      "Aperatif"
+    ],
+    "category": "Yiyecek & İçecek",
+    "meaning": "ön içki",
+    "example_sentence": "Akşam yemeğinden önce misafirlere küçük aperitif ikramlar sunuldu.",
+    "tip": "‘e’ ve ‘i’ sıralamasına dikkat: A-pe-ri-tif."
+  },
+  {
+    "id": "w71",
+    "correct": "Hoparlör",
+    "wrong_variants": [
+      "Aporlor",
+      "Hoporlör",
+      "Opörler"
+    ],
+    "category": "Teknoloji & Müzik",
+    "meaning": "Elektrik dalgalarını ses dalgalarına çevirip yayan aygıt.",
+    "example_sentence": "Salondaki hoparlörden çalınan müzik herkesi büyüledi.",
+    "tip": "‘h’ harfi ile başlar, Fransızca ‘haut-parleur’ kökenlidir: Ho-par-lör."
+  },
+  {
+    "id": "w72",
+    "correct": "Abdest",
+    "wrong_variants": [
+      "Aptes"
+    ],
+    "category": "Kültür & İnanç",
+    "meaning": "Müslümanların namaz kılmadan önce belirli organları yıkaması.",
+    "example_sentence": "Camiye girmeden önce şadırvanda abdest aldı.",
+    "tip": "Farsça ‘âb’ (su) ve ‘dest’ (el) birleşiminden gelir: Ab-dest."
+  },
+  {
+    "id": "w73",
+    "correct": "Arabesk",
+    "wrong_variants": [
+      "Arabeks"
+    ],
+    "category": "Müzik & Sanat",
+    "meaning": "Arap tarzını andıran, süslü bezeme veya melankolik Türk müzik türü.",
+    "example_sentence": "Gençliğinde arabesk müzik kasetlerini biriktirirdi.",
+    "tip": "Son hecesi ‘k’ harfiyle biter: A-ra-besk."
+  },
+  {
+    "id": "w74",
+    "correct": "Arife",
+    "wrong_variants": [
+      "Arefe"
+    ],
+    "category": "Kültür & Takvim",
+    "meaning": "Belirli bir bayram veya olayın hemen öncesindeki gün.",
+    "example_sentence": "Arife günü çarşıda büyük bir bayram alışverişi telaşı vardı.",
+    "tip": "Arapça kökenlidir, ‘a’ ile başlar: A-ri-fe."
+  },
+  {
+    "id": "w75",
+    "correct": "Art arda",
+    "wrong_variants": [
+      "Artarda"
+    ],
+    "category": "Deyim & Kalıp",
+    "meaning": "Birbiri arkasından, kesintisiz olarak, peş peşe.",
+    "example_sentence": "Soruları art arda doğru cevaplayarak rekor kırdı.",
+    "tip": "İkilemeler kuralı gereği her zaman AYRI yazılır: Art arda."
+  },
+  {
+    "id": "w76",
+    "correct": "Arazöz",
+    "wrong_variants": [
+      "Arozöz"
+    ],
+    "category": "Araç & Belediye",
+    "meaning": "yolları ve yol kenarlarındaki yeşillikleri sulamakta kullanılan araç",
+    "example_sentence": "Belediyenin arazöz aracı cadde kenarındaki ağaçları suladı.",
+    "tip": "Fransızca ‘arroseuse’ kelimesinden gelir: A-ra-zöz."
+  },
+  {
+    "id": "w77",
+    "correct": "Artist",
+    "wrong_variants": [
+      "Artiz",
+      "Artis"
+    ],
+    "category": "Sanat & Sinema",
+    "meaning": "Güzel sanatların bir dalında eser veren kişi; oyuncu.",
+    "example_sentence": "Ünlü artist basın toplantısında yeni filmini tanıttı.",
+    "tip": "Son hecesinde ‘st’ harfleri vardır: Ar-tist."
+  },
+  {
+    "id": "w78",
+    "correct": "Asgari",
+    "wrong_variants": [
+      "Askari"
+    ],
+    "category": "Hukuk & Ekonomi",
+    "meaning": "en az, en düşük",
+    "example_sentence": "Komisyon asgari ücret tutarını belirlemek için toplandı.",
+    "tip": "‘k’ harfiyle değil, ‘g’ harfiyle yazılır: As-ga-ri."
+  },
+  {
+    "id": "w79",
+    "correct": "Astsubay",
+    "wrong_variants": [
+      "Assubay"
+    ],
+    "category": "Askeriye & Resmi",
+    "meaning": "Silahlı kuvvetlerde subay ile uzman çavuş arasındaki rütbeli asker.",
+    "example_sentence": "Kardeşim sınavları geçerek astsubay okuluna kabul edildi.",
+    "tip": "‘ast’ (alt) kökünden gelir, ‘t’ harfi düşmez: Ast-su-bay."
+  },
+  {
+    "id": "w80",
+    "correct": "Asteğmen",
+    "wrong_variants": [
+      "Asteymen"
+    ],
+    "category": "Askeriye & Resmi",
+    "meaning": "Orduda teğmenden önceki en düşük subay rütbesi.",
+    "example_sentence": "Askerliğini asteğmen olarak tamamladı.",
+    "tip": "‘ast’ + ‘teğmen’ birleşimidir, ‘ğ’ harfi unutulmamalıdır: As-teğ-men."
+  },
+  {
+    "id": "w81",
+    "correct": "Asfalt",
+    "wrong_variants": [
+      "Asvalt"
+    ],
+    "category": "Ulaşım & Sanayi",
+    "meaning": "Yolların kaplanmasında kullanılan siyah renkli ziftli karışım.",
+    "example_sentence": "Mahallenin yollarına yeni asfalt döküldü.",
+    "tip": "‘v’ değil, ‘f’ harfiyle yazılır: As-falt."
+  },
+  {
+    "id": "w82",
+    "correct": "Eşantiyon",
+    "wrong_variants": [
+      "Aşentiyon",
+      "Aşantiyon"
+    ],
+    "category": "Ticaret & Reklam",
+    "meaning": "Tanıtım amacıyla bedelsiz olarak dağıtılan numune ürün.",
+    "example_sentence": "Fuarda ziyaretçilere minik eşantiyon parfümler dağıtıldı.",
+    "tip": "Fransızca ‘échantillon’ kökenlidir, ‘e’ ile başlar: E-şan-ti-yon."
+  },
+  {
+    "id": "w83",
+    "correct": "Eşofman",
+    "wrong_variants": [
+      "Aşofman",
+      "Eşortman"
+    ],
+    "category": "Giyim & Spor",
+    "meaning": "Spor yaparken ya da evde giyilen rahat iki parçalı giysi.",
+    "example_sentence": "Sabah koşusuna çıkmadan önce eşofman takımını giydi.",
+    "tip": "‘r’ veya ‘t’ harfi bulunmaz, Fransızca ‘échauffement’: E-şof-man."
+  },
+  {
+    "id": "w84",
+    "correct": "Ataş",
+    "wrong_variants": [
+      "Ataç"
+    ],
+    "category": "Kırtasiye & Ofis",
+    "meaning": "tutturgaç",
+    "example_sentence": "Önemli belgeleri birbirine pembe bir ataş ile tutturdu.",
+    "tip": "Son harfi ‘ç’ değil, ‘ş’ ile biter: A-taş."
+  },
+  {
+    "id": "w85",
+    "correct": "Atölye",
+    "wrong_variants": [
+      "Atelye"
+    ],
+    "category": "Meslek & Zanaat",
+    "meaning": "Zanaatçıların veya sanatçıların çalıştığı iş yeri.",
+    "example_sentence": "Ressam bütün gününü küçük atölyesinde resim yaparak geçirdi.",
+    "tip": "‘e’ değil, ‘ö’ harfiyle yazılır: A-töl-ye."
+  },
+  {
+    "id": "w86",
+    "correct": "Ataşe",
+    "wrong_variants": [
+      "Ateşe"
+    ],
+    "category": "Diplomasi & Resmi",
+    "meaning": "elçilik uzmanı",
+    "example_sentence": "Kültür ataşesi iki ülke arasındaki öğrenci değişimini koordine etti.",
+    "tip": "‘e’ değil, ‘a’ harfiyle başlar: A-ta-şe."
+  },
+  {
+    "id": "w87",
+    "correct": "Aut",
+    "wrong_variants": [
+      "Avut"
+    ],
+    "category": "Spor & Futbol",
+    "meaning": "dış",
+    "example_sentence": "Forvetin sert şutu az farkla auta gitti.",
+    "tip": "İngilizce ‘out’ kelimesinden dilimize geçmiştir: Aut."
+  },
+  {
+    "id": "w88",
+    "correct": "Azerbaycan",
+    "wrong_variants": [
+      "Azerbeycan"
+    ],
+    "category": "Coğrafya & Ülke",
+    "meaning": "Güney Kafkasya'da yer alan kardeş Türk devleti.",
+    "example_sentence": "Azerbaycan ile Türkiye arasında güçlü tarihi bağlar vardır.",
+    "tip": "İkinci hecedeki harf ‘e’ değil ‘a’ harfidir: Azerbaycan."
+  },
+  {
+    "id": "w89",
+    "correct": "Barkod",
+    "wrong_variants": [
+      "Barkot"
+    ],
+    "category": "Ticaret & Teknoloji",
+    "meaning": "Ürünlerin üzerine basılan ve optik okuyucularla okunan çizgili kod.",
+    "example_sentence": "Kasiyer ürünün barkodunu okutarak işlemi tamamladı.",
+    "tip": "Son harfi ‘t’ değil, ‘d’ ile biter: Bar-kod."
+  },
+  {
+    "id": "w90",
+    "correct": "Bağırsak",
+    "wrong_variants": [
+      "Barsak"
+    ],
+    "category": "Biyoloji & Vücut",
+    "meaning": "Mideden anüse kadar uzanan sindirim kanalı bölümü.",
+    "example_sentence": "Sağlıklı beslenme güçlü bir bağırsak florası için şarttır.",
+    "tip": "‘ğ’ harfi düşürülmemelidir: Ba-ğır-sak."
+  },
+  {
+    "id": "w91",
+    "correct": "Bazen",
+    "wrong_variants": [
+      "Bazan"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Kimi zaman, arada bir.",
+    "example_sentence": "Bazen eski fotoğraflara bakıp anıları tazelerim.",
+    "tip": "Son harfi ‘n’ ile biter, ‘a’ değil ‘e’ içerir: Ba-zen."
+  },
+  {
+    "id": "w92",
+    "correct": "Birader",
+    "wrong_variants": [
+      "Bilader"
+    ],
+    "category": "Sosyal Yaşam",
+    "meaning": "Erkek kardeş veya samimi konuşmada kullanılan seslenme sözü.",
+    "example_sentence": "Birader, saat kaç oldu biliyor musun?",
+    "tip": "İlk hecede ‘r’ harfi vardır: Bi-ra-der."
+  },
+  {
+    "id": "w93",
+    "correct": "Bilumum",
+    "wrong_variants": [
+      "Bilimum"
+    ],
+    "category": "Resmi & Hukuk",
+    "meaning": "Bütün, hep, kamu.",
+    "example_sentence": "Bilumum masraflar şirket bütçesinden karşılanacaktır.",
+    "tip": "‘i’ ve ‘u’ dizilimine dikkat: Bi-lu-mum."
+  },
+  {
+    "id": "w94",
+    "correct": "Bilinçaltı",
+    "wrong_variants": [
+      "Bilinç altı"
+    ],
+    "category": "Psikoloji & Terim",
+    "meaning": "Bilinç dışı kalan ruhsal süreçlerin tümü.",
+    "example_sentence": "Rüyalar çoğu zaman bilinçaltımızın bir yansımasıdır.",
+    "tip": "Alt/üst sözcükleriyle kurulan soyut bileşikler BİTİŞİK yazılır: Bilinçaltı."
+  },
+  {
+    "id": "w95",
+    "correct": "Bilfiil",
+    "wrong_variants": [
+      "Birfiil"
+    ],
+    "category": "Resmi & Hukuk",
+    "meaning": "İş olarak, fiilen, bizzat çalışarak.",
+    "example_sentence": "Bu projede on yıl boyunca bilfiil görev aldım.",
+    "tip": "Arapça kökenlidir, ‘r’ değil ‘l’ ile yazılır: Bil-fi-il."
+  },
+  {
+    "id": "w96",
+    "correct": "Bihaber",
+    "wrong_variants": [
+      "Birhaber"
+    ],
+    "category": "Günlük Konuşma",
+    "meaning": "Habersiz, bir durumdan bilgisi olmayan.",
+    "example_sentence": "Yaşanan büyük değişikliklerden tamamen bihaber görünüyordu.",
+    "tip": "Farsça yokluk bildiren ‘bi-’ ön ekiyle kurulur: Bi-ha-ber."
+  },
+  {
+    "id": "w97",
+    "correct": "Bisküvi",
+    "wrong_variants": [
+      "Büsküvü",
+      "Büsküüt",
+      "Püsküüt",
+      "Pisküüt",
+      "Pisküvi",
+      "Püsküvüt"
+    ],
+    "category": "Yiyecek & İçecek",
+    "meaning": "Un, şeker, yağ vb. maddelerle fırında pişirilen kuru gevrek tatlı.",
+    "example_sentence": "Çayın yanında taze tereyağlı bisküvi ikram etti.",
+    "tip": "Fransızca ‘biscuit’ kökenlidir: Bis-kü-vi."
+  },
+  {
+    "id": "w98",
+    "correct": "Boa yılanı",
+    "wrong_variants": [
+      "Boğa yılanı"
+    ],
+    "category": "Hayvanlar & Doğa",
+    "meaning": "Avını sararak boğan zehirsiz devasa yılan türü.",
+    "example_sentence": "Belgeselde devasa bir boa yılanının avlanışı gösterildi.",
+    "tip": "‘ğ’ harfi içermez: Boa yılanı."
+  },
+  {
+    "id": "w99",
+    "correct": "Boy bos",
+    "wrong_variants": [
+      "Boy pos"
+    ],
+    "category": "Deyim & Kalıp",
+    "meaning": "Boy ve beden yapısı, endam.",
+    "example_sentence": "Maşallah, boyu bosu tam bir basketbolcu gibi.",
+    "tip": "İkilemedeki ikinci sözcük ‘pos’ değil ‘bos’tur: Boy bos."
+  },
+  {
+    "id": "w100",
+    "correct": "Cambaz",
+    "wrong_variants": [
+      "Canbaz"
+    ],
+    "category": "Sanat & Gösteri",
+    "meaning": "İp veya tel üzerinde akrobatik gösteriler yapan kimse.",
+    "example_sentence": "Sirkteki ip cambazı izleyenlerin yüreğini ağzına getirdi.",
+    "tip": "‘b’ harfinden önce ‘n’ değil ‘m’ gelir: Cam-baz."
+  },
+  {
+    "id": "w101",
+    "correct": "Jandarma",
+    "wrong_variants": [
+      "Candarma",
+      "Cenderme"
+    ],
+    "category": "Güvenlik & Resmi",
+    "meaning": "Kırsal alanlarda emniyet ve asayişi sağlayan askeri kolluk kuvveti.",
+    "example_sentence": "Trafik kontrolünü ilçe girişinde jandarma ekipleri yapıyordu.",
+    "tip": "‘c’ değil, ‘j’ harfi ile başlar: Jan-dar-ma."
+  },
+  {
+    "id": "w102",
+    "correct": "Jelatin",
+    "wrong_variants": [
+      "Celatin"
+    ],
+    "category": "Sanayi & Mutfak",
+    "meaning": "Hayvansal dokulardan elde edilen yarı şeffaf kıvam artırıcı madde.",
+    "example_sentence": "Tatlı yapımında bitkisel jelatin kullanmayı tercih ediyor.",
+    "tip": "‘j’ harfiyle başlar: Je-la-tin."
+  },
+  {
+    "id": "w103",
+    "correct": "Cereyan",
+    "wrong_variants": [
+      "Ceryan"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Hava akımı; akım veya elektrik akışı.",
+    "example_sentence": "İki pencereyi karşılıklı açınca oda cereyan yaptı.",
+    "tip": "‘c’ harfiyle başlar: Ce-re-yan."
+  },
+  {
+    "id": "w104",
+    "correct": "Jeton",
+    "wrong_variants": [
+      "Ceton"
+    ],
+    "category": "Eşya & Teknoloji",
+    "meaning": "Haberleşme, oyun veya geçiş turnikelerinde kullanılan madeni disk.",
+    "example_sentence": "Eski ankesörlü telefonlar jeton ile çalışırdı.",
+    "tip": "‘j’ harfiyle başlar: Je-ton."
+  },
+  {
+    "id": "w105",
+    "correct": "Jimnastik",
+    "wrong_variants": [
+      "Cimnastik"
+    ],
+    "category": "Spor & Egzersiz",
+    "meaning": "Vücudu çevikleştirmek için aletli ya da aletsiz yapılan beden hareketleri.",
+    "example_sentence": "Erken yaşta başlanan jimnastik sporu esnekliği artırır.",
+    "tip": "‘j’ harfiyle başlar: Jim-nas-tik."
+  },
+  {
+    "id": "w106",
+    "correct": "Ciğer",
+    "wrong_variants": [
+      "Ciyer"
+    ],
+    "category": "Biyoloji & Vücut",
+    "meaning": "Vücuttaki akciğer veya karaciğer organı.",
+    "example_sentence": "Temiz orman havası ciğerlerimizi tertemiz yaptı.",
+    "tip": "‘y’ değil, ‘ğ’ harfiyle yazılır: Ci-ğer."
+  },
+  {
+    "id": "w107",
+    "correct": "Çekimser",
+    "wrong_variants": [
+      "Çekinser"
+    ],
+    "category": "Resmi & Sosyal",
+    "meaning": "Oy vermekten veya bir tarafı tutmaktan kaçınan, tarafsız kalan.",
+    "example_sentence": "Oylamada üç delege çekimser oy kullandı.",
+    "tip": "‘çekin-’ değil ‘çekim-’ kökünden gelir: Çe-kim-ser."
+  },
+  {
+    "id": "w108",
+    "correct": "Çiftlik",
+    "wrong_variants": [
+      "Çiflik"
+    ],
+    "category": "Tarım & Doğa",
+    "meaning": "Tarım yapılan ve hayvan yetiştirilen geniş arazi.",
+    "example_sentence": "Hafta sonu organik çiftlikten taze süt ve yumurta aldık.",
+    "tip": "‘f’ ve ‘t’ yan yanadır: Çift-lik."
+  },
+  {
+    "id": "w109",
+    "correct": "Çinekop",
+    "wrong_variants": [
+      "Çinakop"
+    ],
+    "category": "Balık & Denizcilik",
+    "meaning": "Lüfer balığının küçüğü olan lezzetli deniz balığı.",
+    "example_sentence": "Boğaz'da olta balıkçıları bolca çinekop yakaladı.",
+    "tip": "İkinci hecedeki sesli harf ‘e’dir: Çi-ne-kop."
+  },
+  {
+    "id": "w110",
+    "correct": "Cıva",
+    "wrong_variants": [
+      "Civa"
+    ],
+    "category": "Bilim & Element",
+    "meaning": "Oda sıcaklığında sıvı olan gümüş rengi ağır metal element.",
+    "example_sentence": "Eski termometrelerin içinde metalik cıva bulunurdu.",
+    "tip": "‘i’ değil, ‘ı’ harfiyle yazılır: Cı-va."
+  },
+  {
+    "id": "w111",
+    "correct": "Çikolata",
+    "wrong_variants": [
+      "Çukulata",
+      "Çukolata"
+    ],
+    "category": "Yiyecek & İçecek",
+    "meaning": "Kakao çekirdeklerinden yapılan sevilen tatlı yiyecek.",
+    "example_sentence": "Kahvenin yanında bitter çikolata ikram edildi.",
+    "tip": "İlk hece ‘u’ değil, ‘i’ şeklindedir: Çi-ko-la-ta."
+  },
+  {
+    "id": "w112",
+    "correct": "Dekorasyon",
+    "wrong_variants": [
+      "Dekarasyon"
+    ],
+    "category": "Ev & Tasarım",
+    "meaning": "Bir mekanı süsleme ve estetik biçimde düzenleme sanatı.",
+    "example_sentence": "Salonun dekorasyonunu minimal tarzda yenilediler.",
+    "tip": "İkinci sesli harf ‘o’dur: De-ko-ras-yon."
+  },
+  {
+    "id": "w113",
+    "correct": "Dekoratör",
+    "wrong_variants": [
+      "Dekaratör"
+    ],
+    "category": "Meslekler",
+    "meaning": "İç mekanların süslenmesi ve düzenlenmesini meslek edinen uzman.",
+    "example_sentence": "Ofisin yeni tasarımı için profesyonel bir dekoratörle anlaştılar.",
+    "tip": "Fransızca ‘décorateur’ kökenlidir: De-ko-ra-tör."
+  },
+  {
+    "id": "w114",
+    "correct": "Dershane",
+    "wrong_variants": [
+      "Dersane"
+    ],
+    "category": "Eğitim & Kurum",
+    "meaning": "Öğrencilerin sınavlara hazırlandığı özel öğretim kurumu.",
+    "example_sentence": "Hafta sonları üniversiteye hazırlık dershanesine gidiyor.",
+    "tip": "Farsça ‘hane’ (ev) eki ‘h’ harfi ile birlikte yazılır: Ders-ha-ne."
+  },
+  {
+    "id": "w115",
+    "correct": "Direkt",
+    "wrong_variants": [
+      "Direk"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Aracısız, dolaysız, doğruca.",
+    "example_sentence": "Uçak aktarma yapmadan direkt Ankara'ya indi.",
+    "tip": "Son harfi ‘kt’ ile biter: Di-rekt."
+  },
+  {
+    "id": "w116",
+    "correct": "Dövmek",
+    "wrong_variants": [
+      "Döğmek"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Canını yakacak biçimde vurmak veya ezmek.",
+    "example_sentence": "Sosu hazırlamak için sarımsakları havanda güzelce dövdü.",
+    "tip": "‘ğ’ ile değil, ‘v’ harfiyle yazılır: Döv-mek."
+  },
+  {
+    "id": "w117",
+    "correct": "Dokümanter",
+    "wrong_variants": [
+      "Dökümanter"
+    ],
+    "category": "Medya & Sinema",
+    "meaning": "belgesel",
+    "example_sentence": "Kutup ayılarını anlatan dokümanter bir film izledik.",
+    "tip": "İlk hece ‘o’ sesiyle yazılır: Do-kü-man-ter."
+  },
+  {
+    "id": "w118",
+    "correct": "Eksantrik",
+    "wrong_variants": [
+      "Egzantrik",
+      "Ekzantrik",
+      "Egsantrik"
+    ],
+    "category": "Teknoloji & Terim",
+    "meaning": "dış merkezli, ayrıksı",
+    "example_sentence": "Motorun eksantrik mili ustalar tarafından kontrol edildi.",
+    "tip": "‘ks’ harfleriyle yazılır: Ek-san-trik."
+  },
+  {
+    "id": "w119",
+    "correct": "Enstitü",
+    "wrong_variants": [
+      "Ensitü"
+    ],
+    "category": "Eğitim & Akademi",
+    "meaning": "Bir üniversiteye bağlı veya bağımsız araştırma kurumu.",
+    "example_sentence": "Yüksek lisans tezini Fen Bilimleri Enstitüsüne teslim etti.",
+    "tip": "İçinde ‘st’ harfleri yer alır: Ens-ti-tü."
+  },
+  {
+    "id": "w120",
+    "correct": "Entelektüel",
+    "wrong_variants": [
+      "Entellektüel"
+    ],
+    "category": "Kültür & Düşünce",
+    "meaning": "Aydın, fikir ve kültür alanında derin bilgiye sahip kimse.",
+    "example_sentence": "Toplumun gelişmesinde entelektüel insanların katkısı büyüktür.",
+    "tip": "Tek ‘l’ harfiyle yazılır: En-te-lek-tü-el."
+  },
+  {
+    "id": "w121",
+    "correct": "Enteresan",
+    "wrong_variants": [
+      "Entrasan"
+    ],
+    "category": "Günlük Konuşma",
+    "meaning": "İlgi çekici, şaşırtıcı, tuhaf.",
+    "example_sentence": "Kitapta çok enteresan bir tarihi olay anlatılıyordu.",
+    "tip": "Fransızca ‘intéressant’ kelimesinden gelir: En-te-re-san."
+  },
+  {
+    "id": "w122",
+    "correct": "Eskrim",
+    "wrong_variants": [
+      "Eskirim"
+    ],
+    "category": "Spor & Oyun",
+    "meaning": "Özel kılıçlarla yapılan savunma ve saldırı sporu.",
+    "example_sentence": "Olimpiyatlarda eskrim müsabakaları büyük heyecan yarattı.",
+    "tip": "‘i’ harfi türetilmez: Esk-rim."
+  },
+  {
+    "id": "w123",
+    "correct": "Eşkâl",
+    "wrong_variants": [
+      "Eşgal",
+      "Eşkal"
+    ],
+    "category": "Resmi & Hukuk",
+    "meaning": "dıştan görünüş, biçim",
+    "example_sentence": "Görgü tanıkları şüphelinin eşkâlini polise tarif etti.",
+    "tip": "Arapça kökenlidir, ‘k’ harfi üzerinde inceltme işareti bulunur: Eş-kâl."
+  },
+  {
+    "id": "w124",
+    "correct": "Efsane",
+    "wrong_variants": [
+      "Evsane"
+    ],
+    "category": "Edebiyat & Mitoloji",
+    "meaning": "Kulaktan kulağa yayılan olağanüstü öykü, söylence.",
+    "example_sentence": "Truva Savaşı hakkında sayısız efsane anlatılır.",
+    "tip": "‘v’ değil, ‘f’ harfiyle yazılır: Ef-sa-ne."
+  },
+  {
+    "id": "w125",
+    "correct": "Eczane",
+    "wrong_variants": [
+      "Ezzane"
+    ],
+    "category": "Sağlık & Hizmet",
+    "meaning": "İlaçların hazırlandığı ve satıldığı yer.",
+    "example_sentence": "Nöbetçi eczaneden reçeteli ilaçlarımızı aldık.",
+    "tip": "‘z’ harfiyle değil, ‘c’ ile yazılır: Ec-za-ne."
+  },
+  {
+    "id": "w126",
+    "correct": "Faaliyet",
+    "wrong_variants": [
+      "Faliyet"
+    ],
+    "category": "İş & Sosyal",
+    "meaning": "Çalışma, etkinlik, hareketlilik.",
+    "example_sentence": "Derneğin gençlere yönelik faaliyetleri devam ediyor.",
+    "tip": "Çift ‘a’ harfiyle yazılır: Fa-a-li-yet."
+  },
+  {
+    "id": "w127",
+    "correct": "Fantezi",
+    "wrong_variants": [
+      "Fantazi"
+    ],
+    "category": "Sanat & Düşünce",
+    "meaning": "değişik heves, değişik beğeni",
+    "example_sentence": "Edebiyatta fantezi türü romanlar gençlerin ilgisini çekiyor.",
+    "tip": "İlk hecesi ‘a’ ile yazılır: Fan-te-zi."
+  },
+  {
+    "id": "w128",
+    "correct": "Fasulye",
+    "wrong_variants": [
+      "Fasülye"
+    ],
+    "category": "Yiyecek & Tarım",
+    "meaning": "Baklagillerden, taze veya kuru olarak tüketilen bitki.",
+    "example_sentence": "Akşam yemeğinde taze fasulye ve pirinç pilavı vardı.",
+    "tip": "İkinci hecesi ‘u’ harfidir: Fa-sul-ye."
+  },
+  {
+    "id": "w129",
+    "correct": "Fermuar",
+    "wrong_variants": [
+      "Fermar"
+    ],
+    "category": "Giyim & Aksesuar",
+    "meaning": "Giysilerde iki kenarı birbirine bağlayan dişli kapatıcı.",
+    "example_sentence": "Montun fermuarı sıkışınca dikkatlice düzeltti.",
+    "tip": "Fransızca ‘fermoir’ kökenlidir: Fer-mu-ar."
+  },
+  {
+    "id": "w130",
+    "correct": "Feshetmek",
+    "wrong_variants": [
+      "Fesetmek"
+    ],
+    "category": "Hukuk & Resmi",
+    "meaning": "bozmak, dağıtmak",
+    "example_sentence": "Şirket kurallara uymayan bayinin sözleşmesini feshetti.",
+    "tip": "Arapça ‘fesh’ kökünden gelir, ‘h’ harfi unutulmamalıdır: Fes-het-mek."
+  },
+  {
+    "id": "w131",
+    "correct": "Fiyat",
+    "wrong_variants": [
+      "Fiat"
+    ],
+    "category": "Ekonomi & Alışveriş",
+    "meaning": "Bir mal veya hizmetin para karşılığı olan değeri.",
+    "example_sentence": "Kitapların etiket fiyatı oldukça makuldü.",
+    "tip": "‘i’ ve ‘y’ birlikte yazılır: Fi-yat."
+  },
+  {
+    "id": "w132",
+    "correct": "Film",
+    "wrong_variants": [
+      "Filim"
+    ],
+    "category": "Sanat & Sinema",
+    "meaning": "Sinema eseri veya görüntü kaydeden şerit.",
+    "example_sentence": "Dün akşam vizyona giren ödüllü filmi izledik.",
+    "tip": "Tek hecelidir, araya ‘i’ girmez: Film."
+  },
+  {
+    "id": "w133",
+    "correct": "Vites",
+    "wrong_variants": [
+      "Fites"
+    ],
+    "category": "Araç & Ulaşım",
+    "meaning": "Motorlu taşıtlarda hız ve çekişi ayarlayan dişliler takımı.",
+    "example_sentence": "Yokuş yukarı çıkarken arabanın vitesini küçülttü.",
+    "tip": "‘f’ ile değil, ‘v’ harfiyle başlar: Vi-tes."
+  },
+  {
+    "id": "w134",
+    "correct": "Floresan",
+    "wrong_variants": [
+      "Florasan"
+    ],
+    "category": "Ev & Aydınlatma",
+    "meaning": "İç yüzeyi floresan maddeyle kaplı tasarruflu aydınlatma tüpü.",
+    "example_sentence": "Mutfaktaki floresan lamba gözü yormadan aydınlatıyor.",
+    "tip": "İçinde ‘e’ sesi bulunur: Flo-re-san."
+  },
+  {
+    "id": "w135",
+    "correct": "Gangster",
+    "wrong_variants": [
+      "Gangaster"
+    ],
+    "category": "Hukuk & Sinema",
+    "meaning": "Yasa dışı işler yapan silahlı çete üyesi.",
+    "example_sentence": "Polis şehirdeki ünlü gangster çetesini çökertti.",
+    "tip": "‘a’ harfi türetilmez: Gangs-ter."
+  },
+  {
+    "id": "w136",
+    "correct": "Kangren",
+    "wrong_variants": [
+      "Gangren"
+    ],
+    "category": "Sağlık & Tıp",
+    "meaning": "Dokuların kan dolaşımının kesilmesiyle ölmesi durumu.",
+    "example_sentence": "Donan parmakların kangren olmasını doktorlar son anda önledi.",
+    "tip": "İlk harfi ‘k’ ile başlar: Kan-gren."
+  },
+  {
+    "id": "w137",
+    "correct": "Gardırop",
+    "wrong_variants": [
+      "Gardolap"
+    ],
+    "category": "Ev & Mobilya",
+    "meaning": "Elbiseleri asmak ve saklamak için kullanılan büyük dolap.",
+    "example_sentence": "Yeni aldığı gardırobu yatak odasına yerleştirdiler.",
+    "tip": "Fransızca ‘garde-robe’ kökenlidir, ‘ı’ ve ‘o’ içerir: Gar-dı-rop."
+  },
+  {
+    "id": "w138",
+    "correct": "Gazete",
+    "wrong_variants": [
+      "Gaste",
+      "Gazte"
+    ],
+    "category": "Medya & Basın",
+    "meaning": "Günlük olayları ve haberleri aktaran basılı yayın.",
+    "example_sentence": "Pazar sabahları kahve eşliğinde gazete okumak harikadır.",
+    "tip": "Ortadaki harf ‘z’dir: Ga-ze-te."
+  },
+  {
+    "id": "w139",
+    "correct": "Helâl",
+    "wrong_variants": [
+      "Halel (bozma, bozukluk)"
+    ],
+    "category": "Kültür & İnanç",
+    "meaning": "dinin kurallarına aykırı olmayan, dinî bakımdan yasaklanmamış olan, haram karşıtı",
+    "example_sentence": "Alın teriyle kazanılan helal lokma en kıymetlisidir.",
+    "tip": "Arapça kökenlidir: He-lâl."
+  },
+  {
+    "id": "w140",
+    "correct": "Hakikaten",
+    "wrong_variants": [
+      "Hakkaten"
+    ],
+    "category": "Günlük Konuşma",
+    "meaning": "Gerçekten, doğrusu, şüphesiz.",
+    "example_sentence": "Hakikaten anlattığın kadar güzel bir manzaraymış.",
+    "tip": "‘k’ harfinden sonra ‘i’ gelir: Ha-ki-ka-ten."
+  },
+  {
+    "id": "w141",
+    "correct": "Halüsinasyon",
+    "wrong_variants": [
+      "Halisinasyon",
+      "Halisünasyon"
+    ],
+    "category": "Sağlık & Psikoloji",
+    "meaning": "sanrı",
+    "example_sentence": "Yüksek ateş yüzünden gece boyunca halüsinasyon gördü.",
+    "tip": "Fransızca ‘hallucination’ kökenlidir: Ha-lü-si-nas-yon."
+  },
+  {
+    "id": "w142",
+    "correct": "Harem selamlık",
+    "wrong_variants": [
+      "Haremlik selamlık"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Harem selamlık sözcüğünün doğru TDK kullanımı.",
+    "example_sentence": "Harem selamlık doğru yazılışıyla cümlede kullanılır.",
+    "tip": "Doğru yazımı: Harem selamlık."
+  },
+  {
+    "id": "w143",
+    "correct": "Hafriyat",
+    "wrong_variants": [
+      "Harfiyat"
+    ],
+    "category": "İnşaat & Sanayi",
+    "meaning": "kazı",
+    "example_sentence": "Temel kazısı için gelen hafriyat kamyonları işe başladı.",
+    "tip": "İlk hecesi ‘haf-’ ile yazılır: Haf-ri-yat."
+  },
+  {
+    "id": "w144",
+    "correct": "Heyecan",
+    "wrong_variants": [
+      "Heycan"
+    ],
+    "category": "Duygu & Durum",
+    "meaning": "Korku, sevinç veya coşku sebebiyle duyulan güçlü ruhsal kıpırtı.",
+    "example_sentence": "Sınav sonuçları açıklanırken kalbi heyecandan küt küt attı.",
+    "tip": "İkinci hecedeki ‘e’ harfi unutulmamalıdır: He-ye-can."
+  },
+  {
+    "id": "w145",
+    "correct": "İstanbul",
+    "wrong_variants": [
+      "Istanbul",
+      "İstambul"
+    ],
+    "category": "Coğrafya & Şehir",
+    "meaning": "Türkiye'nin en kalabalık ve tarihi metropol şehri.",
+    "example_sentence": "İstanbul Boğazı iki kıtayı birbirine bağlar.",
+    "tip": "Noktalı ‘İ’ harfiyle başlar: İs-tan-bul."
+  },
+  {
+    "id": "w146",
+    "correct": "Izdırap",
+    "wrong_variants": [
+      "Istırap"
+    ],
+    "category": "Duygu & Durum",
+    "meaning": "Büyük acı, keder, üzüntü.",
+    "example_sentence": "Hastalık sürecinde büyük bir ızdırap çekti.",
+    "tip": "İlk harfi ‘ı’ ve ortasında ‘zd’ bulunur: Iz-dı-rap."
+  },
+  {
+    "id": "w147",
+    "correct": "Istakoz",
+    "wrong_variants": [
+      "İstakoz"
+    ],
+    "category": "Deniz & Canlılar",
+    "meaning": "Denizlerde yaşayan, kıskaçlı kabuklu deniz canlısı.",
+    "example_sentence": "Restoranda taze ıstakoz siparişi verildi.",
+    "tip": "İlk harfi ‘ı’dır: Is-ta-koz."
+  },
+  {
+    "id": "w148",
+    "correct": "İnkılap",
+    "wrong_variants": [
+      "İnkilap"
+    ],
+    "category": "Tarih & Siyaset",
+    "meaning": "Toplum hayatında köklü değişim ve yenilik yapma.",
+    "example_sentence": "Cumhuriyet inkılapları ülkeyi modernleştirdi.",
+    "tip": "‘ı’ harfiyle yazılır: İn-kı-lap."
+  },
+  {
+    "id": "w149",
+    "correct": "Stepne",
+    "wrong_variants": [
+      "İstepne"
+    ],
+    "category": "Araç & Ulaşım",
+    "meaning": "yedek lastik",
+    "example_sentence": "Lastik patlayınca bagajdaki stepneyi çıkardı.",
+    "tip": "‘i’ harfi türetilmez: Step-ne."
+  },
+  {
+    "id": "w150",
+    "correct": "İstiap haddi",
+    "wrong_variants": [
+      "İstihap hatti"
+    ],
+    "category": "Ulaşım & Hukuk",
+    "meaning": "içine alma sınırı, sığdırma sınırı",
+    "example_sentence": "Kamyon istiap haddini aştığı için ceza kesildi.",
+    "tip": "Arapça kökenlidir: İs-ti-ap had-di."
+  },
+  {
+    "id": "w151",
+    "correct": "İzolasyon",
+    "wrong_variants": [
+      "İzalasyon"
+    ],
+    "category": "İnşaat & Terim",
+    "meaning": "Yalıtım, tecrit etme işlemi.",
+    "example_sentence": "Binalarda ısı izolasyonu enerji tasarrufu sağlar.",
+    "tip": "İkinci hecesi ‘o’dur: İ-zo-las-yon."
+  },
+  {
+    "id": "w152",
+    "correct": "Karoser",
+    "wrong_variants": [
+      "Karsör",
+      "Karisör"
+    ],
+    "category": "Araç & Sanayi",
+    "meaning": "Otomobil veya otobüslerin dış gövdesi ve şasisi.",
+    "example_sentence": "Otobüsün karoseri fabrikada özenle monte edildi.",
+    "tip": "Fransızca ‘carrosserie’ kökenlidir: Ka-ro-ser."
+  },
+  {
+    "id": "w153",
+    "correct": "Kakofoni",
+    "wrong_variants": [
+      "Kakafoni"
+    ],
+    "category": "Müzik & Dil",
+    "meaning": "ses uyumsuzluğu",
+    "example_sentence": "Caddedeki korna sesleri korkunç bir kakofoni oluşturuyordu.",
+    "tip": "İkinci hecesi ‘o’dur: Ka-ko-fo-ni."
+  },
+  {
+    "id": "w154",
+    "correct": "Kalemşor",
+    "wrong_variants": [
+      "Kalemşör"
+    ],
+    "category": "Edebiyat & Basın",
+    "meaning": "kalem savaşçısı",
+    "example_sentence": "Dönemin ünlü kalemşorları gazetelerde hararetli tartışmalar yapardı.",
+    "tip": "Farsça ‘-şor’ eki ‘o’ ile yazılır: Ka-lem-şor."
+  },
+  {
+    "id": "w155",
+    "correct": "Kampanya",
+    "wrong_variants": [
+      "Kanpanya"
+    ],
+    "category": "Ticaret & İletişim",
+    "meaning": "Belirli bir hedefe ulaşmak için yürütülen düzenli etkinlikler bütünü.",
+    "example_sentence": "Mağaza kış sezonu için büyük bir indirim kampanyası başlattı.",
+    "tip": "‘p’ harfinden önce ‘m’ gelir: Kam-pan-ya."
+  },
+  {
+    "id": "w156",
+    "correct": "Kaparo",
+    "wrong_variants": [
+      "Kaporo"
+    ],
+    "category": "Ticaret & Alışveriş",
+    "meaning": "Bir alışverişi kesinleştirmek için önceden verilen ön ödeme.",
+    "example_sentence": "Evi kiralamak için ev sahibine küçük bir kaparo verdi.",
+    "tip": "Son hecede ‘o’ sesi bulunur: Ka-pa-ro."
+  },
+  {
+    "id": "w157",
+    "correct": "Koreografi",
+    "wrong_variants": [
+      "Karegrafi",
+      "Kareografi"
+    ],
+    "category": "Sanat & Dans",
+    "meaning": "figür ve anlatımların bütünü",
+    "example_sentence": "Gösterideki büyüleyici koreografi ayakta alkışlandı.",
+    "tip": "Yunanca kökenlidir, ‘ko-re-og-ra-fi’ şeklinde yazılır."
+  },
+  {
+    "id": "w158",
+    "correct": "Karakter",
+    "wrong_variants": [
+      "Karekter"
+    ],
+    "category": "Psikoloji & Edebiyat",
+    "meaning": "Bir kimsenin kendine özgü ahlaki ve ruhsal nitelikleri.",
+    "example_sentence": "Dürüstlük onun en belirgin karakter özelliklerindendir.",
+    "tip": "İkinci hecede ‘a’ harfi yer alır: Ka-rak-ter."
+  },
+  {
+    "id": "w159",
+    "correct": "Kavanoz",
+    "wrong_variants": [
+      "Kavonoz"
+    ],
+    "category": "Mutfak & Eşya",
+    "meaning": "Cam veya topraktan yapılmış ağzı geniş kap.",
+    "example_sentence": "Yazın yapılan reçeller cam kavanozlara dolduruldu.",
+    "tip": "İlk iki hece ‘a’ içerir: Ka-va-noz."
+  },
+  {
+    "id": "w160",
+    "correct": "Katalog",
+    "wrong_variants": [
+      "Katalok"
+    ],
+    "category": "Ticaret & Yayın",
+    "meaning": "Ürün veya kitapların sıralandığı tanıtım kitapçığı.",
+    "example_sentence": "Yeni mobilya modellerini renkli katalogdan inceledik.",
+    "tip": "Son harfi ‘g’ ile biter: Ka-ta-log."
+  },
+  {
+    "id": "w161",
+    "correct": "Kayısı",
+    "wrong_variants": [
+      "Kaysı"
+    ],
+    "category": "Meyve & Tarım",
+    "meaning": "Sarı-turuncu renkli, tatlı ve etli meyve.",
+    "example_sentence": "Malatya'nın taze ve kurutulmuş kayısısı dünyaca meşhurdur.",
+    "tip": "Ortadaki ‘ı’ harfi düşürülmez: Ka-yı-sı."
+  },
+  {
+    "id": "w162",
+    "correct": "Kıraathane",
+    "wrong_variants": [
+      "Kırahatane"
+    ],
+    "category": "Kültür & Mekan",
+    "meaning": "Kitap ve gazete okunup sohbet edilen mekan.",
+    "example_sentence": "Eski kıraathanelerde edebiyatçılar saatlerce edebi tartışmalar yapardı.",
+    "tip": "Arapça ‘kıraat’ (okuma) ve ‘hane’ birleşimidir: Kı-ra-at-ha-ne."
+  },
+  {
+    "id": "w163",
+    "correct": "Külot",
+    "wrong_variants": [
+      "Kilot"
+    ],
+    "category": "Giyim & Moda",
+    "meaning": "Kısa iç çamaşırı.",
+    "example_sentence": "Pamuklu kumaştan üretilen külotlar sağlık için uygundur.",
+    "tip": "İlk hecesi ‘ü’ harfiyledir: Kü-lot."
+  },
+  {
+    "id": "w164",
+    "correct": "Kirpi",
+    "wrong_variants": [
+      "Kipri"
+    ],
+    "category": "Hayvanlar & Doğa",
+    "meaning": "Sırtı dikenlerle kaplı küçük memeli hayvan.",
+    "example_sentence": "Bahçedeki çalıların arasında sevimli bir kirpi dolaşıyordu.",
+    "tip": "Önce ‘r’, sonra ‘p’ harfi gelir: Kir-pi."
+  },
+  {
+    "id": "w165",
+    "correct": "Kilitlemek",
+    "wrong_variants": [
+      "Kitlemek"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Bir kapıyı veya kapağı kilit ile kapatmak.",
+    "example_sentence": "Evden çıkarken çelik kapıyı iki tur kilitledi.",
+    "tip": "Kökü ‘kilit’tir, ‘i’ harfi düşmez: Ki-lit-le-mek."
+  },
+  {
+    "id": "w166",
+    "correct": "Kulüp",
+    "wrong_variants": [
+      "Klüp"
+    ],
+    "category": "Sosyal & Spor",
+    "meaning": "Ortak ilgi alanına sahip kişilerin oluşturduğu topluluk.",
+    "example_sentence": "Üniversitenin tiyatro kulübüne üye oldu.",
+    "tip": "İlk hecesi ‘u’ iledir: Ku-lüp."
+  },
+  {
+    "id": "w167",
+    "correct": "Kokoreç",
+    "wrong_variants": [
+      "Kokreç",
+      "Kokareç"
+    ],
+    "category": "Yiyecek & İçecek",
+    "meaning": "Şişe sarılıp kömür ateşinde pişirilen geleneksel sakatat yemeği.",
+    "example_sentence": "Gece sokak lezzeti olarak sıcacık kokoreç yedik.",
+    "tip": "İkinci hecesi ‘o’ iledir: Ko-ko-reç."
+  },
+  {
+    "id": "w168",
+    "correct": "Kolonya",
+    "wrong_variants": [
+      "Kolanya"
+    ],
+    "category": "Kişisel Bakım",
+    "meaning": "İçinde esans bulunan alkollü ferahlatıcı sıvı.",
+    "example_sentence": "Bayram ziyaretine gelen misafirlere limon kolonyası ikram edildi.",
+    "tip": "İkinci hecesi ‘o’ iledir: Ko-lon-ya."
+  },
+  {
+    "id": "w169",
+    "correct": "Kolej",
+    "wrong_variants": [
+      "Kollej"
+    ],
+    "category": "Eğitim & Okul",
+    "meaning": "Genellikle yabancı dil öğreten özel lise veya okul.",
+    "example_sentence": "Lise eğitimini yabancı dilde eğitim veren bir kolejde tamamladı.",
+    "tip": "Tek ‘l’ harfiyle yazılır: Ko-lej."
+  },
+  {
+    "id": "w170",
+    "correct": "Koleksiyon",
+    "wrong_variants": [
+      "Kolleksiyon"
+    ],
+    "category": "Hobi & Sanat",
+    "meaning": "Öğrenme, yarar veya zevk amacıyla bir araya getirilmiş nesneler bütünü.",
+    "example_sentence": "Yıllardır eski madeni para koleksiyonu yapıyor.",
+    "tip": "Tek ‘l’ harfiyle yazılır: Ko-lek-si-yon."
+  },
+  {
+    "id": "w171",
+    "correct": "Kolektif",
+    "wrong_variants": [
+      "Kollektif"
+    ],
+    "category": "Sosyal & İş",
+    "meaning": "Birçok kimsenin katılımıyla ortaklaşa yapılan.",
+    "example_sentence": "Başarı bireysel çabayla değil, kolektif çalışmayla kazanıldı.",
+    "tip": "Tek ‘l’ harfiyle yazılır: Ko-lek-tif."
+  },
+  {
+    "id": "w172",
+    "correct": "Komünist",
+    "wrong_variants": [
+      "Kominist"
+    ],
+    "category": "Siyaset & Düşünce",
+    "meaning": "Komünizm öğretisini benimseyen kimse.",
+    "example_sentence": "Tarih dersinde 20. yüzyıl siyasi akımları tartışıldı.",
+    "tip": "İlk iki sesli harf ‘o’ ve ‘ü’ şeklindedir: Ko-mü-nist."
+  },
+  {
+    "id": "w173",
+    "correct": "Komünikasyon",
+    "wrong_variants": [
+      "Komünükasyon"
+    ],
+    "category": "İletişim & Terim",
+    "meaning": "iletişim",
+    "example_sentence": "Küresel dünyada güçlü bir komünikasyon ağı şarttır.",
+    "tip": "Fransızca ‘communication’ kökenlidir: Ko-mü-ni-kas-yon."
+  },
+  {
+    "id": "w174",
+    "correct": "Konsensüs",
+    "wrong_variants": [
+      "Konsansüs"
+    ],
+    "category": "Siyaset & Uzlaşma",
+    "meaning": "uzlaşma",
+    "example_sentence": "Meclisteki partiler yeni yasa tasarısında konsensüs sağladı.",
+    "tip": "İkinci hecede ‘e’ harfi bulunur: Kon-sen-süs."
+  },
+  {
+    "id": "w175",
+    "correct": "Kontör",
+    "wrong_variants": [
+      "Kontür",
+      "Kontur"
+    ],
+    "category": "Teknoloji & İletişim",
+    "meaning": "Telefon veya sayaçlarda kullanılan ön ödemeli birim.",
+    "example_sentence": "Hattına konuşma paketi için kontör yükledi.",
+    "tip": "Son hecesi ‘ö’ harfi içerir: Kon-tör."
+  },
+  {
+    "id": "w176",
+    "correct": "Kopya",
+    "wrong_variants": [
+      "Kopye"
+    ],
+    "category": "Eğitim & Belge",
+    "meaning": "Bir belgenin veya eserin tıpkısı, sureti.",
+    "example_sentence": "Sözleşmenin imzalı bir kopyasını dosyaya koydu.",
+    "tip": "Sonunda ‘e’ değil ‘a’ vardır: Kop-ya."
+  },
+  {
+    "id": "w177",
+    "correct": "Kurdele",
+    "wrong_variants": [
+      "Kurdela",
+      "Kordale",
+      "Kurdale"
+    ],
+    "category": "Eşya & Tören",
+    "meaning": "İpek veya satenden yapılan dar süs şeridi.",
+    "example_sentence": "Açılış töreninde kırmızı kurdele protokol tarafından kesildi.",
+    "tip": "İkinci ve üçüncü hecede ‘e’ sesi yer alır: Kur-de-le."
+  },
+  {
+    "id": "w178",
+    "correct": "Kuvöz",
+    "wrong_variants": [
+      "Küvöz"
+    ],
+    "category": "Sağlık & Tıp",
+    "meaning": "yaşanak",
+    "example_sentence": "Prematüre doğan bebek birkaç gün kuvözde tutuldu.",
+    "tip": "İlk hecesi ‘u’ ile yazılır: Ku-vöz."
+  },
+  {
+    "id": "w179",
+    "correct": "Laik",
+    "wrong_variants": [
+      "Layik"
+    ],
+    "category": "Hukuk & Siyaset",
+    "meaning": "Din ve devlet işlerinin birbirinden ayrıldığı yönetim anlayışı.",
+    "example_sentence": "Türkiye Cumhuriyeti demokratik ve laik bir hukuk devletidir.",
+    "tip": "‘y’ harfi türetilmez: La-ik."
+  },
+  {
+    "id": "w180",
+    "correct": "Lavabo",
+    "wrong_variants": [
+      "Lağbo",
+      "Lavobo"
+    ],
+    "category": "Ev & Yapı",
+    "meaning": "El ve yüz yıkamaya yarayan su teknesi; tuvalet.",
+    "example_sentence": "Yemekten önce lavaboda ellerini sabunla yıkadı.",
+    "tip": "‘ğ’ harfi bulunmaz: La-va-bo."
+  },
+  {
+    "id": "w181",
+    "correct": "Naylon",
+    "wrong_variants": [
+      "Laylon"
+    ],
+    "category": "Sanayi & Malzeme",
+    "meaning": "Sentetik polimerik plastik malzeme.",
+    "example_sentence": "Pazardan alınan sebzeler naylon poşetlere kondu.",
+    "tip": "‘n’ harfiyle başlar: Nay-lon."
+  },
+  {
+    "id": "w182",
+    "correct": "Mahcup",
+    "wrong_variants": [
+      "Mahçup"
+    ],
+    "category": "Duygu & Durum",
+    "meaning": "Utangaç, sıkılgan, boynu bükük.",
+    "example_sentence": "Yaptığı hatanın farkına varınca çok mahcup oldu.",
+    "tip": "Son hecede ‘c’ harfi kullanılır: Mah-cup."
+  },
+  {
+    "id": "w183",
+    "correct": "Mahsus",
+    "wrong_variants": [
+      "Mahsuz",
+      "Masus"
+    ],
+    "category": "Günlük Konuşma",
+    "meaning": "Özgü, özel; şakadan yapılan.",
+    "example_sentence": "Bu hediyeyi mahsus senin doğum günün için seçtim.",
+    "tip": "İlk hecede ‘h’ harfi bulunur: Mah-sus."
+  },
+  {
+    "id": "w184",
+    "correct": "Makine",
+    "wrong_variants": [
+      "Makina"
+    ],
+    "category": "Teknoloji & Sanayi",
+    "meaning": "Mekanik işleri yapmaya yarayan düzenek veya aygıt.",
+    "example_sentence": "Çamaşır makinesinin programını başlattı.",
+    "tip": "Son harfi ‘a’ değil, ‘e’ ile biter: Ma-ki-ne."
+  },
+  {
+    "id": "w185",
+    "correct": "Maktul",
+    "wrong_variants": [
+      "Maktül"
+    ],
+    "category": "Hukuk & Adli",
+    "meaning": "öldürülmüş",
+    "example_sentence": "Adli tıp uzmanları maktulün ölüm saatini belirledi.",
+    "tip": "İkinci hecede ‘u’ harfi yer alır: Mak-tul."
+  },
+  {
+    "id": "w186",
+    "correct": "Manipülasyon",
+    "wrong_variants": [
+      "Manüpülasyon"
+    ],
+    "category": "Psikoloji & Sosyal",
+    "meaning": "yönlendirme, seçme",
+    "example_sentence": "Medyada yapılan manipülasyonlara karşı eleştirel olmak gerekir.",
+    "tip": "İkinci hecede ‘i’ harfi yer alır: Ma-ni-pü-las-yon."
+  },
+  {
+    "id": "w187",
+    "correct": "Matematik",
+    "wrong_variants": [
+      "Matamatik"
+    ],
+    "category": "Bilim & Eğitim",
+    "meaning": "Sayılar, formüller ve geometrik şekilleri inceleyen temel bilim.",
+    "example_sentence": "Matematik olimpiyatlarında okulumuz birinci oldu.",
+    "tip": "İkinci sesli harf ‘e’dir: Ma-te-ma-tik."
+  },
+  {
+    "id": "w188",
+    "correct": "Materyal",
+    "wrong_variants": [
+      "Mataryal"
+    ],
+    "category": "Eğitim & Bilim",
+    "meaning": "Gereç, malzeme, bir işin yapılması için kullanılan nesneler.",
+    "example_sentence": "Öğretmen derste görsel materyaller kullanarak konuyu anlattı.",
+    "tip": "İkinci sesli harf ‘e’dir: Ma-ter-yal."
+  },
+  {
+    "id": "w189",
+    "correct": "Maydanoz",
+    "wrong_variants": [
+      "Maydonoz"
+    ],
+    "category": "Yiyecek & Sebze",
+    "meaning": "Hoş kokulu, yeşil yapraklı bir mutfak bitkisi.",
+    "example_sentence": "Salatanın üzerine taze kıyılmış maydanoz serpti.",
+    "tip": "İkinci hece ‘a’ iledir: May-da-noz."
+  },
+  {
+    "id": "w190",
+    "correct": "Mevta",
+    "wrong_variants": [
+      "Mefta"
+    ],
+    "category": "Kültür & Yaşam",
+    "meaning": "ölü, ölmüş kimse",
+    "example_sentence": "Cenaze namazının ardından mevta dualarla defnedildi.",
+    "tip": "‘v’ harfiyle yazılır: Mev-ta."
+  },
+  {
+    "id": "w191",
+    "correct": "Megaloman",
+    "wrong_variants": [
+      "Megoloman",
+      "Megolaman"
+    ],
+    "category": "Psikoloji & Kişilik",
+    "meaning": "kendini çok büyük gören kimse",
+    "example_sentence": "Sürekli kendisini öven megaloman tavırları insanları sıktı.",
+    "tip": "İkinci hecede ‘a’ harfi bulunur: Me-ga-lo-man."
+  },
+  {
+    "id": "w192",
+    "correct": "Menemen",
+    "wrong_variants": [
+      "Melemen"
+    ],
+    "category": "Yiyecek & İçecek",
+    "meaning": "Domates, biber ve yumurtayla pişirilen nefis kahvaltı yemeği.",
+    "example_sentence": "Pazar sabahı kahvaltısında dumanı tüten tereyağlı menemen yaptı.",
+    "tip": "İçindeki tüm sesli harfler ‘e’dir: Me-ne-men."
+  },
+  {
+    "id": "w193",
+    "correct": "Merhem",
+    "wrong_variants": [
+      "Melhem"
+    ],
+    "category": "Sağlık & Tıp",
+    "meaning": "Deriye sürülerek uygulanan şifalı koyu yağlı karışım.",
+    "example_sentence": "Yaranın çabuk iyileşmesi için antiseptik merhem sürdü.",
+    "tip": "İlk hecede ‘r’ harfi yer alır: Mer-hem."
+  },
+  {
+    "id": "w194",
+    "correct": "Menopoz",
+    "wrong_variants": [
+      "Menapoz"
+    ],
+    "category": "Sağlık & Biyoloji",
+    "meaning": "Kadınlarda doğurganlık döneminin sona ermesi evresi.",
+    "example_sentence": "Menopoz döneminde düzenli egzersiz ve kalsiyum desteği önerilir.",
+    "tip": "İkinci sesli harf ‘o’dur: Me-no-poz."
+  },
+  {
+    "id": "w195",
+    "correct": "Mantalite",
+    "wrong_variants": [
+      "Mentalite"
+    ],
+    "category": "Düşünce & Sosyal",
+    "meaning": "anlayış",
+    "example_sentence": "Takımın yeni antrenörü sahada kazanma mantalitesini oturttu.",
+    "tip": "İlk hece ‘man-’ ile başlar: Man-ta-li-te."
+  },
+  {
+    "id": "w196",
+    "correct": "Menisküs",
+    "wrong_variants": [
+      "Menüsküs"
+    ],
+    "category": "Sağlık & Vücut",
+    "meaning": "Diz ekleminde bulunan kıkırdak dokusu.",
+    "example_sentence": "Halı sahada dizini burkunca menisküs yırtığı teşhisi kondu.",
+    "tip": "İkinci hecede ‘i’ harfi yer alır: Me-nis-küs."
+  },
+  {
+    "id": "w197",
+    "correct": "Meyve",
+    "wrong_variants": [
+      "Meyva"
+    ],
+    "category": "Yiyecek & Tarım",
+    "meaning": "Bitkilerin tohumlarını taşıyan tatlı veya ekşi yenebilen bölümü.",
+    "example_sentence": "Yemekten sonra sofraya taze mevsim meyveleri getirildi.",
+    "tip": "Son hecesi ‘ve’ ile biter: Mey-ve."
+  },
+  {
+    "id": "w198",
+    "correct": "Mide",
+    "wrong_variants": [
+      "Miğde"
+    ],
+    "category": "Biyoloji & Vücut",
+    "meaning": "Yemek borusu ile onikiparmak bağırsağı arasındaki sindirim organı.",
+    "example_sentence": "Acılı yemekleri fazla kaçırınca midesi yandı.",
+    "tip": "‘ğ’ harfi içermez: Mi-de."
+  },
+  {
+    "id": "w199",
+    "correct": "Makosen",
+    "wrong_variants": [
+      "Mokasen"
+    ],
+    "category": "Giyim & Ayakkabı",
+    "meaning": "kısa ökçeli, bağsız ayakkabı",
+    "example_sentence": "Takım elbisenin altına kahverengi şık bir makosen giydi.",
+    "tip": "İlk hece ‘ma-’ ile başlar: Ma-ko-sen."
+  },
+  {
+    "id": "w200",
+    "correct": "Motosiklet",
+    "wrong_variants": [
+      "Motorsiklet"
+    ],
+    "category": "Araç & Ulaşım",
+    "meaning": "İki veya üç tekerlekli motorlu taşıt.",
+    "example_sentence": "Trafik sıkışıklığına takılmamak için motosiklet kullanıyor.",
+    "tip": "İlk hecede ‘r’ harfi bulunmaz: Mo-to-sik-let."
+  },
+  {
+    "id": "w201",
+    "correct": "Mozaik",
+    "wrong_variants": [
+      "Mozayik"
+    ],
+    "category": "Sanat & Mimari",
+    "meaning": "Farklı renklerdeki küçük taş veya cam parçalarının yan yana getirilmesiyle oluşan resim.",
+    "example_sentence": "Zeugma Antik Kenti'ndeki mozaikler göz alıcı bir güzelliğe sahip.",
+    "tip": "‘y’ harfi türetilmez: Mo-za-ik."
+  },
+  {
+    "id": "w202",
+    "correct": "Menü",
+    "wrong_variants": [
+      "Mönü"
+    ],
+    "category": "Yiyecek & Restoran",
+    "meaning": "yemek listesi",
+    "example_sentence": "Garson masaya günün spesiyallerini içeren menüyü bıraktı.",
+    "tip": "İlk hecede ‘e’ harfi yer alır: Me-nü."
+  },
+  {
+    "id": "w203",
+    "correct": "Muhacir",
+    "wrong_variants": [
+      "Muacir"
+    ],
+    "category": "Tarih & Toplum",
+    "meaning": "Göçmen, bir ülkeden başka bir ülkeye göç eden kimse.",
+    "example_sentence": "Balkan muhacirleri zengin kültürlerini yanlarında getirdiler.",
+    "tip": "İçinde ‘h’ harfi bulunur: Mu-ha-cir."
+  },
+  {
+    "id": "w204",
+    "correct": "Muvaffak",
+    "wrong_variants": [
+      "Muaffak"
+    ],
+    "category": "Resmi & Yaşam",
+    "meaning": "Başarılı olmuş, amacına ulaşmış.",
+    "example_sentence": "Zorlu mülakat sürecinde muvaffak oldu.",
+    "tip": "Tek ‘v’ ve çift ‘f’ harfiyle yazılır: Mu-vaf-fak."
+  },
+  {
+    "id": "w205",
+    "correct": "Murdar",
+    "wrong_variants": [
+      "Mundar"
+    ],
+    "category": "Günlük Konuşma",
+    "meaning": "kirli, pis",
+    "example_sentence": "Kedi uzanamadığı ciğere murdar der.",
+    "tip": "Farsça kökenlidir, ‘r’ harfi içerir: Mur-dar."
+  },
+  {
+    "id": "w206",
+    "correct": "Muzdarip",
+    "wrong_variants": [
+      "Mustarip"
+    ],
+    "category": "Duygu & Sağlık",
+    "meaning": "Izdırap çeken, bir dertten ötürü acı veya sıkıntı duyan.",
+    "example_sentence": "Uzun süredir kronik bel ağrısından muzdaripti.",
+    "tip": "‘z’ harfiyle yazılır: Muz-da-rip."
+  },
+  {
+    "id": "w207",
+    "correct": "Muşamba",
+    "wrong_variants": [
+      "Muşanba"
+    ],
+    "category": "Ev & Eşya",
+    "meaning": "Su geçirmez su geçirmez bez veya yer döşemesi.",
+    "example_sentence": "Mutfak masasının üzerine desenli bir muşamba örttü.",
+    "tip": "‘b’ harfinden önce ‘m’ gelir: Mu-şam-ba."
+  },
+  {
+    "id": "w208",
+    "correct": "Muzır",
+    "wrong_variants": [
+      "Muzur"
+    ],
+    "category": "Kişilik & Günlük",
+    "meaning": "zararlı",
+    "example_sentence": "Muzır çocuk sokakta komşulara şakalar yapıyordu.",
+    "tip": "‘ı’ harfiyle yazılır: Mu-zır."
+  },
+  {
+    "id": "w209",
+    "correct": "Minibüs",
+    "wrong_variants": [
+      "Münübüs"
+    ],
+    "category": "Ulaşım & Taşıt",
+    "meaning": "Küçük otobüs, dolmuş aracı.",
+    "example_sentence": "Sabah işe giderken durağa yanaşan ilk minibüse bindi.",
+    "tip": "İlk hecesi ‘mi-’ iledir: Mi-ni-büs."
+  },
+  {
+    "id": "w210",
+    "correct": "Müracaat",
+    "wrong_variants": [
+      "Müracat"
+    ],
+    "category": "Resmi & İş",
+    "meaning": "Başvuru, bir iş için yetkili makama başvurma.",
+    "example_sentence": "Pasaport yenileme müracaatını internetten tamamladı.",
+    "tip": "Çift ‘a’ harfiyle yazılır: Mü-ra-ca-at."
+  },
+  {
+    "id": "w211",
+    "correct": "Mürüvvet",
+    "wrong_variants": [
+      "Mürüvet",
+      "Mürivet"
+    ],
+    "category": "Kültür & Aile",
+    "meaning": "cömertlik, yiğitlik",
+    "example_sentence": "Anne ve babalar evlatlarının mürüvvetini görmeyi çok ister.",
+    "tip": "İçinde ‘ü’ harfi yer alır: Mü-rüv-vet."
+  },
+  {
+    "id": "w212",
+    "correct": "Müsait",
+    "wrong_variants": [
+      "Müsayit"
+    ],
+    "category": "Sosyal & Günlük",
+    "meaning": "Uygun, elverişli, müsait zamanı olan.",
+    "example_sentence": "Eğer müsaitseniz yarın kahve içmeye gelelim.",
+    "tip": "‘y’ harfi türetilmez: Mü-sa-it."
+  },
+  {
+    "id": "w213",
+    "correct": "Müspet",
+    "wrong_variants": [
+      "Müsbet"
+    ],
+    "category": "Bilim & Düşünce",
+    "meaning": "Olumlu, pozitif, kanıtlanmış.",
+    "example_sentence": "Yaptığımız başvuruya nihayet müspet bir cevap aldık.",
+    "tip": "‘p’ harfi ile yazılır: Müs-pet."
+  },
+  {
+    "id": "w214",
+    "correct": "Müsvedde",
+    "wrong_variants": [
+      "Müsvette"
+    ],
+    "category": "Eğitim & Yazı",
+    "meaning": "Bir yazının temize çekilmeden önceki taslak hali.",
+    "example_sentence": "Kompozisyonunu önce müsvedde kağıdına karaladı.",
+    "tip": "Çift ‘d’ harfiyle yazılır: Müs-ved-de."
+  },
+  {
+    "id": "w215",
+    "correct": "Müteakip",
+    "wrong_variants": [
+      "Mütaakip"
+    ],
+    "category": "Resmi & Zaman",
+    "meaning": "Ardından gelen, sonradan gelen, takip eden.",
+    "example_sentence": "Toplantıyı müteakip akşam yemeğine geçildi.",
+    "tip": "‘e’ harfiyle yazılır: Mü-te-a-kip."
+  },
+  {
+    "id": "w216",
+    "correct": "Müteahhit",
+    "wrong_variants": [
+      "Mütahit"
+    ],
+    "category": "Meslek & İnşaat",
+    "meaning": "Bir yapının inşasını üstlenen yüklenici.",
+    "example_sentence": "Konut projesinin müteahhidi inşaatı zamanında teslim etti.",
+    "tip": "Arapça kökenlidir, çift ‘h’ harfiyle yazılır: Mü-te-ah-hit."
+  },
+  {
+    "id": "w217",
+    "correct": "Lanet",
+    "wrong_variants": [
+      "Nalet"
+    ],
+    "category": "Duygu & Söz",
+    "meaning": "Tanrı'nın veya insanların gazabı, kargış.",
+    "example_sentence": "Bütün gün aksilikler peşini bırakmayınca içinden söylendi.",
+    "tip": "‘l’ ile başlar: La-net."
+  },
+  {
+    "id": "w218",
+    "correct": "Natürel",
+    "wrong_variants": [
+      "Naturel"
+    ],
+    "category": "Doğa & Ürün",
+    "meaning": "doğal",
+    "example_sentence": "Sabah kahvaltısında natürel sızma zeytinyağı tüketti.",
+    "tip": "Fransızca ‘naturel’ kökenlidir, ‘ü’ içerir: Na-tü-rel."
+  },
+  {
+    "id": "w219",
+    "correct": "Nergis",
+    "wrong_variants": [
+      "Nergiz"
+    ],
+    "category": "Bitkiler & Doğa",
+    "meaning": "Beyaz veya sarı çiçekli, çok güzel kokulu süs bitkisi.",
+    "example_sentence": "Vazodaki taze nergisler tüm odayı mis gibi kokuttu.",
+    "tip": "Son harfi ‘s’ ile biter: Ner-gis."
+  },
+  {
+    "id": "w220",
+    "correct": "Nispet",
+    "wrong_variants": [
+      "Nisbet"
+    ],
+    "category": "Sosyal & Günlük",
+    "meaning": "Oran; birini kıskandırmak veya kızdırmak amacıyla yapılan hareket.",
+    "example_sentence": "Arkadaşına nispet yaparcasına yeni arabasıyla turladı.",
+    "tip": "‘p’ harfi ile yazılır: Nis-pet."
+  },
+  {
+    "id": "w221",
+    "correct": "Nötr",
+    "wrong_variants": [
+      "Nötür"
+    ],
+    "category": "Bilim & Fizik",
+    "meaning": "etkisiz",
+    "example_sentence": "Kimyasal çözeltinin pH değeri tam nötr çıktı.",
+    "tip": "Tek hecelidir, ‘ü’ harfi türetilmez: Nötr."
+  },
+  {
+    "id": "w222",
+    "correct": "Oje",
+    "wrong_variants": [
+      "Oce"
+    ],
+    "category": "Kozmetik & Bakım",
+    "meaning": "Tırnaklara sürülen renkli koruyucu cila.",
+    "example_sentence": "Tırnaklarına kırmızı renkli parlak bir oje sürdü.",
+    "tip": "‘c’ değil, ‘j’ harfiyle yazılır: O-je."
+  },
+  {
+    "id": "w223",
+    "correct": "Oksijen",
+    "wrong_variants": [
+      "Okşizen"
+    ],
+    "category": "Bilim & Element",
+    "meaning": "Canlıların solunumu için vazgeçilmez olan renksiz gaz element.",
+    "example_sentence": "Yaylaya çıkınca temiz oksijeni derin derin içimize çektik.",
+    "tip": "‘ks’ ve ‘j’ harflerine dikkat: Ok-si-jen."
+  },
+  {
+    "id": "w224",
+    "correct": "Operasyon",
+    "wrong_variants": [
+      "Oparasyon"
+    ],
+    "category": "Sağlık & Güvenlik",
+    "meaning": "Cerrahi ameliyat; planlı askeri veya ticari harekat.",
+    "example_sentence": "Doktorlar başarılı bir cerrahi operasyon gerçekleştirdi.",
+    "tip": "İlk hece ‘o’ sesiyle başlar: O-pe-ras-yon."
+  },
+  {
+    "id": "w225",
+    "correct": "Ofsayt",
+    "wrong_variants": [
+      "Opsayd"
+    ],
+    "category": "Spor & Futbol",
+    "meaning": "Futbolda hücum oyuncusunun toptan ve rakipten önde olması kural dışılığı.",
+    "example_sentence": "Hakem atılan golü ofsayt gerekçesiyle iptal etti.",
+    "tip": "İngilizce ‘offside’ kökenlidir, ‘f’ ve ‘t’ ile yazılır: Of-sayt."
+  },
+  {
+    "id": "w226",
+    "correct": "Şoke olmak",
+    "wrong_variants": [
+      "Şok olmak"
+    ],
+    "category": "Duygu & Durum",
+    "meaning": "Büyük bir şaşkınlık ve sarsıntı yaşamak.",
+    "example_sentence": "Haber bültenindeki acı haberi duyunca adeta şoke oldu.",
+    "tip": "Fransızca ‘choqué’ kökenlidir, ‘e’ harfiyle biter: Şoke olmak."
+  },
+  {
+    "id": "w227",
+    "correct": "Öge",
+    "wrong_variants": [
+      "Öğe"
+    ],
+    "category": "Dil Bilgisi & Bilim",
+    "meaning": "Bir bütünü oluşturan parçalardan her biri, unsur.",
+    "example_sentence": "Türkçe öğretmenimiz cümlenin temel ögelerini tahtaya yazdı.",
+    "tip": "‘ğ’ değil, ‘g’ harfiyle yazılır: Ö-ge."
+  },
+  {
+    "id": "w228",
+    "correct": "Ötanazi",
+    "wrong_variants": [
+      "Ötenazi"
+    ],
+    "category": "Tıp & Hukuk",
+    "meaning": "ölme hakkı",
+    "example_sentence": "Bazı Avrupa ülkelerinde ötanazi yasal düzenlemelerle uygulanmaktadır.",
+    "tip": "İlk iki sesli harf ‘ö’ ve ‘a’ şeklindedir: Ö-ta-na-zi."
+  },
+  {
+    "id": "w229",
+    "correct": "Palyaço",
+    "wrong_variants": [
+      "Palyanço",
+      "Palyoça"
+    ],
+    "category": "Sanat & Gösteri",
+    "meaning": "Sirk ve eğlencelerde yüzü boyalı, komik giysili gösterici.",
+    "example_sentence": "Doğum günü partisine gelen sevimli palyaço çocukları çok eğlendirdi.",
+    "tip": "İtalyanca ‘pagliaccio’ kökenlidir, ‘l-y’ harfleriyle yazılır: Pal-ya-ço."
+  },
+  {
+    "id": "w230",
+    "correct": "Panorama",
+    "wrong_variants": [
+      "Panaroma"
+    ],
+    "category": "Sanat & Doğa",
+    "meaning": "genel görünüm",
+    "example_sentence": "Kalenin tepesinden şehrin muhteşem bir panoramasını seyrettik.",
+    "tip": "İkinci hecesi ‘o’dur: Pa-no-ra-ma."
+  },
+  {
+    "id": "w231",
+    "correct": "Pantolon",
+    "wrong_variants": [
+      "Pantalon"
+    ],
+    "category": "Giyim & Moda",
+    "meaning": "Beli saran, paçaları ayak bileklerine kadar inen giysi.",
+    "example_sentence": "Mezuniyet gecesi için siyah kumaş bir pantolon satın aldı.",
+    "tip": "İkinci ve üçüncü hecede ‘o’ sesi vardır: Pan-to-lon."
+  },
+  {
+    "id": "w232",
+    "correct": "Paragraf",
+    "wrong_variants": [
+      "Parağraf"
+    ],
+    "category": "Edebiyat & Yazı",
+    "meaning": "Bir düşünceyi açıklayan satır başıyla başlayan yazı bölümü.",
+    "example_sentence": "Sınavdaki uzun paragraf sorularını dikkatle okumak gerekir.",
+    "tip": "Son hecesi ‘raf’ ile biter: Pa-rag-raf."
+  },
+  {
+    "id": "w233",
+    "correct": "Pardösü",
+    "wrong_variants": [
+      "Pardesü"
+    ],
+    "category": "Giyim & Dış Giyim",
+    "meaning": "Mevsim geçişlerinde giyilen hafif kumaş üstlük.",
+    "example_sentence": "Sonbahar rüzgarından korunmak için pardösüsünün yakasını kaldırdı.",
+    "tip": "İkinci hecede ‘ö’ harfi bulunur: Par-dö-sü."
+  },
+  {
+    "id": "w234",
+    "correct": "Paralel",
+    "wrong_variants": [
+      "Parelel"
+    ],
+    "category": "Geometri & Coğrafya",
+    "meaning": "Birbirine eşit uzaklıkta bulunan ve hiç kesişmeyen çizgiler.",
+    "example_sentence": "Tren rayları kilometrelerce birbirine paralel şekilde uzanır.",
+    "tip": "İkinci hecede ‘a’ harfi yer alır: Pa-ra-lel."
+  },
+  {
+    "id": "w235",
+    "correct": "Perende",
+    "wrong_variants": [
+      "Parende"
+    ],
+    "category": "Spor & Akrobasi",
+    "meaning": "havada dönerek atılan takla",
+    "example_sentence": "Jimnastikçi minderde art arda üç perende attı.",
+    "tip": "Farsça kökenlidir, ilk hece ‘pe-’ iledir: Pe-ren-de."
+  },
+  {
+    "id": "w236",
+    "correct": "Parlamenter",
+    "wrong_variants": [
+      "Parlementer"
+    ],
+    "category": "Siyaset & Hukuk",
+    "meaning": "Milletvekili; parlamentoyla ilgili olan.",
+    "example_sentence": "Avrupa Konseyi parlamenterleri ortak bildiriye imza attı.",
+    "tip": "Fransızca ‘parlementaire’ kökenlidir: Par-la-men-ter."
+  },
+  {
+    "id": "w237",
+    "correct": "Parlamento",
+    "wrong_variants": [
+      "Parlemento"
+    ],
+    "category": "Siyaset & Hukuk",
+    "meaning": "Milletvekillerinden oluşan yasama meclisi.",
+    "example_sentence": "Bütçe görüşmeleri parlamentoda sabaha kadar sürdü.",
+    "tip": "İkinci hecede ‘a’ harfi yer alır: Par-la-men-to."
+  },
+  {
+    "id": "w238",
+    "correct": "Fayton",
+    "wrong_variants": [
+      "Payton"
+    ],
+    "category": "Ulaşım & Tarih",
+    "meaning": "Tek veya çift atla çekilen dört tekerlekli körüklü araba.",
+    "example_sentence": "Adalar'da nostaljik fayton turları geçmişte çok popülerdi.",
+    "tip": "‘f’ harfi ile başlar: Fay-ton."
+  },
+  {
+    "id": "w239",
+    "correct": "Pembe",
+    "wrong_variants": [
+      "Penbe"
+    ],
+    "category": "Renkler & Sanat",
+    "meaning": "Açık kırmızı renk.",
+    "example_sentence": "Bahar geldiğinde bahçedeki şeftali ağaçları pembe çiçekler açtı.",
+    "tip": "‘b’ harfinden önce ‘n’ değil ‘m’ kuralı: Pem-be."
+  },
+  {
+    "id": "w240",
+    "correct": "Peştamal",
+    "wrong_variants": [
+      "Peştemal"
+    ],
+    "category": "Tekstil & Hamam",
+    "meaning": "Hamamda veya banyoda bele sarılan dokuma bez.",
+    "example_sentence": "Hamama girerken pamuklu çizgili bir peştamal kuşandı.",
+    "tip": "İkinci sesli harf ‘a’dır: Peş-ta-mal."
+  },
+  {
+    "id": "w241",
+    "correct": "Bisiklet",
+    "wrong_variants": [
+      "Pisiklet"
+    ],
+    "category": "Araç & Spor",
+    "meaning": "İki tekerlekli, pedalla hareket eden insan gücü aracı.",
+    "example_sentence": "Hafta sonları sahil yolunda bisiklet sürmek harika bir spor.",
+    "tip": "‘b’ harfiyle başlar: Bi-sik-let."
+  },
+  {
+    "id": "w242",
+    "correct": "Program",
+    "wrong_variants": [
+      "Proğram",
+      "Prooram"
+    ],
+    "category": "Teknoloji & Medya",
+    "meaning": "Belirli bir amaca yönelik plan; televizyon yayını; yazılım.",
+    "example_sentence": "Haftalık çalışma programını ajandasına tek tek not etti.",
+    "tip": "‘ğ’ harfi içermez: Prog-ram."
+  },
+  {
+    "id": "w243",
+    "correct": "Proletarya",
+    "wrong_variants": [
+      "Proleterya"
+    ],
+    "category": "Siyaset & Toplum",
+    "meaning": "emekçi sınıfı",
+    "example_sentence": "Sanayi Devrimi sonrası Avrupa'da proletarya hareketi güçlendi.",
+    "tip": "Fransızca ‘prolétariat’ kökenlidir: Pro-le-tar-ya."
+  },
+  {
+    "id": "w244",
+    "correct": "Promosyon",
+    "wrong_variants": [
+      "Promasyon"
+    ],
+    "category": "Ticaret & Reklam",
+    "meaning": "özendirme",
+    "example_sentence": "Bankalar emeklilere yüksek promosyon ödemesi yapıyor.",
+    "tip": "Fransızca ‘promotion’ kökenlidir, ‘o’ harfleriyle yazılır: Pro-mos-yon."
+  },
+  {
+    "id": "w245",
+    "correct": "Provokatör",
+    "wrong_variants": [
+      "Provakatör"
+    ],
+    "category": "Siyaset & Toplum",
+    "meaning": "kışkırtmacı",
+    "example_sentence": "Miting alanında olay çıkarmak isteyen provokatörler yakalandı.",
+    "tip": "İkinci ve dördüncü hecede ‘o’ harfi bulunur: Pro-vo-ka-tör."
+  },
+  {
+    "id": "w246",
+    "correct": "Psikiyatr",
+    "wrong_variants": [
+      "Psikiyatrist"
+    ],
+    "category": "Sağlık & Tıp",
+    "meaning": "Ruh sağlığı ve hastalıkları alanında uzmanlaşmış tıp hekimi.",
+    "example_sentence": "Stres ve uyku bozukluğu şikayetiyle bir psikiyatra başvurdu.",
+    "tip": "TDK'ye göre ‘psikiyatrist’ yerine ‘psikiyatr’ biçimi de tercih edilir: Psi-ki-yatr."
+  },
+  {
+    "id": "w247",
+    "correct": "Radyasyon",
+    "wrong_variants": [
+      "Radyosyon"
+    ],
+    "category": "Bilim & Fizik",
+    "meaning": "Elektromanyetik dalgalar veya parçacıklar biçiminde yayılan ışıma.",
+    "example_sentence": "Röntgen odalarında kurşun kaplamalar radyasyonu engeller.",
+    "tip": "İkinci hecesi ‘a’ ile yazılır: Rad-yas-yon."
+  },
+  {
+    "id": "w248",
+    "correct": "Rakam",
+    "wrong_variants": [
+      "Rakkam"
+    ],
+    "category": "Matematik & Sayılar",
+    "meaning": "Sayıları göstermek için kullanılan sembollerin her biri (0-9).",
+    "example_sentence": "Telefon numarasının son rakamını bir türlü hatırlayamadı.",
+    "tip": "Tek ‘k’ harfiyle yazılır: Ra-kam."
+  },
+  {
+    "id": "w249",
+    "correct": "Rastlantı",
+    "wrong_variants": [
+      "Raslantı"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Önceden planlanmamış, tesadüfi olay veya karşılaşma.",
+    "example_sentence": "Yıllar sonra eski bir dostla karşılaşmamız harika bir rastlantıydı.",
+    "tip": "İçinde ‘t’ harfi bulunur: Rast-lan-tı."
+  },
+  {
+    "id": "w250",
+    "correct": "Rastgele",
+    "wrong_variants": [
+      "Rasgele"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Seçmeden, gelişigüzel, tesadüfi olarak.",
+    "example_sentence": "Kitaplıktan rastgele bir roman çekip okumaya başladı.",
+    "tip": "‘t’ harfi düşürülmez ve bitişik yazılır: Rast-ge-le."
+  },
+  {
+    "id": "w251",
+    "correct": "Rövanş",
+    "wrong_variants": [
+      "Revanş"
+    ],
+    "category": "Spor & Rekabet",
+    "meaning": "Yenilgiyle sonuçlanan bir karşılaşmanın ardından yapılan ikinci maç.",
+    "example_sentence": "Takımımız geçen haftaki mağlubiyetin rövanşını farklı kazandı.",
+    "tip": "İlk hecede ‘ö’ harfi bulunur: Rö-vanş."
+  },
+  {
+    "id": "w252",
+    "correct": "Rezervasyon",
+    "wrong_variants": [
+      "Rezarvasyon"
+    ],
+    "category": "Hizmet & Turizm",
+    "meaning": "Otel, restoran veya uçakta önceden yer ayırtma işlemi.",
+    "example_sentence": "Bayram tatili için otel rezervasyonunu şimdiden tamamladı.",
+    "tip": "İkinci hecesi ‘e’ harfidir: Re-zer-vas-yon."
+  },
+  {
+    "id": "w253",
+    "correct": "Risk",
+    "wrong_variants": [
+      "Riks"
+    ],
+    "category": "Ekonomi & Yaşam",
+    "meaning": "Zarara uğrama veya tehlikeye girme olasılığı.",
+    "example_sentence": "Finansal yatırımlarda risk yönetimini iyi planlamak gerekir.",
+    "tip": "‘ks’ ile biter, ‘iks’ değil: Risk."
+  },
+  {
+    "id": "w254",
+    "correct": "Romen rakamları",
+    "wrong_variants": [
+      "Roma rakamları"
+    ],
+    "category": "Tarih & Matematik",
+    "meaning": "Eski Romalıların kullandığı harflerle oluşturulan sayı sistemi (I, V, X).",
+    "example_sentence": "Kitabın giriş bölümü Romen rakamlarıyla numaralandırılmıştı.",
+    "tip": "‘Roma’ değil, ‘Romen rakamları’ şeklinde kullanılır."
+  },
+  {
+    "id": "w255",
+    "correct": "Seda",
+    "wrong_variants": [
+      "Sada"
+    ],
+    "category": "Kültür & Sanat",
+    "meaning": "ses",
+    "example_sentence": "Şairin 'Baki kalan bu kubbede bir hoş sada imiş' dizesi çok ünlüdür.",
+    "tip": "‘e’ harfiyle yazılır: Se-da."
+  },
+  {
+    "id": "w256",
+    "correct": "Sefa",
+    "wrong_variants": [
+      "Safa"
+    ],
+    "category": "Duygu & Yaşam",
+    "meaning": "gönül rahatlığı",
+    "example_sentence": "Deniz kenarında çayını yudumlarken adeta sefa sürüyordu.",
+    "tip": "‘e’ harfiyle yazılır: Se-fa."
+  },
+  {
+    "id": "w257",
+    "correct": "Sağanak",
+    "wrong_variants": [
+      "Sağnak"
+    ],
+    "category": "Hava Durumu & Doğa",
+    "meaning": "Birdenbire başlayan ve genellikle kısa süren şiddetli yağmur.",
+    "example_sentence": "Aniden bastıran sağanak yağış sebebiyle caddeler göle döndü.",
+    "tip": "İçinde ‘ğ’ harfi bulunur: Sa-ğa-nak."
+  },
+  {
+    "id": "w258",
+    "correct": "Sandviç",
+    "wrong_variants": [
+      "Sandoviç",
+      "Sandöviç",
+      "Sandüviç"
+    ],
+    "category": "Yiyecek & İçecek",
+    "meaning": "İki ekmek dilimi arasına çeşitli malzemeler konularak hazırlanan yiyecek.",
+    "example_sentence": "Öğle arasında peynirli ve domatesli pratik bir sandviç yedi.",
+    "tip": "İngilizce ‘sandwich’ kökenlidir: Sand-viç."
+  },
+  {
+    "id": "w259",
+    "correct": "Satılık",
+    "wrong_variants": [
+      "Satlık"
+    ],
+    "category": "Ticaret & Emlak",
+    "meaning": "Satılmak üzere piyasaya çıkarılmış olan.",
+    "example_sentence": "Caddenin köşesindeki dükkanın camına satılık ilanı asıldı.",
+    "tip": "‘ı’ harfi düşürülmez: Sa-tı-lık."
+  },
+  {
+    "id": "w260",
+    "correct": "Selektör",
+    "wrong_variants": [
+      "Sellektör"
+    ],
+    "category": "Araç & Trafik",
+    "meaning": "Taşıtlarda uzun ve kısa farları art arda yakarak uyarı verme düzeneği.",
+    "example_sentence": "Karşıdan gelen sürücü selektör yaparak yol verdi.",
+    "tip": "Tek ‘l’ harfiyle yazılır: Se-lek-tör."
+  },
+  {
+    "id": "w261",
+    "correct": "Seremoni",
+    "wrong_variants": [
+      "Seramoni"
+    ],
+    "category": "Kültür & Tören",
+    "meaning": "tören",
+    "example_sentence": "Olimpiyat oyunlarının açılış seremonisi nefes kesti.",
+    "tip": "Fransızca ‘cérémonie’ kökenlidir: Se-re-mo-ni."
+  },
+  {
+    "id": "w262",
+    "correct": "Serbest",
+    "wrong_variants": [
+      "Serbes"
+    ],
+    "category": "Sosyal & Hukuk",
+    "meaning": "Hiçbir şarta veya kısıtlamaya bağlı olmayan, özgür.",
+    "example_sentence": "Hafta sonu serbest kıyafet uygulaması başladı.",
+    "tip": "Sonunda ‘t’ harfi bulunur: Ser-best."
+  },
+  {
+    "id": "w263",
+    "correct": "Seyahat",
+    "wrong_variants": [
+      "Seyehat"
+    ],
+    "category": "Gezi & Turizm",
+    "meaning": "Yolculuk, bir yerden başka bir yere gitme.",
+    "example_sentence": "Yaz tatilinde Ege kıyılarına keyifli bir seyahat planladılar.",
+    "tip": "İkinci hecesi ‘a’ ile yazılır: Se-ya-hat."
+  },
+  {
+    "id": "w264",
+    "correct": "Sezaryen",
+    "wrong_variants": [
+      "Sezeryan"
+    ],
+    "category": "Sağlık & Tıp",
+    "meaning": "Doğumun cerrahi bir operasyonla gerçekleştirilmesi.",
+    "example_sentence": "Bebek ve annenin sağlığı için doktor sezaryen doğum kararı aldı.",
+    "tip": "Fransızca ‘césarienne’ kökenlidir: Se-zar-yen."
+  },
+  {
+    "id": "w265",
+    "correct": "Sohbet",
+    "wrong_variants": [
+      "Sohpet"
+    ],
+    "category": "Sosyal & İletişim",
+    "meaning": "Dostça, samimi ve karşılıklı konuşma, hasbihal.",
+    "example_sentence": "Çay ocağında dostlarla sıcak bir sohbet ettik.",
+    "tip": "‘b’ harfiyle yazılır: Soh-bet."
+  },
+  {
+    "id": "w266",
+    "correct": "Soykırım",
+    "wrong_variants": [
+      "Soy kırımı"
+    ],
+    "category": "Tarih & Hukuk",
+    "meaning": "Bir insan topluluğunu veya ırkı planlı şekilde yok etme suçu.",
+    "example_sentence": "İnsanlık suçu olan soykırım uluslararası mahkemelerde yargılanır.",
+    "tip": "Bitişik yazılır: Soy-kı-rım."
+  },
+  {
+    "id": "w267",
+    "correct": "Stadyum",
+    "wrong_variants": [
+      "Statyum"
+    ],
+    "category": "Spor & Tesis",
+    "meaning": "Spor müsabakalarının yapıldığı büyük tribünlü alan.",
+    "example_sentence": "Derbi maçını izlemek için stadyumu binlerce taraftar doldurdu.",
+    "tip": "‘a’ harfi türetilmez: Stad-yum."
+  },
+  {
+    "id": "w268",
+    "correct": "Subasman",
+    "wrong_variants": [
+      "Su basmanı"
+    ],
+    "category": "İnşaat & Mimari",
+    "meaning": "oturmalık",
+    "example_sentence": "Evin subasman perdesi neme karşı özel yalıtımla kaplandı.",
+    "tip": "Fransızca ‘soubassement’ kökenlidir: Su-bas-man."
+  },
+  {
+    "id": "w269",
+    "correct": "Supap",
+    "wrong_variants": [
+      "Subap",
+      "Supab",
+      "Sibop"
+    ],
+    "category": "Teknoloji & Motor",
+    "meaning": "Borularda veya motor silindirlerinde gaz ve sıvı akışını denetleyen vana.",
+    "example_sentence": "Araba motorunun supap ayarları serviste yeniden yapıldı.",
+    "tip": "‘u’ ve ‘a’ harfleriyle yazılır: Su-pap."
+  },
+  {
+    "id": "w270",
+    "correct": "Süveter",
+    "wrong_variants": [
+      "Sueter"
+    ],
+    "category": "Giyim & Moda",
+    "meaning": "Genellikle kolları olmayan, trikodan örülmüş üst giysisi.",
+    "example_sentence": "Gömleğin üzerine lacivert bir süveter giyince çok şık oldu.",
+    "tip": "İlk hecesi ‘sü-’ iledir: Sü-ve-ter."
+  },
+  {
+    "id": "w271",
+    "correct": "Sütyen",
+    "wrong_variants": [
+      "Südyen",
+      "Sudyen"
+    ],
+    "category": "Giyim & İç Giyim",
+    "meaning": "Kadınların göğüslerini toparlayıcı iç çamaşırı.",
+    "example_sentence": "Spor yaparken göğsü destekleyen pamuklu sütyen modelleri tercih edilir.",
+    "tip": "‘t’ ve ‘y’ yan yanadır: Süt-yen."
+  },
+  {
+    "id": "w272",
+    "correct": "Sukutuhayal",
+    "wrong_variants": [
+      "Sükûtuhayal"
+    ],
+    "category": "Duygu & Durum",
+    "meaning": "hayal kırıklığı",
+    "example_sentence": "Sınavdan beklediği sonucu alamayınca derin bir sukutuhayale uğradı.",
+    "tip": "Arapça kökenlidir, ‘u’ harfiyle başlar: Su-ku-tu-ha-yal."
+  },
+  {
+    "id": "w273",
+    "correct": "Stüdyo",
+    "wrong_variants": [
+      "Sütüdyo"
+    ],
+    "category": "Sanat & Medya",
+    "meaning": "Sanatçıların çalıştığı özel ses, film veya fotoğraf atölyesi.",
+    "example_sentence": "Müzik grubu yeni albüm kayıtları için stüdyoya kapandı.",
+    "tip": "‘ü’ harfiyle yazılır: Stüd-yo."
+  },
+  {
+    "id": "w274",
+    "correct": "Şanzıman",
+    "wrong_variants": [
+      "Şanzuman"
+    ],
+    "category": "Araç & Mekanik",
+    "meaning": "Motorlu taşıtlarda vites kutusu, hız değiştirme mekanizması.",
+    "example_sentence": "Aracın otomatik şanzıman yağı periyodik bakımda değiştirildi.",
+    "tip": "İkinci hecede ‘ı’ harfi yer alır: Şan-zı-man."
+  },
+  {
+    "id": "w275",
+    "correct": "Şarj",
+    "wrong_variants": [
+      "Şarz"
+    ],
+    "category": "Teknoloji & Cihaz",
+    "meaning": "Bir pil veya aküye elektrik enerjisi doldurma işlemi.",
+    "example_sentence": "Telefonumun şarjı bitmek üzere olduğu için prize taktım.",
+    "tip": "Son harfi ‘j’ ile biter: Şarj."
+  },
+  {
+    "id": "w276",
+    "correct": "Şaibe",
+    "wrong_variants": [
+      "Şayibe"
+    ],
+    "category": "Hukuk & Toplum",
+    "meaning": "Şüphe uyandıran durum, leke, kir.",
+    "example_sentence": "İhalede herhangi bir şaibe olmaması için süreç şeffaf yürütüldü.",
+    "tip": "‘y’ harfi türetilmez: Şa-i-be."
+  },
+  {
+    "id": "w277",
+    "correct": "Şemsiye",
+    "wrong_variants": [
+      "Şemşiye"
+    ],
+    "category": "Aksesuar & Günlük",
+    "meaning": "Yağmurdan veya güneşten korunmak için kullanılan katlanır siperlik.",
+    "example_sentence": "Hava bulutlanınca yanıma büyük bir şemsiye aldım.",
+    "tip": "‘m’ harfiyle yazılır: Şem-si-ye."
+  },
+  {
+    "id": "w278",
+    "correct": "Şifahi",
+    "wrong_variants": [
+      "Şifai"
+    ],
+    "category": "Resmi & İletişim",
+    "meaning": "Sözlü olarak yapılan, yazıya dökülmemiş.",
+    "example_sentence": "Müdürümüz şifahi olarak izin talebimizi onayladı.",
+    "tip": "Arapça kökenlidir: Şi-fa-hi."
+  },
+  {
+    "id": "w279",
+    "correct": "Tabiat",
+    "wrong_variants": [
+      "Tabiyat"
+    ],
+    "category": "Doğa & Çevre",
+    "meaning": "Doğa, doğal çevre; insanın yaratılış özellikleri, huy.",
+    "example_sentence": "İlkbaharda tabiatın uyanışını izlemek büyük bir huzur verir.",
+    "tip": "‘y’ harfi türetilmez: Ta-bi-at."
+  },
+  {
+    "id": "w280",
+    "correct": "Taahhüt",
+    "wrong_variants": [
+      "Tahüt"
+    ],
+    "category": "Hukuk & Ticaret",
+    "meaning": "Bir işi yapmayı resmi olarak üstüne alma, söz verme.",
+    "example_sentence": "Şirket projeyi altı ay içinde tamamlama taahhüdünde bulundu.",
+    "tip": "Arapça kökenlidir, çift ‘a’ ve çift ‘h’ içerir: Ta-ah-hüt."
+  },
+  {
+    "id": "w281",
+    "correct": "Taammüden",
+    "wrong_variants": [
+      "Taamüden",
+      "Tamüden"
+    ],
+    "category": "Hukuk & Adli",
+    "meaning": "kasten, tasarlayarak",
+    "example_sentence": "Mahkeme sanığın suçu taammüden işlediğine hükmetti.",
+    "tip": "Çift ‘a’ ve çift ‘m’ harfleriyle yazılır: Ta-am-mü-den."
+  },
+  {
+    "id": "w282",
+    "correct": "Tavsiye",
+    "wrong_variants": [
+      "Tafsiye"
+    ],
+    "category": "Sosyal & Günlük",
+    "meaning": "Bir şeyi yapmanın iyi olacağını bildirme, öğüt.",
+    "example_sentence": "Arkadaşımın tavsiyesi üzerine bu harika romanı okudum.",
+    "tip": "‘v’ harfiyle yazılır: Tav-si-ye."
+  },
+  {
+    "id": "w283",
+    "correct": "Tahterevalli",
+    "wrong_variants": [
+      "Tahtarevalli"
+    ],
+    "category": "Oyun & Park",
+    "meaning": "Ortasından dayalı, iki ucunda birer kişinin oturup birbirini kaldırdığı oyun tahtası.",
+    "example_sentence": "Çocuklar parktaki tahterevallide neşeyle oynuyorlardı.",
+    "tip": "Farsça kökenlidir: Tah-te-re-val-li."
+  },
+  {
+    "id": "w284",
+    "correct": "Takdim",
+    "wrong_variants": [
+      "Taktim"
+    ],
+    "category": "Sosyal & Tören",
+    "meaning": "Birini başkasına tanıtma, sunma, hediye etme.",
+    "example_sentence": "Törenin sonunda birincilere madalyaları takdim edildi.",
+    "tip": "‘d’ harfiyle yazılır: Tak-dim."
+  },
+  {
+    "id": "w285",
+    "correct": "Takdir",
+    "wrong_variants": [
+      "Taktir"
+    ],
+    "category": "Duygu & Sosyal",
+    "meaning": "Beğenme, değerini bilme; yazgı, hüküm.",
+    "example_sentence": "Öğrencinin azmi ve başarısı tüm öğretmenlerin takdirini kazandı.",
+    "tip": "‘d’ harfiyle yazılır: Tak-dir."
+  },
+  {
+    "id": "w286",
+    "correct": "Tasdik",
+    "wrong_variants": [
+      "Tastik"
+    ],
+    "category": "Resmi & Hukuk",
+    "meaning": "Onaylama, doğrulama, imza ile resmileştirme.",
+    "example_sentence": "Diplomanın noter tasdikli suretini kuruma teslim etti.",
+    "tip": "‘d’ harfiyle yazılır: Tas-dik."
+  },
+  {
+    "id": "w287",
+    "correct": "Tampon",
+    "wrong_variants": [
+      "Tanpon"
+    ],
+    "category": "Araç & Sağlık",
+    "meaning": "Araba gövdelerini çarpmalardan koruyan parça; kanamayı durdurucu tıkaç.",
+    "example_sentence": "Aracın ön tamponunda küçük bir çizik oluştu.",
+    "tip": "‘p’ harfinden önce ‘m’ gelir: Tam-pon."
+  },
+  {
+    "id": "w288",
+    "correct": "Tasvir",
+    "wrong_variants": [
+      "Tasfir"
+    ],
+    "category": "Edebiyat & Sanat",
+    "meaning": "Bir olayı, kişiyi veya manzarayı kelimelerle betimleme.",
+    "example_sentence": "Yazar romanda köy hayatını son derece canlı tasvir etmiş.",
+    "tip": "‘v’ harfiyle yazılır: Tas-vir."
+  },
+  {
+    "id": "w289",
+    "correct": "Tasfiye",
+    "wrong_variants": [
+      "Tasviye"
+    ],
+    "category": "Ticaret & Hukuk",
+    "meaning": "arıtma",
+    "example_sentence": "İflas eden işletme tasfiye sürecine girdi.",
+    "tip": "‘f’ harfiyle yazılır: Tas-fi-ye."
+  },
+  {
+    "id": "w290",
+    "correct": "Taşeron",
+    "wrong_variants": [
+      "Taşaron"
+    ],
+    "category": "İş & İnşaat",
+    "meaning": "ikinci derecede müteahhit",
+    "example_sentence": "Hastanenin temizlik işleri taşeron firma tarafından yürütülüyor.",
+    "tip": "Fransızca ‘tâcheron’ kökenlidir, ‘e’ harfiyle yazılır: Ta-şe-ron."
+  },
+  {
+    "id": "w291",
+    "correct": "Teferruat",
+    "wrong_variants": [
+      "Teferuat"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "Ayrıntılar, detaylar, ikincil derecedeki önemsiz hususlar.",
+    "example_sentence": "Gereksiz teferruatlara boğulmadan ana fikre odaklanmalıyız.",
+    "tip": "Çift ‘r’ harfiyle yazılır: Te-fer-ru-at."
+  },
+  {
+    "id": "w292",
+    "correct": "Teknoloji",
+    "wrong_variants": [
+      "Tekneloji"
+    ],
+    "category": "Bilim & Sanayi",
+    "meaning": "İnsan ihtiyaçlarını karşılamak için bilginin pratik alana uygulanması.",
+    "example_sentence": "Yapay zeka teknolojisi dünyayı hızla dönüştürüyor.",
+    "tip": "İkinci sesli harf ‘o’dur: Tek-no-lo-ji."
+  },
+  {
+    "id": "w293",
+    "correct": "Tekrar",
+    "wrong_variants": [
+      "Tekrardan"
+    ],
+    "category": "Günlük Konuşma",
+    "meaning": "Yeniden, bir daha.",
+    "example_sentence": "Konuyu daha iyi anlamak için notlarımı tekrar okudum.",
+    "tip": "‘tekrardan’ gereksiz ek almasıdır, doğrusu ‘tekrar’dır."
+  },
+  {
+    "id": "w294",
+    "correct": "Temyize gitmek",
+    "wrong_variants": [
+      "Temize gitmek"
+    ],
+    "category": "Hukuk & Adalet",
+    "meaning": "Mahkeme kararının bozulması için üst mahkemeye (Yargıtay/Danıştay) başvurmak.",
+    "example_sentence": "Avukat yerel mahkemenin haksız kararına karşı temyize gitti.",
+    "tip": "Hukuki terim ‘temyiz’dir: Temyize gitmek."
+  },
+  {
+    "id": "w295",
+    "correct": "Tembel",
+    "wrong_variants": [
+      "Tenbel"
+    ],
+    "category": "Kişilik & Davranış",
+    "meaning": "İş yapmaktan kaçınan, çalışmayı sevmeyen.",
+    "example_sentence": "Tembel insanlar bahanelerin arkasına sığınır.",
+    "tip": "‘b’ harfinden önce ‘m’ gelir: Tem-bel."
+  },
+  {
+    "id": "w296",
+    "correct": "Tembih",
+    "wrong_variants": [
+      "Tenbih"
+    ],
+    "category": "Sosyal & Aile",
+    "meaning": "Bir işin nasıl yapılacağını kesin olarak söyleme, uyarı.",
+    "example_sentence": "Annem evden çıkarken kapıyı kilitlememi sıkı sıkı tembih etti.",
+    "tip": "‘b’ harfinden önce ‘m’ kuralı: Tem-bih."
+  },
+  {
+    "id": "w297",
+    "correct": "Teneffüs",
+    "wrong_variants": [
+      "Tenefüs"
+    ],
+    "category": "Eğitim & Okul",
+    "meaning": "Okullarda ders aralarında verilen dinlenme molası; soluma.",
+    "example_sentence": "Zil çalınca çocuklar neşeyle teneffüse koştular.",
+    "tip": "Arapça kökenlidir, çift ‘f’ ile yazılır: Te-nef-füs."
+  },
+  {
+    "id": "w298",
+    "correct": "Teravih",
+    "wrong_variants": [
+      "Teravi",
+      "Terevi"
+    ],
+    "category": "Kültür & İnanç",
+    "meaning": "Ramazan gecelerinde yatsı namazından sonra kılınan sünnet namaz.",
+    "example_sentence": "Ramazan ayında mahalle camisinde cemaatle teravih namazı kılındı.",
+    "tip": "Arapça kökenlidir, son harfi ‘h’dir: Te-ra-vih."
+  },
+  {
+    "id": "w299",
+    "correct": "Tespih",
+    "wrong_variants": [
+      "Tesbih"
+    ],
+    "category": "Kültür & Eşya",
+    "meaning": "Dini ibadette veya elde çekilen ipe dizili taneler.",
+    "example_sentence": "Dedem kehribar tespihini elinden hiç düşürmezdi.",
+    "tip": "Sertleşme kuralı gereği ‘p’ harfiyle yazılır: Tes-pih."
+  },
+  {
+    "id": "w300",
+    "correct": "Tespit",
+    "wrong_variants": [
+      "Tesbit"
+    ],
+    "category": "Bilim & Resmi",
+    "meaning": "Bir durumu belirleme, sabitleştirme, saptama.",
+    "example_sentence": "Mühendisler binadaki hasarı tespit etmek için ölçüm yaptı.",
+    "tip": "‘p’ harfiyle yazılır: Tes-pit."
+  },
+  {
+    "id": "w301",
+    "correct": "Teşvik",
+    "wrong_variants": [
+      "Teşfik"
+    ],
+    "category": "Ekonomi & Motivasyon",
+    "meaning": "İsteklendirme, özendirme, cesaretlendirme.",
+    "example_sentence": "Hükümet genç girişimcilere vergi teşviki sağladı.",
+    "tip": "‘v’ harfiyle yazılır: Teş-vik."
+  },
+  {
+    "id": "w302",
+    "correct": "Tetanos",
+    "wrong_variants": [
+      "Tetanoz"
+    ],
+    "category": "Sağlık & Tıp",
+    "meaning": "Paslı metaller veya kirli yaralanmalarla bulaşan tehlikeli enfeksiyon hastalığı.",
+    "example_sentence": "Ayağına paslı çivi batınca hastanede tetanos aşısı oldu.",
+    "tip": "Son harfi ‘s’ ile biter: Te-ta-nos."
+  },
+  {
+    "id": "w303",
+    "correct": "Tiksinmek",
+    "wrong_variants": [
+      "Tiskinmek"
+    ],
+    "category": "Duygu & Duyum",
+    "meaning": "Bir şeyden iğrenmek, hoşlanmayıp uzak durmak.",
+    "example_sentence": "Bozuk süt kokusundan fena halde tiksindi.",
+    "tip": "‘k’ ve ‘s’ harfleri sırasıyla gelir: Tik-sin-mek."
+  },
+  {
+    "id": "w304",
+    "correct": "Tüyo",
+    "wrong_variants": [
+      "Tiyo"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "gizli bilgi",
+    "example_sentence": "Öğretmen sınavda çıkabilecek sorularla ilgili minik bir tüyo verdi.",
+    "tip": "Fransızca ‘tuyau’ kökenlidir, ‘ü’ ile başlar: Tü-yo."
+  },
+  {
+    "id": "w305",
+    "correct": "Tolerans",
+    "wrong_variants": [
+      "Tolorans"
+    ],
+    "category": "Düşünce & Sosyal",
+    "meaning": "Hoşgörü; teknik parçalarda kabul edilebilir hata payı.",
+    "example_sentence": "Toplumsal barış için farklı görüşlere tolerans göstermeliyiz.",
+    "tip": "İkinci hecesi ‘e’dir: To-le-rans."
+  },
+  {
+    "id": "w306",
+    "correct": "Tost",
+    "wrong_variants": [
+      "Tos"
+    ],
+    "category": "Yiyecek & İçecek",
+    "meaning": "Özel makinede kızartılarak yapılan kaşarlı veya sucuklu sıcak sandviç.",
+    "example_sentence": "Sabah kahvaltısında sıcacık kaşarlı tost ve çay içti.",
+    "tip": "Sonunda ‘st’ bulunur: Tost."
+  },
+  {
+    "id": "w307",
+    "correct": "Tirbuşon",
+    "wrong_variants": [
+      "Tribuşon",
+      "Tirbüşon"
+    ],
+    "category": "Mutfak & Araç",
+    "meaning": "burgu",
+    "example_sentence": "Şişeyi açmak için çekmeceden tirbuşonu çıkardı.",
+    "tip": "Fransızca ‘tire-bouchon’ kökenlidir: Tir-bu-şon."
+  },
+  {
+    "id": "w308",
+    "correct": "Tribün",
+    "wrong_variants": [
+      "Türübün"
+    ],
+    "category": "Spor & Tesis",
+    "meaning": "Stadyum ve spor salonlarında seyircilerin oturduğu basamaklı yer.",
+    "example_sentence": "Maçın son dakikalarında bütün tribün ayağa kalktı.",
+    "tip": "İlk hecede ‘i’ harfi türetilmez: Tri-bün."
+  },
+  {
+    "id": "w309",
+    "correct": "Ukde",
+    "wrong_variants": [
+      "Ukte"
+    ],
+    "category": "Duygu & Durum",
+    "meaning": "yükümlülük, sorumluluk",
+    "example_sentence": "Üniversite okuyamamak onun içinde hep bir ukde olarak kaldı.",
+    "tip": "Arapça kökenlidir, ‘d’ harfiyle yazılır: Uk-de."
+  },
+  {
+    "id": "w310",
+    "correct": "Ultrason",
+    "wrong_variants": [
+      "Ultrasyon"
+    ],
+    "category": "Sağlık & Tıp",
+    "meaning": "yansılanım",
+    "example_sentence": "Hamileliğin beşinci ayında detaylı ultrason çekimi yapıldı.",
+    "tip": "Son hecesi ‘son’ ile biter: Ul-tra-son."
+  },
+  {
+    "id": "w311",
+    "correct": "Ültimatom",
+    "wrong_variants": [
+      "Ultümaton"
+    ],
+    "category": "Diplomasi & Siyaset",
+    "meaning": "bir devletin başka bir devlete verdiği nota",
+    "example_sentence": "Büyükelçilik hükümete taleplerini içeren bir ültimatom verdi.",
+    "tip": "İlk harfi ‘ü’ ile başlar: Ül-ti-ma-tom."
+  },
+  {
+    "id": "w312",
+    "correct": "Usul",
+    "wrong_variants": [
+      "Usûl"
+    ],
+    "category": "Hukuk & Müzik",
+    "meaning": "Yöntem, tarz, kural; klasik Türk müziğinde ritim kalıbı.",
+    "example_sentence": "Mahkemede işlemler belirli bir kanuni usule göre yürütülür.",
+    "tip": "Düzeltme işareti gerekmez: U-sul."
+  },
+  {
+    "id": "w313",
+    "correct": "Ütopya",
+    "wrong_variants": [
+      "Utopya"
+    ],
+    "category": "Felsefe & Düşünce",
+    "meaning": "Gerçekleşmesi imkansız olan, zihinde tasarlanmış kusursuz toplum modeli.",
+    "example_sentence": "Thomas More ünlü eserinde ideal bir ütopya kurgulamıştır.",
+    "tip": "İlk harfi ‘ü’ ile başlar: Ü-top-ya."
+  },
+  {
+    "id": "w314",
+    "correct": "Üniforma",
+    "wrong_variants": [
+      "Ünüforma"
+    ],
+    "category": "Giyim & Meslek",
+    "meaning": "Belirli bir meslek veya okul mensuplarının giydiği tek tip kıyafet.",
+    "example_sentence": "Pilotlar şık üniformalarıyla havalimanında dikkat çekiyordu.",
+    "tip": "İlk harfi ‘ü’ ile başlar: Ü-ni-for-ma."
+  },
+  {
+    "id": "w315",
+    "correct": "Uvertür",
+    "wrong_variants": [
+      "Üvertür"
+    ],
+    "category": "Müzik & Sanat",
+    "meaning": "konser öncesi çalınan parça",
+    "example_sentence": "Orkestra konsere büyüleyici bir uvertür ile başladı.",
+    "tip": "Fransızca ‘ouverture’ kökenlidir, ‘u’ ile başlar: U-ver-tür."
+  },
+  {
+    "id": "w316",
+    "correct": "Voleybol",
+    "wrong_variants": [
+      "Valeybol",
+      "Veleybol"
+    ],
+    "category": "Spor & Oyun",
+    "meaning": "Altışar kişilik iki takımın topu file üzerinden geçirerek oynadığı spor.",
+    "example_sentence": "Filenin Sultanları uluslararası voleybol turnuvasında şampiyon oldu.",
+    "tip": "İngilizce ‘volleyball’ kökenlidir: Vo-ley-bol."
+  },
+  {
+    "id": "w317",
+    "correct": "Vahamet",
+    "wrong_variants": [
+      "Vehamet"
+    ],
+    "category": "Günlük Yaşam",
+    "meaning": "güçlük, tehlikeli durum",
+    "example_sentence": "Yetkililer deprem bölgesindeki tablonun vahametini açıkladı.",
+    "tip": "İlk hecesi ‘va-’ iledir: Va-ha-met."
+  },
+  {
+    "id": "w318",
+    "correct": "Virüs",
+    "wrong_variants": [
+      "Vürüs"
+    ],
+    "category": "Sağlık & Biyoloji",
+    "meaning": "parazit",
+    "example_sentence": "Grip virüsü kış aylarında bağışıklığı zayıf kişileri etkiler.",
+    "tip": "İlk hecesi ‘vi-’ iledir: Vi-rüs."
+  },
+  {
+    "id": "w319",
+    "correct": "Yayımlamak",
+    "wrong_variants": [
+      "Yayınlamak"
+    ],
+    "category": "Medya & Basın",
+    "meaning": "Bir eseri basıp çoğaltarak kamuoyuna sunmak, neşretmek.",
+    "example_sentence": "Yazar yeni romanını önümüzdeki ay yayımlayacağını duyurdu.",
+    "tip": "Eserler, kitaplar ve gazeteler ‘m’ ile ‘yayımlanır’; radyo ve TV dalgaları ‘yayınlanır’."
+  },
+  {
+    "id": "w320",
+    "correct": "Yumurta",
+    "wrong_variants": [
+      "Yımırta"
+    ],
+    "category": "Yiyecek & Beslenme",
+    "meaning": "Kuşların ve sürüngenlerin üreme hücresi; zengin proteinli kahvaltılık.",
+    "example_sentence": "Sabah kahvaltısında haşlanmış köy yumurtası yedi.",
+    "tip": "İlk hece ‘yu-’ iledir: Yu-mur-ta."
+  },
+  {
+    "id": "w321",
+    "correct": "Yevmiye",
+    "wrong_variants": [
+      "Yövmiye"
+    ],
+    "category": "İş & Ekonomi",
+    "meaning": "Günlük çalışma karşılığı ödenen ücret, gündelik.",
+    "example_sentence": "Tarlada çalışan işçilerin yevmiyeleri akşam mesai bitiminde ödendi.",
+    "tip": "Arapça kökenlidir, ‘e’ ile yazılır: Yev-mi-ye."
+  },
+  {
+    "id": "w322",
+    "correct": "Zanaat",
+    "wrong_variants": [
+      "Zenaat"
+    ],
+    "category": "Meslek & Zanaat",
+    "meaning": "El becerisine ve ustalığa dayalı üretim işi.",
+    "example_sentence": "Bakırcılık nesilden nesile aktarılan kadim bir zanaattır.",
+    "tip": "İlk hece ‘za-’ iledir ve çift ‘a’ içerir: Za-na-at."
+  },
+  {
+    "id": "w323",
+    "correct": "Zarafet",
+    "wrong_variants": [
+      "Zerafet"
+    ],
+    "category": "Kişilik & Görünüş",
+    "meaning": "zariflik",
+    "example_sentence": "Davetteki hanımefendi duruşu ve zarafetiyle hayranlık uyandırdı.",
+    "tip": "İlk iki sesli harf ‘a’dır: Za-ra-fet."
+  },
+  {
+    "id": "w324",
+    "correct": "Zımba",
+    "wrong_variants": [
+      "Zınba"
+    ],
+    "category": "Kırtasiye & Ofis",
+    "meaning": "Evrakları tel ile birbirine tutturan ya da delik açan mekanik alet.",
+    "example_sentence": "Raporları bir araya getirip köşesinden zımba ile tutturdu.",
+    "tip": "‘b’ harfinden önce ‘m’ kuralı: Zım-ba."
   }
 ]
