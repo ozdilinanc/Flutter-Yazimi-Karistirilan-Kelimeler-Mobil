@@ -108,6 +108,25 @@ lib/
     └── widgets/               # Ortak şık bileşenler
 ```
 
+## 🔐 Ortam Değişkenleri (.env) & Backend Yapılandırması
+
+Uygulama, backend bağlantı bilgilerini ve gizli anahtarları asla kod içine hardcoded (sabit) gömmez. Tüm ayarlar `flutter_dotenv` ve `AppConfig` üzerinden yönetilir.
+
+1. Proje kök dizinindeki `.env.example` dosyasını kopyalayarak `.env` oluşturun:
+```bash
+cp .env.example .env
+```
+2. `.env` dosyası içindeki .NET Web API ve SignalR Hub adreslerini kendi yerel veya sunucu ortamınıza göre düzenleyin:
+```env
+# .NET Web API & SignalR Configuration
+API_BASE_URL=https://api.yazim.asimptot.com
+SIGNALR_HUB_URL=https://api.yazim.asimptot.com/gameHub
+APP_ENV=development
+API_TIMEOUT_MS=15000
+```
+> [!NOTE]
+> `.env` dosyası `.gitignore`'da tanımlıdır ve git geçmişine asla dahil edilmez. GitHub'da yalnızca şablon olan `.env.example` takip edilir.
+
 ---
 
 ## 🚀 Geliştirme & Çalıştırma
