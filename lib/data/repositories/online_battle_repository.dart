@@ -1,16 +1,21 @@
 import 'dart:async';
 import 'dart:math';
+import '../../core/network/api_endpoints.dart';
 import '../models/online_game_model.dart';
 import 'word_repository.dart';
 
 class OnlineBattleRepository {
   final WordRepository wordRepository;
+  final String hubUrl;
   final Random _random = Random();
 
-  OnlineBattleRepository({required this.wordRepository});
+  OnlineBattleRepository({
+    required this.wordRepository,
+    String? hubUrl,
+  }) : hubUrl = hubUrl ?? ApiEndpoints.signalRHub;
 
   // In production with .NET backend, we will use HubConnection from signalr_netcore package:
-  // final HubConnection _hubConnection = HubConnectionBuilder().withUrl("https://api.domain.com/gameHub").build();
+  // final HubConnection _hubConnection = HubConnectionBuilder().withUrl(ApiEndpoints.signalRHub).build();
 
   Future<OnlineMatchSession> findMatch({required String playerName}) async {
     // Simulated matchmaking search (or SignalR invoke("JoinQueue"))

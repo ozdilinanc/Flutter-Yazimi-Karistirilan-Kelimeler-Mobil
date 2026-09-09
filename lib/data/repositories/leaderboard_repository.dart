@@ -1,7 +1,19 @@
+import '../../core/network/api_endpoints.dart';
 import '../models/user_profile_model.dart';
 
 class LeaderboardRepository {
-  // In production, this connects to the .NET REST API: /api/leaderboard & /api/friends
+  final String globalEndpoint;
+  final String friendsEndpoint;
+  final String addFriendEndpoint;
+
+  LeaderboardRepository({
+    String? globalEndpoint,
+    String? friendsEndpoint,
+    String? addFriendEndpoint,
+  })  : globalEndpoint = globalEndpoint ?? ApiEndpoints.globalLeaderboard,
+        friendsEndpoint = friendsEndpoint ?? ApiEndpoints.friendsLeaderboard,
+        addFriendEndpoint = addFriendEndpoint ?? ApiEndpoints.addFriend;
+
   final List<UserProfileModel> _mockGlobal = const [
     UserProfileModel(
       id: 'u1',

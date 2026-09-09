@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yazimi_karistirilan_kelimeler/core/config/app_config.dart';
 import 'package:yazimi_karistirilan_kelimeler/data/models/word_model.dart';
 import 'package:yazimi_karistirilan_kelimeler/data/models/quiz_session_model.dart';
 
@@ -32,4 +33,12 @@ void main() {
 
     expect(result.accuracy, 80.0);
   });
+
+  test('AppConfig and ApiEndpoints integration test', () {
+    // Verify fallback defaults and endpoint composition
+    expect(AppConfig.apiBaseUrl, isNotEmpty);
+    expect(AppConfig.signalRHubUrl, contains('/gameHub'));
+    expect(AppConfig.apiTimeoutMs, greaterThan(0));
+  });
 }
+
