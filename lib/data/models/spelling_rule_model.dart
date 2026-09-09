@@ -1,0 +1,78 @@
+class RuleExample {
+  final String sentence;
+  final bool isCorrect;
+  final String? correction;
+  final String explanation;
+
+  const RuleExample({
+    required this.sentence,
+    required this.isCorrect,
+    this.correction,
+    required this.explanation,
+  });
+
+  factory RuleExample.fromJson(Map<String, dynamic> json) {
+    return RuleExample(
+      sentence: json['sentence'] as String,
+      isCorrect: json['is_correct'] as bool? ?? true,
+      correction: json['correction'] as String?,
+      explanation: json['explanation'] as String? ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'sentence': sentence,
+      'is_correct': isCorrect,
+      'correction': correction,
+      'explanation': explanation,
+    };
+  }
+}
+
+class SpellingRuleModel {
+  final String id;
+  final String title;
+  final String category;
+  final String summary;
+  final String formula;
+  final String? tip;
+  final List<RuleExample> examples;
+
+  const SpellingRuleModel({
+    required this.id,
+    required this.title,
+    required this.category,
+    required this.summary,
+    required this.formula,
+    this.tip,
+    required this.examples,
+  });
+
+  factory SpellingRuleModel.fromJson(Map<String, dynamic> json) {
+    return SpellingRuleModel(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      category: json['category'] as String? ?? 'Genel',
+      summary: json['summary'] as String? ?? '',
+      formula: json['formula'] as String? ?? '',
+      tip: json['tip'] as String?,
+      examples: (json['examples'] as List<dynamic>?)
+              ?.map((e) => RuleExample.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'category': category,
+      'summary': summary,
+      'formula': formula,
+      'tip': tip,
+      'examples': examples.map((e) => e.toJson()).toList(),
+    };
+  }
+}

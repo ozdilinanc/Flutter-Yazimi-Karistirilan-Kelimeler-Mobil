@@ -1,0 +1,143 @@
+[
+  {
+    "id": "rule_de_da",
+    "title": "“de / da” Bağlacı ve Ekinin Yazımı",
+    "category": "Ekler ve Bağlaçlar",
+    "summary": "Bağlaç olan “de/da” ayrı yazılır ve asla “te/ta” olmaz. Bulunma hal eki olan “-de/-da” ise bitişik yazılır ve sertleşebilir.",
+    "formula": "Cümleden çıkarıldığında anlam tamamen bozulmuyorsa AYRI (bağlaç), anlam bozulup saçma oluyorsa BİTİŞİK (ek).",
+    "examples": [
+      {
+        "sentence": "Sen de bizimle sinemaya gelecek misin?",
+        "is_correct": true,
+        "explanation": "“de” cümleden çıkarıldığında: “Sen bizimle sinemaya gelecek misin?” anlam bozulmaz, bağlaçtır ve ayrı yazılır."
+      },
+      {
+        "sentence": "Kitabım evde kalmış.",
+        "is_correct": true,
+        "explanation": "“de” cümleden çıkarılırsa: “Kitabım ev kalmış” anlamsız olur; bulunma hal ekidir ve bitişik yazılır."
+      },
+      {
+        "sentence": "Gitsede kurtulsak.",
+        "is_correct": false,
+        "correction": "Gitse de kurtulsak.",
+        "explanation": "Bağlaç olan de/da asla sertleşip “te/ta” olmaz ve ayrı yazılmalıdır."
+      }
+    ]
+  },
+  {
+    "id": "rule_ki",
+    "title": "“ki” Bağlacı ve Ekinin Yazımı",
+    "category": "Ekler ve Bağlaçlar",
+    "summary": "Bağlaç olan “ki” ayrı yazılır. Sıfat yapan ve zamir olan “-ki” bitişik yazılır.",
+    "formula": "Kelimenin sonuna “-ler” çoğul ekini getirin: Anlamlı oluyorsa BİTİŞİK, anlamsız oluyorsa AYRI yazılır.",
+    "tip": "İstisna: 'SOMBAHÇEMİ' (Sanki, Oysaki, Mademki, Belki, Halbuki, Çünkü, Meğerki, İllaki) bağlaç olmasına rağmen kalıplaştığı için bitişik yazılır!",
+    "examples": [
+      {
+        "sentence": "Evdeki hesap çarşıya uymaz.",
+        "is_correct": true,
+        "explanation": "“Evdekiler” anlamlıdır -> bitişik yazılır."
+      },
+      {
+        "sentence": "Öyle bir çalıştı ki sınavı kazandı.",
+        "is_correct": true,
+        "explanation": "“Çalıştıkiler” anlamsızdır -> ayrı yazılır."
+      },
+      {
+        "sentence": "Seninki yine ortalığı birbirine kattı.",
+        "is_correct": true,
+        "explanation": "Zamir olan “-ki”dir, bitişik yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_mi",
+    "title": "Soru Eki “mı / mi / mu / mü”nün Yazımı",
+    "category": "Ekler ve Bağlaçlar",
+    "summary": "Soru eki her zaman kendinden önceki sözcükten ayrı yazılır, kendisine gelen ekler ise bitişik yazılır.",
+    "formula": "Sözcükten AYRI yazılır, sonrasına ek gelirse (misin, miydi) ona BİTİŞİK yazılır.",
+    "examples": [
+      {
+        "sentence": "Yarın sabah erken kalkabilir misin?",
+        "is_correct": true,
+        "explanation": "Kelimeyle ayrı, kişi ekiyle bitişik: 'kalkabilir misin'."
+      },
+      {
+        "sentence": "Güzel mi güzel bir bahçesi vardı.",
+        "is_correct": true,
+        "explanation": "Pekiştirme göreviyle kullanılsa dahi ayrı yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_birlesik_sozcukler",
+    "title": "Birleşik Sözcüklerin Yazımı",
+    "category": "Kelime Türetimi",
+    "summary": "Kelimenin her iki ögesi veya ikincisi birleşme sırasında anlamını kaybederse bitişik yazılır.",
+    "formula": "Ses düşmesi varsa, anlam kayması varsa veya '-hane, -zade, -evi' gibi eklerle kurulmuşsa BİTİŞİK yazılır.",
+    "examples": [
+      {
+        "sentence": "Yayınevi, öğretmenevi ve huzurevi yeni açıldı.",
+        "is_correct": true,
+        "explanation": "“-evi” ile biten kelimeler her zaman bitişik yazılır."
+      },
+      {
+        "sentence": "Bahçede açan aslanağzı çiçeklerini suladı.",
+        "is_correct": true,
+        "explanation": "Bitki adı olarak anlam kayması olduğu için bitişik yazılır."
+      },
+      {
+        "sentence": "Hafta sonu arkadaşlarımla buluşacağız.",
+        "is_correct": true,
+        "explanation": "Hafta sonu ve hafta içi ayrı yazılır; anlam kaybı yoktur."
+      }
+    ]
+  },
+  {
+    "id": "rule_ikilemeler",
+    "title": "İkilemelerin Yazımı",
+    "category": "Söz Öbekleri",
+    "summary": "İkilemeler daima ayrı yazılır ve aralarına hiçbir noktalama işareti girmez.",
+    "formula": "AYRI yazılır, arasına virgül vb. KONMAZ.",
+    "examples": [
+      {
+        "sentence": "Merdivenleri ağır ağır çıkacaksın.",
+        "is_correct": true,
+        "explanation": "Ayrı yazılır, araya virgül konmaz."
+      },
+      {
+        "sentence": "Pılıyı pırtıyı toplayıp yola çıktı.",
+        "is_correct": true,
+        "explanation": "Biri anlamlı biri anlamsız olsa da ikilemeler ayrı yazılır."
+      },
+      {
+        "sentence": "Olayı baştan başa inceledik.",
+        "is_correct": true,
+        "explanation": "Hâl ekiyle yapılan ikilemeler ayrı yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_kisaltmalar",
+    "title": "Kısaltmaların ve Eklerinin Yazımı",
+    "category": "İmla Kuralları",
+    "summary": "Büyük harfle yapılan kısaltmalara gelen ekler son harfin okunuşuna göre, küçük harfli olanlar kelimenin açılışına göre ek alır.",
+    "formula": "TDK'de büyük harf kısaltmalarında 'K' harfi 'ka' değil 'ke' diye okunur: TDK'nin (TDK'nın YANLIŞ).",
+    "examples": [
+      {
+        "sentence": "TDK'nin güncel sözlüğünden kontrol ettim.",
+        "is_correct": true,
+        "explanation": "Türkçede 'ka' sesi yoktur, 'ke' olarak okunur: Te-De-Ke'nin."
+      },
+      {
+        "sentence": "THY'de çalışan bir arkadaşım var.",
+        "is_correct": true,
+        "explanation": "Kısaltmanın okunuşuna göre ek getirilir."
+      },
+      {
+        "sentence": "kg'dan (kilogramdan) az kalmış.",
+        "is_correct": true,
+        "explanation": "Küçük harfli kısaltmalarda ek, kelimenin tam okunuşuna göre gelir."
+      }
+    ]
+  }
+]
