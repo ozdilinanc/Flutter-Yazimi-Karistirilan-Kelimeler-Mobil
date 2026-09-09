@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yazimi_karistirilan_kelimeler/core/config/app_config.dart';
 import 'package:yazimi_karistirilan_kelimeler/data/models/word_model.dart';
@@ -39,6 +42,24 @@ void main() {
     expect(AppConfig.apiBaseUrl, isNotEmpty);
     expect(AppConfig.signalRHubUrl, contains('/gameHub'));
     expect(AppConfig.apiTimeoutMs, greaterThan(0));
+  });
+
+  test('All words in assets/data/words.json parse cleanly into WordModel', () {
+    final file = File('assets/data/words.json');
+    expect(file.existsSync(), isTrue);
+
+    final rawJson = file.readAsStringSync();
+    final list = jsonDecode(rawJson) as List<dynamic>;
+
+    expect(list.length, greaterThanOrEqualTo(1100));
+
+    for (final item in list) {
+      final model = WordModel.fromJson(item as Map<String, dynamic>);
+      expect(model.id, isNotEmpty);
+      expect(model.correct, isNotEmpty);
+      expect(model.wrongVariants, isNotEmpty);
+      expect(model.primaryWrong, isNotEmpty);
+    }
   });
 }
 
