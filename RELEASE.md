@@ -8,7 +8,11 @@ Bu anahtarı kaybedersen uygulamayı bir daha güncelleyemezsin. Yedeğini güve
 keytool -genkey -v -keystore $env:USERPROFILE\yazim-upload-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
 ```
 
-`keytool` bulunamazsa Android Studio'nun JDK'sını kullan: `"C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe"`.
+`keytool` PATH'te yoksa Flutter'ın kullandığı JDK'nın içindekini tam yoluyla, başına `&` koyarak çağır. JDK'nın yerini `flutter doctor -v` çıktısındaki "Java binary at" satırı gösterir:
+
+```powershell
+& "<JDK klasörü>\bin\keytool.exe" -genkey -v -keystore "$env:USERPROFILE\yazim-upload-key.jks" -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+```
 
 Sonra `android/key.properties` dosyasını oluştur (`.gitignore`'da, commit edilmez):
 
