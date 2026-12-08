@@ -4,7 +4,6 @@ import '../../core/constants/app_colors.dart';
 import '../../data/models/word_model.dart';
 import '../../viewmodels/dictionary_viewmodel.dart';
 import '../../viewmodels/stats_viewmodel.dart';
-import '../online/online_battle_page.dart';
 import '../quiz/classic_quiz_page.dart';
 import '../quiz/time_attack_page.dart';
 import '../quiz/true_false_quiz_page.dart';
@@ -175,21 +174,6 @@ class HomePage extends StatelessWidget {
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const TimeAttackPage()),
-                  );
-                },
-              ),
-              const SizedBox(height: 14),
-
-              // Mode 4: Online 1v1 Kapışma
-              AnimatedGameCard(
-                title: 'Online 1v1 Kapışma',
-                subtitle: 'Canlı rakiple aynı anda yarış, kim daha hızlı?',
-                icon: Icons.sports_esports_rounded,
-                gradientColors: const [Color(0xFF8E59FF), Color(0xFF6D28D9)],
-                badgeText: '.NET Canlı',
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const OnlineBattlePage()),
                   );
                 },
               ),

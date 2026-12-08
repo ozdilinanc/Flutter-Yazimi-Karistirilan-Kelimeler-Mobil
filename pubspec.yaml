@@ -39,7 +39,6 @@ dependencies:
   google_fonts: ^8.2.1
   flutter_animate: ^4.5.2
   confetti: ^0.8.0
-  flutter_dotenv: ^6.0.1
 
 dev_dependencies:
   flutter_test:
@@ -65,7 +64,6 @@ flutter:
 
   assets:
     - assets/data/
-    - .env
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

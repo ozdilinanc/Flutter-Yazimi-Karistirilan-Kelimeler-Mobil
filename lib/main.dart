@@ -26,7 +26,7 @@ import 'views/onboarding/onboarding_page.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Load environment variables (.env)
+  // Compile-time configuration (--dart-define)
   await AppConfig.init();
 
   // Data sources
