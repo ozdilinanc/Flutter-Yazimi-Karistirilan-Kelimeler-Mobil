@@ -12,12 +12,22 @@ class TimeAttackPage extends StatefulWidget {
 }
 
 class _TimeAttackPageState extends State<TimeAttackPage> {
+  bool _resultShown = false;
+  late final TimeAttackViewModel _vm = context.read<TimeAttackViewModel>();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<TimeAttackViewModel>().startGame();
+      _vm.startGame();
     });
+  }
+
+  @override
+  void dispose() {
+    // Covers the system back gesture too: never leave the clock running.
+    if (!_vm.isGameOver) _vm.abandonGame(notify: false);
+    super.dispose();
   }
 
   @override
@@ -26,9 +36,11 @@ class _TimeAttackPageState extends State<TimeAttackPage> {
     final isDark = theme.brightness == Brightness.dark;
     final vm = context.watch<TimeAttackViewModel>();
 
-    // If game over, show results
-    if (vm.isGameOver && vm.lastResult != null) {
+    // If game over, show results exactly once, and only while this page is on top.
+    if (vm.isGameOver && vm.lastResult != null && !_resultShown) {
+      _resultShown = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
         showDialog(
           context: context,
           barrierDismissible: false,
@@ -36,6 +48,7 @@ class _TimeAttackPageState extends State<TimeAttackPage> {
             result: vm.lastResult!,
             onPlayAgain: () {
               Navigator.of(context).pop();
+              _resultShown = false;
               vm.startGame();
             },
             onGoHome: () {
@@ -63,7 +76,7 @@ class _TimeAttackPageState extends State<TimeAttackPage> {
                     icon: const Icon(Icons.close_rounded, size: 28),
                     color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
                     onPressed: () {
-                      vm.finishGame();
+                      vm.abandonGame();
                       Navigator.of(context).pop();
                     },
                   ),

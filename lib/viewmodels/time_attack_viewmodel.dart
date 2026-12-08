@@ -158,6 +158,15 @@ class TimeAttackViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Leaves the game early: stops the clock, records nothing, shows no result.
+  void abandonGame({bool notify = true}) {
+    _timer?.cancel();
+    _isPlaying = false;
+    _isGameOver = false;
+    _lastResult = null;
+    if (notify) notifyListeners();
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
