@@ -51,7 +51,7 @@ void main() {
     final rawJson = file.readAsStringSync();
     final list = jsonDecode(rawJson) as List<dynamic>;
 
-    expect(list.length, greaterThanOrEqualTo(1100));
+    expect(list.length, greaterThanOrEqualTo(1000));
 
     for (final item in list) {
       final model = WordModel.fromJson(item as Map<String, dynamic>);

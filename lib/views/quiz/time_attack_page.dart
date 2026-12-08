@@ -52,7 +52,7 @@ class _TimeAttackPageState extends State<TimeAttackPage> {
           total: r.totalQuestions,
           correct: r.correctCount,
           missedWords: r.wrongWords.toSet().toList(),
-          missedSentences: 0,
+          missedSentences: const [],
           passed: true,
         ),
         onDone: () => Navigator.pop(context),

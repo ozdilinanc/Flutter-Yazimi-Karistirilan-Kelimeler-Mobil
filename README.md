@@ -1,109 +1,39 @@
-# 📚 Yazımı Karıştırılan Kelimeler - Mobil
+# Yazım Ustası
 
-[![Flutter Version](https://img.shields.io/badge/Flutter-3.47.2-02569B?logo=flutter)](https://flutter.dev)
-[![Dart Version](https://img.shields.io/badge/Dart-3.13.2-0175C2?logo=dart)](https://dart.dev)
-[![Architecture](https://img.shields.io/badge/Architecture-MVVM-4CAF50)](#-mimari-yapı-mvvm)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-orange)](#)
+Türkçede en sık yanlış yazılan kelimeleri kısa, adım adım ilerleyen derslerle öğreten bir Flutter uygulaması. Öncelik günlük hayattaki yazım; sınava hazırlananlar için de işe yarar.
 
-Türkçede sıkça yazımı karıştırılan ve yanlış bilinen sözcükleri (TDK kurallarına uygun olarak) eğlenceli testler, farklı oyun modları, çevrim içi kapışma ve kapsamlı bir yazım kılavuzu eşliğinde öğreten modern bir Flutter mobil uygulaması.
+![Özellik grafiği](store/feature_graphic.png)
 
----
+## Neler var
 
-## 📱 Google Play Store Tanıtım & ASO Paketi
+- **Öğren:** Bölümlere ayrılmış bir ders yolu. İlk bölüm en sık yapılan dört hata (de/da, ki, mi, kısaltmalar); sonra günlük hayattan başlayıp yabancı kökenli kelimelere, birleşik ve ayrı yazılanlara uzanır. Bir ders %75 doğruyla geçilir ve sıradakini açar.
+- **Bugün:** Kaldığın ders, günün kelimesi ve kısa pratikler (günlük tekrar, hata listesi, "Hangisi doğru?", "Doğru mu, yanlış mı?", 60 saniye).
+- **Sözlük:** 1000'den fazla kelime, kural sayfaları ve kaydedilenler. Türkçe harf sırasıyla sıralama ve aksan duyarsız arama.
+- Her cevaptan sonra anlam ve kısa bir ipucu. Yanlış yapılan kelimeler tekrar listesine girer, doğru bilinince çıkar.
+- Açık ve koyu tema. Hesap, reklam ve sunucu yok; ilerleme cihazda saklanır.
 
-> Uygulamayı Google Play Console'a yüklerken doğrudan kopyalayıp kullanabileceğiniz mağaza metinleri ve ASO anahtar kelimeleri:
+Mağaza metinleri: [store/listing.md](store/listing.md)
 
-### 🏷️ Kısa Açıklama (Short Description - Maks. 80 Karakter)
-```text
-Yazımı karıştırılan kelimeleri eğlenceli testlerle ve TDK kurallarıyla öğrenin!
-```
+## Tasarım
 
-### 📝 Tam Açıklama (Full Description - Google Play Formatında)
-```text
-Türkçede en çok karıştırılan kelimeleri öğrenmek artık hem çok kolay hem de çok eğlenceli!
+Sade bir "düzeltmen" kimliği: kâğıt rengi zemin, mürekkep rengi metin, düzeltmeler için tek bir kırmızı, doğru cevap için yeşil. Öğrenilen kelimeler Literata (serif), arayüz Inter ile yazılır. Renkler `lib/core/theme/palette.dart`, yazı stilleri `lib/core/theme/type.dart` içinde.
 
-"Yalnız" mı yoksa "Yanlız" mı? "Orijinal" mi "Orjinal" mi? "Herkes" mi "Herkez" mi?
-YKS, KPSS, LGS, DGS, ALES sınavlarına hazırlanıyor ya da günlük yazışmalarınızda kusursuz bir Türkçe kullanmak istiyorsanız, "Yazımı Karıştırılan Kelimeler" tam size göre!
+## Mimari
 
-🌟 ÖNE ÇIKAN ÖZELLİKLER:
-
-🎯 1. İKİLEM TESTİ (Klasik Mod)
-En çok karıştırılan iki şık arasından doğru olanı seçin! Her sorunun ardından kelimenin kökeni, anlamı ve akılda kalıcı TDK püf noktası anında ekranda.
-
-⚡ 2. DOĞRU MU? YANLIŞ MI? (Hızlı Karar Modu)
-Ekranda beliren sözcüğün yazımına saniyeler içinde karar verin, reflekslerinizi ve kelime hafızanızı geliştirin.
-
-⏱️ 3. ZAMANA KARŞI (Time Attack)
-60 saniyede kaç kelimeyi doğru bilebilirsiniz? Arka arkaya doğru bildikçe kombo çarpanınız ve puanınız katlansın!
-
-🔥 4. GÖRSEL GÜNLÜK STREAK (Haftalık Seri Barı)
-Her gün düzenli pratik yapın, 7 günlük serinizi koruyun ve haftalık başarı alevini yakın!
-
-📖 5. TDK YAZIM KURALLARI REHBERİ
-Sadece kelimeleri ezberlemeyin, mantığını kavrayın:
-• "de / da" bağlacı ve ekinin yazımı
-• "ki" bağlacı (SOMBAHÇEMİ formülü)
-• "mi / mı" soru eki kuralları
-• Birleşik sözcükler, ikilemeler ve kısaltmaların yazımı
-
-🔍 6. FİLTRELİ SÖZLÜK
-1100'den fazla kelime arasında kategoriye göre filtreleme yapın, arama çubuğu ile anında aradığınız kelimenin doğru yazılışına ve örnek cümlelerine ulaşın.
-
-📝 7. AKILLI HATA DEFTERİ
-Test çözerken yanlış bildiğiniz kelimeler otomatik olarak hata defterinize kaydedilir. Tek tıkla sadece yanlış yaptığınız kelimelerden telafi testleri çözebilirsiniz.
-
-🏆 8. ROZETLER
-Çalıştıkça yeni rozetlerin kilidini açın, ilerlemenizi takip edin!
-
-🌙 9. KARANLIK MOD & ÇEVRİM DIŞI KULLANIM
-İster açık ister koyu tema. İnternetiniz olmasa bile tüm oyun modları ve sözlük kesintisiz yanınızda!
-
-Türkçenizi zenginleştirmek ve yazım hatalarına kalıcı olarak veda etmek için hemen ücretsiz indirin!
-```
-
-### 🔑 ASO Anahtar Kelimeleri (Keywords)
-```text
-yazımı karıştırılan kelimeler, tdk sözlük, yazım kuralları, imla kılavuzu, kpss türkçe, yks türkçe, kelime oyunu, türkçe test, türkçe kelime bilgisi, dil bilgisi, de da yazımı, ki yazımı
-```
-
----
-
-## 🏗️ Mimari Yapı (Clean Architecture & MVVM)
-
-Proje, hem çevrim dışı (offline-first) çalışacak hem de ileride **.NET (ASP.NET Core Web API & SignalR)** backend ile çok oyunculu kapışmaya bağlanabilecek şekilde modüler olarak geliştirilmiştir. İlk sürümde online kapışma ve liderlik tablosu kapalıdır; kodları `online/` ve `leaderboard` dosyalarında hazır bekler.
+Provider ile MVVM. Veriler `assets/data/words.json` ve `assets/data/spelling_rules.json` dosyalarından okunur, ilerleme SharedPreferences ile saklanır.
 
 ```
 lib/
-├── core/
-│   ├── constants/             # Renk paleti, stil sabitleri (AppColors)
-│   └── theme/                 # Material 3 Açık & Koyu temalar (Google Fonts Outfit)
+├── core/            # tema (palette, type, app_theme), Türkçe yardımcıları, config
 ├── data/
-│   ├── datasources/           # Local JSON DataSource & SharedPreferences
-│   ├── models/                # WordModel, SpellingRuleModel, UserStats, Profile, Online
-│   └── repositories/          # WordRepository, StatsRepository, Rules, Leaderboard, Online
-├── viewmodels/                # ChangeNotifier tabanlı MVVM ViewModel sınıfları
-│   ├── classic_quiz_viewmodel.dart
-│   ├── true_false_quiz_viewmodel.dart
-│   ├── time_attack_viewmodel.dart
-│   ├── dictionary_viewmodel.dart
-│   ├── spelling_rules_viewmodel.dart
-│   ├── leaderboard_viewmodel.dart
-│   ├── online_battle_viewmodel.dart
-│   ├── stats_viewmodel.dart
-│   ├── theme_viewmodel.dart
-│   └── onboarding_viewmodel.dart
-└── views/                     # Modern UI Ekranları ve Bileşenleri
-    ├── dictionary/            # Kurallar Rehberi & Filtreli Sözlük
-    ├── home/                  # Dashboard, Streak Bar, Mod Kartları
-    ├── onboarding/            # İlk açılış öğretici ekranı
-    ├── online/                # 1v1 kapışma ekranı
-    ├── profile/               # Rozetler, Arkadaşlar, Sıralama
-    ├── quiz/                  # İkilem, Doğru/Yanlış, Zamana Karşı, Sonuç
-    ├── review/                # Hata Defteri
-    ├── settings/              # Ayarlar & Tema
-    └── widgets/               # Ortak şık bileşenler
+│   ├── datasources/ # JSON ve SharedPreferences erişimi
+│   ├── models/      # WordModel, SpellingRuleModel, UserStats, curriculum, practice
+│   └── repositories/# kelimeler, kurallar, istatistik, ders yolu, soru üretici
+├── viewmodels/      # learn, practice_session, stats, dictionary, time_attack, theme, onboarding
+└── views/           # home, learn, practice, dictionary, progress, settings, onboarding, quiz
 ```
+
+Online kapışma ve liderlik tablosu kodu (`views/online`, `*leaderboard*`, `*online*`) ilk sürümde arayüze bağlı değildir.
 
 ## 🔐 Yapılandırma
 
@@ -120,7 +50,7 @@ flutter build appbundle --release --dart-define=APP_ENV=production
 ## 🚀 Geliştirme & Çalıştırma
 
 ### Gereksinimler
-- **Flutter SDK:** `3.50+` (Dart `^3.13.2`)
+- **Flutter SDK:** `3.50+` (Dart `3.14+`)
 - **Android Studio / VS Code**
 
 ### Komutlar

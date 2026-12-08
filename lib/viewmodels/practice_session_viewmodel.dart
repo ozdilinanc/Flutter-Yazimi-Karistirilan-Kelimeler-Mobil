@@ -30,7 +30,7 @@ class PracticeSessionViewModel extends ChangeNotifier {
   int _correct = 0;
   final List<WordModel> _missedWords = [];
   final Set<String> _correctWordIds = {};
-  int _missedSentences = 0;
+  final List<String> _missedSentences = [];
   SessionOutcome? _outcome;
   bool _saving = false;
 
@@ -58,7 +58,8 @@ class PracticeSessionViewModel extends ChangeNotifier {
     } else if (q.word != null) {
       if (!_missedWords.contains(q.word)) _missedWords.add(q.word!);
     } else {
-      _missedSentences++;
+      final right = q.correctIndex == 0 ? q.shown : q.correction;
+      if (right != null) _missedSentences.add(right);
     }
     notifyListeners();
   }
@@ -115,7 +116,7 @@ class PracticeSessionViewModel extends ChangeNotifier {
       total: total,
       correct: _correct,
       missedWords: List.unmodifiable(_missedWords),
-      missedSentences: _missedSentences,
+      missedSentences: List.unmodifiable(_missedSentences),
       passed: passed,
       lessonId: lessonId,
     );

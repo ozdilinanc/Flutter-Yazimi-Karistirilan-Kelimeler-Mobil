@@ -51,7 +51,8 @@ class SessionOutcome {
   final int total;
   final int correct;
   final List<WordModel> missedWords;
-  final int missedSentences;
+  /// Sentence questions answered wrong, as the correct sentence.
+  final List<String> missedSentences;
   final bool passed; // lesson only
   final String? lessonId;
 

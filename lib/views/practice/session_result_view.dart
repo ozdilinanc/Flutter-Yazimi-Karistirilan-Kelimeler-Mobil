@@ -115,6 +115,29 @@ class SessionResultView extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text('Bu kelimeler tekrar listene eklendi.', style: t.bodySmall),
               ],
+              if (o.missedSentences.isNotEmpty) ...[
+                const SizedBox(height: 36),
+                const Eyebrow('Doğru yazılışları'),
+                const SizedBox(height: 10),
+                PaperCard(
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    children: [
+                      for (var i = 0; i < o.missedSentences.length; i++) ...[
+                        if (i > 0) const Divider(indent: 20),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: Text(o.missedSentences[i],
+                                style: AppType.serif(size: 17, color: p.ink, height: 1.4)),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
             ],
           ),
         ),
