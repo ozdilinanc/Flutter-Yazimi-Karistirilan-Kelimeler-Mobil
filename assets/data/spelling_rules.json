@@ -22,6 +22,57 @@
         "correction": "Gitse de kurtulsak.",
         "explanation": "Bağlaç olan de/da asla sertleşip “te/ta” olmaz ve ayrı yazılmalıdır."
       }
+    ],
+    "short_title": "de / da",
+    "exercises": [
+      {
+        "sentence": "Telefonumu yine arabada unutmuşum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Bulunma hâl eki olan '-da' sözcüğe bitişik yazılır."
+      },
+      {
+        "sentence": "Akşam sinemaya bende geleceğim.",
+        "is_correct": false,
+        "correction": "Akşam sinemaya ben de geleceğim.",
+        "explanation": "Cümleden çıkarıldığında anlam bozulmadığı için bağlaç olan 'de' ayrı yazılmalıdır."
+      },
+      {
+        "sentence": "Anahtarlarım masa da kalmış galiba.",
+        "is_correct": false,
+        "correction": "Anahtarlarım masada kalmış galiba.",
+        "explanation": "Bulunma anlamı katan '-da' eki sözcükten ayrı yazılamaz."
+      },
+      {
+        "sentence": "Kahve güzelmiş, kurabiye de taze.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Cümleye 'ayrıca' anlamı katan 'de' bağlaçtır ve ayrı yazılır."
+      },
+      {
+        "sentence": "O filmi izledim ama hiçte beğenmedim.",
+        "is_correct": false,
+        "correction": "O filmi izledim ama hiç de beğenmedim.",
+        "explanation": "Bağlaç olan 'de' ayrı yazılır ve hiçbir zaman 'te' olmaz."
+      },
+      {
+        "sentence": "Çantanda fazladan şarj kablosu var mı?",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Bulunma hâl eki olan '-da' sözcüğe bitişik yazılır."
+      },
+      {
+        "sentence": "Hava soğudu, yağmur da başladı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Bağlaç olan 'da' kendinden önceki sözcükten ayrı yazılır."
+      },
+      {
+        "sentence": "Yarın sabah park ta yürüyelim.",
+        "is_correct": false,
+        "correction": "Yarın sabah parkta yürüyelim.",
+        "explanation": "Bulunma hâl eki sertleşerek '-ta' olur ve sözcüğe bitişik yazılır."
+      }
     ]
   },
   {
@@ -47,6 +98,57 @@
         "is_correct": true,
         "explanation": "Zamir olan “-ki”dir, bitişik yazılır."
       }
+    ],
+    "short_title": "ki",
+    "exercises": [
+      {
+        "sentence": "Duydumki haftaya yeni bir işe başlıyormuşsun.",
+        "is_correct": false,
+        "correction": "Duydum ki haftaya yeni bir işe başlıyormuşsun.",
+        "explanation": "Fiillerden sonra gelen 'ki' bağlaçtır ve her zaman ayrı yazılır."
+      },
+      {
+        "sentence": "Masadaki bardakları mutfağa götürür müsün?",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "İsme gelerek sıfat yapan '-ki' eki sözcüğe bitişik yazılır."
+      },
+      {
+        "sentence": "Anladım ki bu iş bugün bitmeyecek.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "İki cümleyi birbirine bağlayan 'ki' bağlacı ayrı yazılır."
+      },
+      {
+        "sentence": "Yarın ki toplantı saat üçe ertelendi.",
+        "is_correct": false,
+        "correction": "Yarınki toplantı saat üçe ertelendi.",
+        "explanation": "Zaman bildiren sözcüklere gelip sıfat yapan '-ki' eki bitişik yazılır."
+      },
+      {
+        "sentence": "Benim çantam ağır, onunki daha hafif.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "İsmin yerini tutan ilgi zamiri '-ki' sözcüğe bitişik yazılır."
+      },
+      {
+        "sentence": "İyiki şemsiyemi yanıma almışım.",
+        "is_correct": false,
+        "correction": "İyi ki şemsiyemi yanıma almışım.",
+        "explanation": "'İyi ki' ifadesindeki 'ki' bağlaçtır ve ayrı yazılmalıdır."
+      },
+      {
+        "sentence": "Dünkü maçın özetini henüz izlemedim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Sıfat yapan '-ki' eki 'dün' sözcüğüne bitişik yazılır ve ünlü uyumuna uyar."
+      },
+      {
+        "sentence": "Kendi kalemimi bulamadım, senin ki nerede?",
+        "is_correct": false,
+        "correction": "Kendi kalemimi bulamadım, seninki nerede?",
+        "explanation": "İsmin yerini tutan ilgi zamiri '-ki' ayrı yazılamaz."
+      }
     ]
   },
   {
@@ -65,6 +167,57 @@
         "sentence": "Güzel mi güzel bir bahçesi vardı.",
         "is_correct": true,
         "explanation": "Pekiştirme göreviyle kullanılsa dahi ayrı yazılır."
+      }
+    ],
+    "short_title": "mi soru eki",
+    "exercises": [
+      {
+        "sentence": "Akşam yemeği için ekmek aldın mı?",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Soru eki 'mı' kendinden önceki sözcükten her zaman ayrı yazılır."
+      },
+      {
+        "sentence": "Benimle kahve içmeye gelirmisin?",
+        "is_correct": false,
+        "correction": "Benimle kahve içmeye gelir misin?",
+        "explanation": "Soru eki 'mi' fiilden ayrı, kişi ekine bitişik yazılmalıdır."
+      },
+      {
+        "sentence": "Beni birazdan arayabilir misin?",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Soru eki sözcükten ayrı, kendisine gelen kişi ekiyle bitişik yazılır."
+      },
+      {
+        "sentence": "Evde hiç içme suyu kaldımı?",
+        "is_correct": false,
+        "correction": "Evde hiç içme suyu kaldı mı?",
+        "explanation": "Soru eki 'mı' kendinden önceki fiile bitişik yazılamaz."
+      },
+      {
+        "sentence": "Bu saatte açık market varmı?",
+        "is_correct": false,
+        "correction": "Bu saatte açık market var mı?",
+        "explanation": "Soru eki 'mı' isim soylu sözcüklerden de ayrı yazılır."
+      },
+      {
+        "sentence": "Eve vardın mı bana mesaj at.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Zaman anlamı katan 'mı' eki de sözcükten ayrı yazılır."
+      },
+      {
+        "sentence": "Toplantının saatini biliyor mu sunuz?",
+        "is_correct": false,
+        "correction": "Toplantının saatini biliyor musunuz?",
+        "explanation": "Soru ekinden sonra gelen kişi ekleri soru ekine bitişik yazılır."
+      },
+      {
+        "sentence": "Dışarıda soğuk mu soğuk bir hava var.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Pekiştirme görevinde kullanılan 'mu' eki de ayrı yazılır."
       }
     ]
   },
@@ -90,6 +243,57 @@
         "is_correct": true,
         "explanation": "Hafta sonu ve hafta içi ayrı yazılır; anlam kaybı yoktur."
       }
+    ],
+    "short_title": "Birleşik sözcükler",
+    "exercises": [
+      {
+        "sentence": "Anahtarımı evde unuttuğumu yolda farkettim.",
+        "is_correct": false,
+        "correction": "Anahtarımı evde unuttuğumu yolda fark ettim.",
+        "explanation": "Ses düşmesi veya türemesi olmayan yardımcı fiilli birleşik sözcükler ayrı yazılır."
+      },
+      {
+        "sentence": "Yemekten sonra tatlı olarak kazandibi yedik.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Sözcükler gerçek anlamını kaybedip tatlı adı oluşturduğu için bitişik yazılır."
+      },
+      {
+        "sentence": "Havanın bugün soğuyacağını sabah hissetmiştim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Birleşme sırasında ünsüz türemesi gerçekleştiği için bitişik yazılır."
+      },
+      {
+        "sentence": "Yaz tatilinde yurtdışına çıkmayı planlıyoruz.",
+        "is_correct": false,
+        "correction": "Yaz tatilinde yurt dışına çıkmayı planlıyoruz.",
+        "explanation": "Kelimeler gerçek anlamını koruduğu için 'yurt dışı' ayrı yazılır."
+      },
+      {
+        "sentence": "Yaralı kediyi belediyenin bakım evine götürdük.",
+        "is_correct": false,
+        "correction": "Yaralı kediyi belediyenin bakımevine götürdük.",
+        "explanation": "'-evi' sözcüğüyle kurulan birleşik kelimeler her zaman bitişik yazılır."
+      },
+      {
+        "sentence": "Salondaki uğur böceği pencereden uçup gitti.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "İkinci sözcük gerçek anlamını koruduğu için 'uğur böceği' ayrı yazılır."
+      },
+      {
+        "sentence": "Marketten bir kavanoz keçi boynuzu pekmezi aldım.",
+        "is_correct": false,
+        "correction": "Marketten bir kavanoz keçiboynuzu pekmezi aldım.",
+        "explanation": "Anlam kaymasıyla bitki adı olan 'keçiboynuzu' bitişik yazılmalıdır."
+      },
+      {
+        "sentence": "Kışın soğuk algınlığına kuşburnu çayı iyi gelir.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "İkinci sözcük gerçek anlamını yitirip bitki adı olduğu için bitişik yazılır."
+      }
     ]
   },
   {
@@ -114,6 +318,57 @@
         "is_correct": true,
         "explanation": "Hâl ekiyle yapılan ikilemeler ayrı yazılır."
       }
+    ],
+    "short_title": "İkilemeler",
+    "exercises": [
+      {
+        "sentence": "Akşam televizyon izlerken abur cubur yedik.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Tek başına kullanılmayan sözcüklerle kurulan ikilemeler de ayrı yazılır."
+      },
+      {
+        "sentence": "Konserde arkadaşlarımla yanyana oturduk.",
+        "is_correct": false,
+        "correction": "Konserde arkadaşlarımla yan yana oturduk.",
+        "explanation": "İkilemeler her zaman ayrı yazıldığı için 'yan yana' şeklinde yazılmalıdır."
+      },
+      {
+        "sentence": "Telefon çalınca evden apar topar çıktım.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "İkilemeyi oluşturan sözcükler ayrı yazılır ve aralarına işaret konmaz."
+      },
+      {
+        "sentence": "Sabahtan beri peşpeşe mesajlar geliyor.",
+        "is_correct": false,
+        "correction": "Sabahtan beri peş peşe mesajlar geliyor.",
+        "explanation": "İkilemeler daima ayrı yazıldığı için 'peş peşe' biçiminde yazılmalıdır."
+      },
+      {
+        "sentence": "Sahilde yavaş, yavaş yürüyüş yaptık.",
+        "is_correct": false,
+        "correction": "Sahilde yavaş yavaş yürüyüş yaptık.",
+        "explanation": "İkilemelerin arasına virgül veya başka bir noktalama işareti konmaz."
+      },
+      {
+        "sentence": "Akşam seninle biraz baş başa konuşalım.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Hâl ekiyle kurulan 'baş başa' ikilemesi ayrı yazılır."
+      },
+      {
+        "sentence": "Tüm soruları teker teker kontrol ettim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Aynı sözcüğün tekrarıyla kurulan ikilemeler ayrı yazılır."
+      },
+      {
+        "sentence": "Kütüphanedeki kitapları masaya üstüste dizmiş.",
+        "is_correct": false,
+        "correction": "Kütüphanedeki kitapları masaya üst üste dizmiş.",
+        "explanation": "İkilemeler bitişik yazılmadığı için 'üst üste' ayrı yazılmalıdır."
+      }
     ]
   },
   {
@@ -137,6 +392,57 @@
         "sentence": "kg'dan (kilogramdan) az kalmış.",
         "is_correct": true,
         "explanation": "Küçük harfli kısaltmalarda ek, kelimenin tam okunuşuna göre gelir."
+      }
+    ],
+    "short_title": "Kısaltmalar",
+    "exercises": [
+      {
+        "sentence": "Yazım kuralını sormak için TDK'ye yazdım.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Büyük harfli kısaltmalarda 'K' harfi 'ke' diye okunduğu için '-ye' eki gelir."
+      },
+      {
+        "sentence": "Yurt başvurusu için sabah KYK'ye gittim.",
+        "is_correct": false,
+        "correction": "Yurt başvurusu için sabah KYK'ya gittim.",
+        "explanation": "KYK \"ka-ye-ka\" diye okunur; ek son hece \"ka\"ya uyar: KYK'ya."
+      },
+      {
+        "sentence": "Bu valiz kesinlikle 15 kg'den ağırdır.",
+        "is_correct": false,
+        "correction": "Bu valiz kesinlikle 15 kg'dan ağırdır.",
+        "explanation": "Küçük harfli kısaltmalarda ek kelimenin tam okunuşuna ('kilogramdan') göre gelir."
+      },
+      {
+        "sentence": "TBMM'nin yeni yasama yılı bugün başladı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Büyük harfli kısaltmalara gelen ekler son harfin okunuşuna göre getirilir."
+      },
+      {
+        "sentence": "Kargo paketi 5 kg'dan hafif çıktı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Küçük harfli ölçü kısaltmalarında ek sözcüğün açılımına göre yazılır."
+      },
+      {
+        "sentence": "Yarın TBMM'nde bütçe görüşmeleri başlayacak.",
+        "is_correct": false,
+        "correction": "Yarın TBMM'de bütçe görüşmeleri başlayacak.",
+        "explanation": "Büyük harfli kısaltmalara ek açılıma göre değil, son harfin okunuşuna göre getirilir."
+      },
+      {
+        "sentence": "Akşamki maç TRT'de canlı yayınlanacak.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Büyük harfli kısaltmaya gelen ek son harfin okunuşuna göre kesmeyle ayrılır."
+      },
+      {
+        "sentence": "Başvuru belgelerimi ÖSYM'ya gönderdim.",
+        "is_correct": false,
+        "correction": "Başvuru belgelerimi ÖSYM'ye gönderdim.",
+        "explanation": "ÖSYM \"ö-se-ye-me\" diye okunur; ek son hece \"me\"ye uyar: ÖSYM'ye."
       }
     ]
   }

@@ -1,164 +1,128 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../core/constants/app_colors.dart';
+import '../../core/theme/palette.dart';
+import '../../data/datasources/preferences_data_source.dart';
+import '../../viewmodels/learn_viewmodel.dart';
 import '../../viewmodels/stats_viewmodel.dart';
 import '../../viewmodels/theme_viewmodel.dart';
-import '../onboarding/onboarding_page.dart';
+import '../components/ui.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
+  static const appVersion = '1.0.0';
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
     final themeVm = context.watch<ThemeViewModel>();
-    final statsVm = context.watch<StatsViewModel>();
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
-      appBar: AppBar(
-        title: const Text('Ayarlar'),
-      ),
+      appBar: AppBar(title: const Text('Ayarlar')),
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: [
-          // Section 1: Appearance & Preferences
-          _SectionTitle(title: 'GÖRÜNÜM & TERCİHLER', isDark: isDark),
-          const SizedBox(height: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.surfaceDark : Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: isDark ? AppColors.borderDark : AppColors.borderLight,
-              ),
+          const Eyebrow('Görünüm'),
+          const SizedBox(height: 10),
+          SegmentedButton<ThemeMode>(
+            showSelectedIcon: false,
+            style: ButtonStyle(
+              side: WidgetStateProperty.all(BorderSide(color: p.hairline)),
+              backgroundColor: WidgetStateProperty.resolveWith(
+                  (s) => s.contains(WidgetState.selected) ? p.ink : p.surface),
+              foregroundColor: WidgetStateProperty.resolveWith(
+                  (s) => s.contains(WidgetState.selected) ? p.onInk : p.ink),
             ),
-            child: Column(
-              children: [
-                SwitchListTile(
-                  title: const Text('Karanlık Mod (Dark Mode)'),
-                  subtitle: const Text('Gözleri yormayan koyu tema'),
-                  secondary: const Icon(Icons.dark_mode_outlined, color: AppColors.primary),
-                  value: themeVm.isDarkMode,
-                  activeTrackColor: AppColors.teal,
-                  onChanged: (val) {
-                    themeVm.setDarkMode(val);
-                  },
-                ),
-                const Divider(height: 1),
-                SwitchListTile(
-                  title: const Text('Ses ve Dokunsal Geri Bildirim'),
-                  subtitle: const Text('Cevaplarda titreşim ve efektler'),
-                  secondary: const Icon(Icons.volume_up_outlined, color: AppColors.primary),
-                  value: themeVm.soundEnabled,
-                  activeTrackColor: AppColors.teal,
-                  onChanged: (val) {
-                    themeVm.toggleSound();
-                  },
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // Section 2: Guides & Tutorial
-          _SectionTitle(title: 'ÖĞRENME & REHBER', isDark: isDark),
-          const SizedBox(height: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.surfaceDark : Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: isDark ? AppColors.borderDark : AppColors.borderLight,
-              ),
-            ),
-            child: ListTile(
-              leading: const Icon(Icons.school_outlined, color: AppColors.primary),
-              title: const Text('Tanıtım Turunu Tekrar İzle'),
-              subtitle: const Text('Uygulamanın özelliklerini yeniden incele'),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const OnboardingPage()),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // Section 3: Data & Reset
-          _SectionTitle(title: 'VERİLER & SIFIRLAMA', isDark: isDark),
-          const SizedBox(height: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.surfaceDark : Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: isDark ? AppColors.borderDark : AppColors.borderLight,
-              ),
-            ),
-            child: ListTile(
-              leading: const Icon(Icons.restart_alt_rounded, color: AppColors.wrong),
-              title: const Text('Hata Defterini Temizle'),
-              subtitle: const Text('Kayıtlı tüm yanlış kelimeleri sil'),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () {
-                statsVm.clearAllMistakes();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Hata defteri temizlendi.')),
-                );
-              },
-            ),
+            segments: const [
+              ButtonSegment(value: ThemeMode.system, label: Text('Sistem')),
+              ButtonSegment(value: ThemeMode.light, label: Text('Açık')),
+              ButtonSegment(value: ThemeMode.dark, label: Text('Koyu')),
+            ],
+            selected: {themeVm.themeMode},
+            onSelectionChanged: (s) => themeVm.setMode(s.first),
           ),
           const SizedBox(height: 32),
-
-          // About Section
-          Center(
-            child: Column(
-              children: [
-                Text(
-                  'Yazımı Karıştırılan Kelimeler v1.0.0',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Geliştirici: Asimptot  •  TDK Uyumlu',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-                  ),
-                ),
-              ],
+          const Eyebrow('Veriler'),
+          const SizedBox(height: 10),
+          RowGroup(children: [
+            RowTile(
+              title: 'İlerlemeyi sıfırla',
+              subtitle: 'Dersler, istatistikler ve hata listesi silinir',
+              showChevron: false,
+              onTap: () => _confirmReset(context),
             ),
+          ]),
+          const SizedBox(height: 32),
+          const Eyebrow('Hakkında'),
+          const SizedBox(height: 10),
+          RowGroup(children: [
+            RowTile(
+              title: 'Gizlilik',
+              subtitle: 'Hiçbir kişisel veri toplanmaz',
+              onTap: () => _showPrivacy(context),
+            ),
+            const RowTile(title: 'Sürüm', trailing: appVersion, showChevron: false),
+          ]),
+          const SizedBox(height: 20),
+          Text(
+            'Kelimeler ve kurallar TDK Güncel Türkçe Sözlük ile Yazım Kılavuzu esas alınarak hazırlanmıştır.',
+            style: t.bodySmall,
           ),
         ],
       ),
     );
   }
-}
 
-class _SectionTitle extends StatelessWidget {
-  final String title;
-  final bool isDark;
+  Future<void> _confirmReset(BuildContext context) async {
+    final p = Palette.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('İlerleme sıfırlansın mı?'),
+        content: const Text(
+            'Bitirdiğin dersler, istatistiklerin ve hata listen kalıcı olarak silinir. Bu geri alınamaz.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text('Sıfırla', style: TextStyle(color: p.red)),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    await context.read<PreferencesDataSource>().resetProgress();
+    if (!context.mounted) return;
+    await context.read<StatsViewModel>().loadStats();
+    if (!context.mounted) return;
+    await context.read<LearnViewModel>().load();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('İlerleme sıfırlandı.')));
+  }
 
-  const _SectionTitle({required this.title, required this.isDark});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 8),
-      child: Text(
-        title,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-          color: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-          letterSpacing: 0.8,
+  void _showPrivacy(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    showModalBottomSheet(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (_) => Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Gizlilik', style: t.titleLarge),
+            const SizedBox(height: 12),
+            Text(
+              'Hesap yok, reklam yok, analiz aracı yok. İlerlemen yalnızca bu cihazda saklanır ve '
+              'hiçbir yere gönderilmez. Uygulama sadece yazı tiplerini indirmek için internete bağlanır. '
+              'Uygulamayı silmek tüm verileri de siler.',
+              style: t.bodyLarge,
+            ),
+          ],
         ),
       ),
     );

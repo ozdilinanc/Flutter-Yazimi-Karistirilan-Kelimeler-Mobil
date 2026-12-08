@@ -1,40 +1,32 @@
 import 'package:flutter/material.dart';
 import '../data/datasources/preferences_data_source.dart';
 
+/// Appearance setting: follow the system, or force light / dark.
 class ThemeViewModel extends ChangeNotifier {
-  final PreferencesDataSource _prefsDataSource;
-  bool _isDarkMode = false;
-  bool _soundEnabled = true;
-
+  final PreferencesDataSource _prefs;
   ThemeViewModel({PreferencesDataSource? prefsDataSource})
-      : _prefsDataSource = prefsDataSource ?? PreferencesDataSource();
+      : _prefs = prefsDataSource ?? PreferencesDataSource();
 
-  bool get isDarkMode => _isDarkMode;
-  bool get soundEnabled => _soundEnabled;
-  ThemeMode get themeMode => _isDarkMode ? ThemeMode.dark : ThemeMode.light;
+  ThemeMode _mode = ThemeMode.system;
+  ThemeMode get themeMode => _mode;
 
   Future<void> initialize() async {
-    _isDarkMode = await _prefsDataSource.getIsDarkMode();
-    _soundEnabled = await _prefsDataSource.getSoundEnabled();
+    _mode = switch (await _prefs.getThemeChoice()) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
     notifyListeners();
   }
 
-  Future<void> toggleTheme() async {
-    _isDarkMode = !_isDarkMode;
-    await _prefsDataSource.setIsDarkMode(_isDarkMode);
-    notifyListeners();
-  }
-
-  Future<void> setDarkMode(bool value) async {
-    if (_isDarkMode == value) return;
-    _isDarkMode = value;
-    await _prefsDataSource.setIsDarkMode(value);
-    notifyListeners();
-  }
-
-  Future<void> toggleSound() async {
-    _soundEnabled = !_soundEnabled;
-    await _prefsDataSource.setSoundEnabled(_soundEnabled);
+  Future<void> setMode(ThemeMode mode) async {
+    if (mode == _mode) return;
+    _mode = mode;
+    await _prefs.setThemeChoice(switch (mode) {
+      ThemeMode.light => 'light',
+      ThemeMode.dark => 'dark',
+      ThemeMode.system => 'system',
+    });
     notifyListeners();
   }
 }

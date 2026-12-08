@@ -38,6 +38,8 @@ class SpellingRuleModel {
   final String formula;
   final String? tip;
   final List<RuleExample> examples;
+  final String shortTitle;
+  final List<RuleExample> exercises;
 
   const SpellingRuleModel({
     required this.id,
@@ -47,7 +49,9 @@ class SpellingRuleModel {
     required this.formula,
     this.tip,
     required this.examples,
-  });
+    String? shortTitle,
+    this.exercises = const [],
+  }) : shortTitle = shortTitle ?? title;
 
   factory SpellingRuleModel.fromJson(Map<String, dynamic> json) {
     return SpellingRuleModel(
@@ -61,6 +65,11 @@ class SpellingRuleModel {
               ?.map((e) => RuleExample.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
+      shortTitle: json['short_title'] as String?,
+      exercises: (json['exercises'] as List<dynamic>?)
+              ?.map((e) => RuleExample.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
   }
 
@@ -73,6 +82,8 @@ class SpellingRuleModel {
       'formula': formula,
       'tip': tip,
       'examples': examples.map((e) => e.toJson()).toList(),
+      'short_title': shortTitle,
+      'exercises': exercises.map((e) => e.toJson()).toList(),
     };
   }
 }
