@@ -56,7 +56,7 @@ class HomePage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Merhaba, Asimptot 👋',
+                        'Merhaba 👋',
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w900,

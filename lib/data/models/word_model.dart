@@ -21,7 +21,8 @@ class WordModel {
     return WordModel(
       id: json['id'] as String,
       correct: json['correct'] as String,
-      wrongVariants: (json['wrong_variants'] as List<dynamic>?)
+      wrongVariants:
+          (json['wrong_variants'] as List<dynamic>?)
               ?.map((e) => e.toString())
               .toList() ??
           [],
@@ -46,4 +47,11 @@ class WordModel {
 
   String get primaryWrong =>
       wrongVariants.isNotEmpty ? wrongVariants.first : '$correct (yanlış)';
+
+  /// Label shown while a question is open. Spacing categories would give the
+  /// answer away, so they get a neutral label instead.
+  String get quizLabel =>
+      category == 'Ayrı Yazılanlar' || category == 'Birleşik Sözcükler'
+      ? 'Ayrı mı, bitişik mi?'
+      : category;
 }

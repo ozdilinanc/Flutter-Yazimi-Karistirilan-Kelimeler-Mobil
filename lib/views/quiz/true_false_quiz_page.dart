@@ -120,7 +120,7 @@ class _TrueFalseQuizPageState extends State<TrueFalseQuizPage> {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            question.word.category,
+                            question.word.quizLabel,
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,

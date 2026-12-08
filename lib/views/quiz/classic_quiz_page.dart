@@ -104,7 +104,7 @@ class _ClassicQuizPageState extends State<ClassicQuizPage> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        question.word.category,
+                        question.word.quizLabel,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
