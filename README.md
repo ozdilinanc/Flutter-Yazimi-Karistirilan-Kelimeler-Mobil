@@ -37,30 +37,27 @@ Ekranda beliren sözcüğün yazımına saniyeler içinde karar verin, refleksle
 ⏱️ 3. ZAMANA KARŞI (Time Attack)
 60 saniyede kaç kelimeyi doğru bilebilirsiniz? Arka arkaya doğru bildikçe kombo çarpanınız ve puanınız katlansın!
 
-⚔️ 4. ÇEVRİM İÇİ 1v1 KAPIŞMA (Online Çok Oyunculu)
-Rastgele bir dilseverle veya arkadaşlarınızla canlı olarak eşleşin; aynı soruları aynı anda çözüp kimin daha bilgili olduğunu gösterin!
-
-🔥 5. GÖRSEL GÜNLÜK STREAK (Haftalık Seri Barı)
+🔥 4. GÖRSEL GÜNLÜK STREAK (Haftalık Seri Barı)
 Her gün düzenli pratik yapın, 7 günlük serinizi koruyun ve haftalık başarı alevini yakın!
 
-📖 6. TDK YAZIM KURALLARI REHBERİ
+📖 5. TDK YAZIM KURALLARI REHBERİ
 Sadece kelimeleri ezberlemeyin, mantığını kavrayın:
 • "de / da" bağlacı ve ekinin yazımı
 • "ki" bağlacı (SOMBAHÇEMİ formülü)
 • "mi / mı" soru eki kuralları
 • Birleşik sözcükler, ikilemeler ve kısaltmaların yazımı
 
-🔍 7. FİLTRELİ SÖZLÜK
-Yüzlerce kelime arasında kategoriye göre filtreleme yapın, arama çubuğu ile anında aradığınız kelimenin doğru yazılışına ve örnek cümlelerine ulaşın.
+🔍 6. FİLTRELİ SÖZLÜK
+1100'den fazla kelime arasında kategoriye göre filtreleme yapın, arama çubuğu ile anında aradığınız kelimenin doğru yazılışına ve örnek cümlelerine ulaşın.
 
-📝 8. AKILLI HATA DEFTERİ
+📝 7. AKILLI HATA DEFTERİ
 Test çözerken yanlış bildiğiniz kelimeler otomatik olarak hata defterinize kaydedilir. Tek tıkla sadece yanlış yaptığınız kelimelerden telafi testleri çözebilirsiniz.
 
-🏆 9. ROZETLER & LİDERLİK TABLOSU
-Başarımların kilidini açın, arkadaşlarınız arasında ve genel sıralamada zirveye tırmanın!
+🏆 8. ROZETLER
+Çalıştıkça yeni rozetlerin kilidini açın, ilerlemenizi takip edin!
 
-🌙 10. KARANLIK MOD & ÇEVRİM DIŞI KULLANIM
-İster açık ister koyu tema. İnternetiniz olmasa bile tüm tekil modlar ve sözlük kesintisiz yanınızda!
+🌙 9. KARANLIK MOD & ÇEVRİM DIŞI KULLANIM
+İster açık ister koyu tema. İnternetiniz olmasa bile tüm oyun modları ve sözlük kesintisiz yanınızda!
 
 Türkçenizi zenginleştirmek ve yazım hatalarına kalıcı olarak veda etmek için hemen ücretsiz indirin!
 ```
@@ -74,7 +71,7 @@ yazımı karıştırılan kelimeler, tdk sözlük, yazım kuralları, imla kıla
 
 ## 🏗️ Mimari Yapı (Clean Architecture & MVVM)
 
-Proje, hem çevrim dışı (offline-first) çalışacak hem de **.NET (ASP.NET Core Web API & SignalR)** backend ile gerçek zamanlı çok oyunculu kapışmaya bağlanabilecek şekilde modüler olarak geliştirilmiştir:
+Proje, hem çevrim dışı (offline-first) çalışacak hem de ileride **.NET (ASP.NET Core Web API & SignalR)** backend ile çok oyunculu kapışmaya bağlanabilecek şekilde modüler olarak geliştirilmiştir. İlk sürümde online kapışma ve liderlik tablosu kapalıdır; kodları `online/` ve `leaderboard` dosyalarında hazır bekler.
 
 ```
 lib/
@@ -108,31 +105,22 @@ lib/
     └── widgets/               # Ortak şık bileşenler
 ```
 
-## 🔐 Ortam Değişkenleri (.env) & Backend Yapılandırması
+## 🔐 Yapılandırma
 
-Uygulama, backend bağlantı bilgilerini ve gizli anahtarları asla kod içine hardcoded (sabit) gömmez. Tüm ayarlar `flutter_dotenv` ve `AppConfig` üzerinden yönetilir.
+Backend adresleri derleme anında `--dart-define` ile verilir; APK içine hiçbir ayar dosyası gömülmez. İlk sürüm backend kullanmadığı için varsayılanlar yeterlidir.
 
-1. Proje kök dizinindeki `.env.example` dosyasını kopyalayarak `.env` oluşturun:
 ```bash
-cp .env.example .env
+flutter build appbundle --release --dart-define=APP_ENV=production
+# İleride backend bağlandığında:
+#   --dart-define=API_BASE_URL=https://... --dart-define=SIGNALR_HUB_URL=https://.../gameHub
 ```
-2. `.env` dosyası içindeki .NET Web API ve SignalR Hub adreslerini kendi yerel veya sunucu ortamınıza göre düzenleyin:
-```env
-# .NET Web API & SignalR Configuration
-API_BASE_URL=https://api.yazim.asimptot.com
-SIGNALR_HUB_URL=https://api.yazim.asimptot.com/gameHub
-APP_ENV=development
-API_TIMEOUT_MS=15000
-```
-> [!NOTE]
-> `.env` dosyası `.gitignore`'da tanımlıdır ve git geçmişine asla dahil edilmez. GitHub'da yalnızca şablon olan `.env.example` takip edilir.
 
 ---
 
 ## 🚀 Geliştirme & Çalıştırma
 
 ### Gereksinimler
-- **Flutter SDK:** `^3.47.0` (Dart `^3.13.0`)
+- **Flutter SDK:** `3.50+` (Dart `^3.13.2`)
 - **Android Studio / VS Code**
 
 ### Komutlar
@@ -140,7 +128,7 @@ API_TIMEOUT_MS=15000
 # Bağımlılıkları yükleyin
 flutter pub get
 
-# Statik kod analizi (0 hata / 0 uyarı)
+# Statik kod analizi
 flutter analyze
 
 # Birim testleri
@@ -154,19 +142,13 @@ flutter run
 ```
 
 ### Google Play Store İçin Yayın Paketi Üretme
-```bash
-# Android App Bundle (.aab) üretimi
-flutter build appbundle --release
-```
+İmzalama anahtarı oluşturma ve Play Console adımları için [RELEASE.md](RELEASE.md) dosyasına bakın.
 
 ---
 
-## 🔒 Gizlilik Politikası Özeti (Privacy Policy Placeholder)
+## 🔒 Gizlilik
 
-Bu uygulama kullanıcıların kişisel gizliliğine tam saygı duyar:
-- Tekil oyun modlarında çözülen testler, skorlar ve hata defteri **tamamen yerel cihazda (SharedPreferences)** saklanır.
-- Kullanıcıdan gereksiz izinler (konum, mikrofon, rehber vb.) talep edilmez.
-- Çevrim içi çok oyunculu modda yalnızca seçilen takma ad (kullanıcı adı) ve oyun skorları kullanılır.
+Uygulama kişisel veri toplamaz; tüm ilerleme cihazda saklanır. Tam metin: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 
 ---
 
