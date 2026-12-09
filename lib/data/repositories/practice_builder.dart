@@ -82,6 +82,17 @@ class PracticeBuilder {
     ];
   }
 
+  /// The friend quiz: the same words in the same order for a given [seed],
+  /// so everyone who uses one room code gets the same questions. Build the
+  /// [PracticeBuilder] with `Random(seed)` for the choices to match too.
+  Future<List<PracticeQuestion>> forDuel() async {
+    final all = [...await words.getAllWords()]..sort((a, b) => a.id.compareTo(b.id));
+    all.shuffle(_rng);
+    return [
+      for (var i = 0; i < sessionLength; i++) i % 3 == 2 ? judge(all[i]) : choice(all[i]),
+    ];
+  }
+
   Future<List<PracticeQuestion>> review() async {
     final all = await words.getAllWords();
     final byId = {for (final w in all) w.id: w};

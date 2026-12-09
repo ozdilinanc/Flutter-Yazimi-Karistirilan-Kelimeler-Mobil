@@ -32,3 +32,23 @@ int compareTr(String a, String b) {
   }
   return x.length.compareTo(y.length);
 }
+
+const _vowels = 'aeıioöuüâîû';
+const _backVowels = 'aıouâû';
+
+/// A name with the dative suffix: Ece → "Ece'ye", Deniz → "Deniz'e",
+/// Kaan → "Kaan'a". The apostrophe separates the suffix from a proper name.
+String dativeOf(String name) {
+  final n = name.trim();
+  final folded = trFold(n);
+  String? lastVowel;
+  for (var i = folded.length - 1; i >= 0; i--) {
+    if (_vowels.contains(folded[i])) {
+      lastVowel = folded[i];
+      break;
+    }
+  }
+  final back = lastVowel != null && _backVowels.contains(lastVowel);
+  final endsInVowel = folded.isNotEmpty && _vowels.contains(folded[folded.length - 1]);
+  return "$n'${endsInVowel ? 'y' : ''}${back ? 'a' : 'e'}";
+}

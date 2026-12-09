@@ -6,6 +6,7 @@ import '../../core/theme/type.dart';
 import '../../data/models/practice.dart';
 import '../../data/models/word_model.dart';
 import '../../data/repositories/practice_builder.dart';
+import '../duel/duel_page.dart';
 import '../../data/repositories/word_repository.dart';
 import '../../viewmodels/learn_viewmodel.dart';
 import '../../viewmodels/stats_viewmodel.dart';
@@ -131,6 +132,13 @@ class _HomePageState extends State<HomePage> {
               subtitle: 'Tek yazıma karar ver',
               onTap: () => _run(SessionKind.quickJudge,
                   () => builder.quick(QuestionKind.judge), 'Doğru mu, yanlış mı?'),
+            ),
+            RowTile(
+              leading: const _RowIcon(Icons.people_alt_outlined, 2),
+              title: 'Arkadaşla yarış',
+              subtitle: 'Aynı 10 soru, kim daha çok bilecek?',
+              onTap: () => Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => const DuelPage())),
             ),
             RowTile(
               leading: const _RowIcon(Icons.timer_outlined, 0),

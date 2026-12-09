@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'core/sound/sound_service.dart';
+import 'data/repositories/duel_repository.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -72,6 +73,7 @@ void main() async {
         Provider.value(value: rulesRepository),
         Provider.value(value: curriculumRepository),
         Provider.value(value: practiceBuilder),
+        Provider<DuelRepository>.value(value: DemoDuelRepository()),
         ChangeNotifierProvider.value(value: themeViewModel),
         ChangeNotifierProvider.value(value: onboardingViewModel),
         ChangeNotifierProvider(

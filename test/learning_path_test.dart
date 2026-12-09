@@ -64,6 +64,18 @@ void main() {
       }
     });
 
+    test('dativeOf puts the right suffix on a name', () {
+      expect(dativeOf('Ece'), "Ece'ye");
+      expect(dativeOf('Deniz'), "Deniz'e");
+      expect(dativeOf('Kaan'), "Kaan'a");
+      expect(dativeOf('Mert'), "Mert'e");
+      expect(dativeOf('Zeynep'), "Zeynep'e");
+      expect(dativeOf('Kerem'), "Kerem'e");
+      expect(dativeOf('Ali'), "Ali'ye");
+      expect(dativeOf('Oya'), "Oya'ya");
+      expect(dativeOf('Işık'), "Işık'a");
+    });
+
     test('lesson ids are unique and the path is the same every time', () async {
       final a = await curriculum.getAllLessons();
       final b = await newCurriculum().getAllLessons();

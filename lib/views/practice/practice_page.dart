@@ -15,12 +15,17 @@ import 'session_result_view.dart';
 /// Builds the questions for a session. Called again on "Tekrar dene".
 typedef QuestionSource = Future<List<PracticeQuestion>> Function();
 
+/// Replaces the standard end-of-session screen (the friend quiz has its own).
+typedef ResultBuilder = Widget Function(
+    BuildContext context, SessionOutcome outcome, VoidCallback onDone);
+
 /// The one screen every kind of practice runs in.
 class PracticePage extends StatefulWidget {
   final SessionKind kind;
   final QuestionSource source;
   final String? lessonId;
   final String? title;
+  final ResultBuilder? resultBuilder;
 
   const PracticePage({
     super.key,
@@ -28,6 +33,7 @@ class PracticePage extends StatefulWidget {
     required this.source,
     this.lessonId,
     this.title,
+    this.resultBuilder,
   });
 
   /// Pushes a session and returns its outcome (null if the user left early).
@@ -37,6 +43,7 @@ class PracticePage extends StatefulWidget {
     required QuestionSource source,
     String? lessonId,
     String? title,
+    ResultBuilder? resultBuilder,
   }) {
     return Navigator.of(context).push<SessionOutcome>(
       MaterialPageRoute(
@@ -46,6 +53,7 @@ class PracticePage extends StatefulWidget {
           source: source,
           lessonId: lessonId,
           title: title,
+          resultBuilder: resultBuilder,
         ),
       ),
     );
@@ -132,7 +140,10 @@ class _PracticePageState extends State<PracticePage> {
                       value: vm,
                       child: Consumer<PracticeSessionViewModel>(
                         builder: (context, vm, _) => vm.outcome != null
-                            ? SessionResultView(
+                            ? widget.resultBuilder != null
+                                ? widget.resultBuilder!(context, vm.outcome!,
+                                    () => Navigator.pop(context, vm.outcome))
+                                : SessionResultView(
                                 outcome: vm.outcome!,
                                 title: widget.title,
                                 onDone: () =>

@@ -1,0 +1,257 @@
+import 'dart:math';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import '../../core/theme/palette.dart';
+import '../../core/theme/type.dart';
+import '../../data/models/duel.dart';
+import '../../data/models/practice.dart';
+import '../../data/repositories/curriculum_repository.dart';
+import '../../data/repositories/duel_repository.dart';
+import '../../data/repositories/practice_builder.dart';
+import '../../data/repositories/stats_repository.dart';
+import '../../data/repositories/word_repository.dart';
+import '../../viewmodels/stats_viewmodel.dart';
+import '../components/ui.dart';
+import '../practice/practice_page.dart';
+import 'duel_result_page.dart';
+
+/// Friend quiz: everyone with the same room code answers the same ten
+/// questions in their own time, then the results are compared.
+class DuelPage extends StatefulWidget {
+  const DuelPage({super.key});
+
+  @override
+  State<DuelPage> createState() => _DuelPageState();
+}
+
+class _DuelPageState extends State<DuelPage> {
+  final _name = TextEditingController();
+  bool _rematch = false;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<DuelRepository>().savedName().then((n) {
+      if (mounted && _name.text.isEmpty) _name.text = n;
+    });
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  String _newCode() => DuelCode.generate(Random.secure().nextInt(1 << 30));
+
+  bool _needName() {
+    if (_name.text.trim().isNotEmpty) return false;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(const SnackBar(content: Text('Önce bir takma ad yaz.')));
+    return true;
+  }
+
+  Future<void> _create() async {
+    if (_needName()) return;
+    final code = _newCode();
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (_) => _CodeDialog(code: code),
+    );
+    if (go == true && mounted) await _play(code);
+  }
+
+  Future<void> _join() async {
+    if (_needName()) return;
+    final code = await showDialog<String>(
+      context: context,
+      builder: (_) => const _JoinDialog(),
+    );
+    if (code != null && mounted) await _play(code);
+  }
+
+  Future<void> _play(String code) async {
+    final repo = context.read<DuelRepository>();
+    final name = _name.text.trim();
+    await repo.saveName(name);
+    if (!mounted) return;
+    final builder = PracticeBuilder(
+      words: context.read<WordRepository>(),
+      stats: context.read<StatsRepository>(),
+      curriculum: context.read<CurriculumRepository>(),
+      random: Random(DuelCode.seedOf(code)),
+    );
+    final clock = Stopwatch()..start();
+    _rematch = false;
+    await PracticePage.open(
+      context,
+      kind: SessionKind.duel,
+      title: 'Yarışma · $code',
+      source: builder.forDuel,
+      resultBuilder: (ctx, outcome, done) {
+        clock.stop();
+        return DuelResultPage(
+          code: code,
+          name: name,
+          outcome: outcome,
+          elapsed: clock.elapsed,
+          repository: repo,
+          onRematch: () {
+            _rematch = true;
+            done();
+          },
+          onDone: done,
+        );
+      },
+    );
+    if (!mounted) return;
+    context.read<StatsViewModel>().loadStats();
+    if (_rematch) await _create();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    final demo = context.read<DuelRepository>().isDemo;
+    return Scaffold(
+      appBar: AppBar(),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+        children: [
+          const Eyebrow('Arkadaşla yarış'),
+          const SizedBox(height: 14),
+          Text('Aynı 10 soru.\nKim daha çok bilecek?',
+              style: AppType.serif(size: 32, color: p.ink, height: 1.2)),
+          const SizedBox(height: 16),
+          Text(
+            'Bir yarışma kur, kodu arkadaşına gönder. İkiniz de aynı soruları '
+            'kendi zamanınızda çözersiniz. Bitince sonuçlar yan yana görünür.',
+            style: t.bodyLarge!.copyWith(fontSize: 16, height: 1.55),
+          ),
+          if (demo) ...[
+            const SizedBox(height: 20),
+            Container(
+              padding: const EdgeInsets.fromLTRB(14, 4, 0, 4),
+              decoration: BoxDecoration(
+                border: Border(left: BorderSide(color: p.red, width: 3)),
+              ),
+              child: Text(
+                'Deneme sürümü: rakip şimdilik uygulamanın kendisi. '
+                'Arkadaşlarınla gerçek yarışma, sunucu bağlanınca açılacak.',
+                style: t.bodyMedium!.copyWith(height: 1.5),
+              ),
+            ),
+          ],
+          const SizedBox(height: 32),
+          const Eyebrow('Takma adın'),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _name,
+            maxLength: 16,
+            textCapitalization: TextCapitalization.words,
+            decoration: const InputDecoration(hintText: 'Örn. Deniz', counterText: ''),
+          ),
+          const SizedBox(height: 28),
+          FilledButton(onPressed: _create, child: const Text('Yarışma kur')),
+          const SizedBox(height: 10),
+          OutlinedButton(onPressed: _join, child: const Text('Kodla katıl')),
+        ],
+      ),
+    );
+  }
+}
+
+class _CodeDialog extends StatelessWidget {
+  final String code;
+  const _CodeDialog({required this.code});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    return AlertDialog(
+      title: const Text('Yarışma hazır'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Bu kodu arkadaşına gönder:', style: t.bodyMedium),
+          const SizedBox(height: 14),
+          Center(
+            child: Text(
+              code,
+              style: AppType.serif(size: 40, color: p.ink, weight: FontWeight.w600)
+                  .copyWith(letterSpacing: 6),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Center(
+            child: TextButton(
+              onPressed: () {
+                Clipboard.setData(ClipboardData(
+                    text: 'Yazım Ustası\'nda yarışalım! Kodum: $code'));
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(const SnackBar(content: Text('Kopyalandı.')));
+              },
+              child: const Text('Kodu kopyala'),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Sonra')),
+        TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Başla')),
+      ],
+    );
+  }
+}
+
+class _JoinDialog extends StatefulWidget {
+  const _JoinDialog();
+
+  @override
+  State<_JoinDialog> createState() => _JoinDialogState();
+}
+
+class _JoinDialogState extends State<_JoinDialog> {
+  final _controller = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final code = DuelCode.normalize(_controller.text);
+    if (code == null) {
+      setState(() => _error = 'Kod 6 harf ya da rakamdan oluşur.');
+      return;
+    }
+    Navigator.pop(context, code);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Kodla katıl'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: DuelCode.length,
+        textCapitalization: TextCapitalization.characters,
+        decoration: InputDecoration(hintText: 'Örn. K7MQ2X', errorText: _error, counterText: ''),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Vazgeç')),
+        TextButton(onPressed: _submit, child: const Text('Başla')),
+      ],
+    );
+  }
+}

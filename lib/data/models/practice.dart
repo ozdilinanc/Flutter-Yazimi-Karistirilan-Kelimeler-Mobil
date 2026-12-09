@@ -44,7 +44,7 @@ class PracticeQuestion {
       };
 }
 
-enum SessionKind { lesson, daily, review, quickChoice, quickJudge }
+enum SessionKind { lesson, daily, review, quickChoice, quickJudge, duel }
 
 class SessionOutcome {
   final SessionKind kind;
