@@ -20,8 +20,21 @@ abstract class DuelRepository {
   Future<String> savedName();
   Future<void> saveName(String name);
 
-  /// Opens a room for [code]. False if the code is already taken.
+  /// Opens a room for [code]; I become its host. False if the code is taken.
   Future<bool> createRoom(String code);
+
+  /// Enters the lobby of [code] under [name].
+  Future<DuelLobby> join(String code, String name);
+
+  /// Who is in the room and whether it has started.
+  Future<DuelLobby> lobby(String code);
+
+  /// Host only: starts the race a few seconds from now for everyone.
+  Future<DuelLobby> start(String code);
+
+  /// Tells the room [code] that [next] is the rematch room. Returns the
+  /// rematch code that stands (the first offer wins).
+  Future<String> offerRematch(String code, String next);
 
   Future<bool> roomExists(String code);
 
@@ -55,6 +68,26 @@ class DemoDuelRepository implements DuelRepository {
 
   @override
   Future<bool> roomExists(String code) async => true;
+
+  String _me = 'Sen';
+
+  DuelLobby _lobby({Duration? startIn}) =>
+      DuelLobby(players: [_me, 'Ece'], isHost: true, startIn: startIn);
+
+  @override
+  Future<DuelLobby> join(String code, String name) async {
+    _me = name;
+    return _lobby();
+  }
+
+  @override
+  Future<DuelLobby> lobby(String code) async => _lobby();
+
+  @override
+  Future<DuelLobby> start(String code) async => _lobby(startIn: const Duration(seconds: 3));
+
+  @override
+  Future<String> offerRematch(String code, String next) async => next;
 
   @override
   Future<List<DuelPlayer>> submit(String code, DuelPlayer me) => others(code, total: me.total);
@@ -120,9 +153,55 @@ class HttpDuelRepository implements DuelRepository {
 
   @override
   Future<bool> createRoom(String code) async {
-    final res = await _send(() => _client.put(_uri('/v1/rooms/$code')));
+    final id = await _playerId();
+    final res = await _send(() => _client.put(_uri('/v1/rooms/$code'), headers: {'X-Player': id}));
     if (res.statusCode != 200) throw const DuelUnavailable();
     return (jsonDecode(res.body) as Map)['created'] == true;
+  }
+
+  DuelLobby _lobbyOf(http.Response res) {
+    if (res.statusCode == 409) {
+      final error = (jsonDecode(res.body) as Map)['error'];
+      throw DuelUnavailable(error == 'need_players'
+          ? 'Önce bir arkadaşının odaya girmesi gerek.'
+          : 'Bu yarışma dolu (en fazla 8 kişi).');
+    }
+    if (res.statusCode == 404) throw const DuelUnavailable('Böyle bir yarışma bulunamadı.');
+    if (res.statusCode != 200) throw const DuelUnavailable();
+    return DuelLobby.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
+  }
+
+  @override
+  Future<DuelLobby> join(String code, String name) async {
+    final id = await _playerId();
+    return _lobbyOf(await _send(() => _client.post(
+          _uri('/v1/rooms/$code/join'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'player': id, 'name': name}),
+        )));
+  }
+
+  @override
+  Future<DuelLobby> lobby(String code) async {
+    final id = await _playerId();
+    return _lobbyOf(await _send(() => _client.get(_uri('/v1/rooms/$code'), headers: {'X-Player': id})));
+  }
+
+  @override
+  Future<DuelLobby> start(String code) async {
+    final id = await _playerId();
+    return _lobbyOf(await _send(() => _client.post(_uri('/v1/rooms/$code/start'), headers: {'X-Player': id})));
+  }
+
+  @override
+  Future<String> offerRematch(String code, String next) async {
+    final id = await _playerId();
+    final res = await _send(() => _client.post(
+          _uri('/v1/rooms/$code/rematch'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'player': id, 'next': next}),
+        ));
+    return _lobbyOf(res).next ?? next;
   }
 
   @override

@@ -145,3 +145,33 @@ class DuelCode {
     return n;
   }
 }
+
+/// Who is in a room before the race, and when it starts.
+class DuelLobby {
+  final List<String> players;
+  final bool isHost;
+
+  /// Time left until the host's start, or null while nobody has started.
+  /// Zero or negative means the race is already under way.
+  final Duration? startIn;
+
+  /// Code of the rematch room somebody opened from this room, if any.
+  final String? next;
+
+  const DuelLobby({
+    required this.players,
+    required this.isHost,
+    this.startIn,
+    this.next,
+  });
+
+  factory DuelLobby.fromJson(Map<String, dynamic> json) {
+    final startIn = json['start_in'] as int?;
+    return DuelLobby(
+      players: [for (final n in json['players'] as List) n as String],
+      isHost: json['host'] == true,
+      startIn: startIn == null ? null : Duration(milliseconds: startIn),
+      next: json['next'] as String?,
+    );
+  }
+}

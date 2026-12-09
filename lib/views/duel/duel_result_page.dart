@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/sound/sound_service.dart';
@@ -35,6 +36,37 @@ class _DuelResultPageState extends State<DuelResultPage> {
   late final DuelPlayer _me = DuelPlayer.fromRun(widget.name, widget.run);
   late Future<List<DuelPlayer>> _others = widget.repository.submit(widget.code, _me);
   bool _played = false;
+  bool _waiting = false;
+  String? _rematchRoom;
+  Timer? _poll;
+
+  @override
+  void initState() {
+    super.initState();
+    _poll = Timer.periodic(const Duration(seconds: 3), (_) => _refresh());
+  }
+
+  @override
+  void dispose() {
+    _poll?.cancel();
+    super.dispose();
+  }
+
+  /// While nobody else has finished, look again; also watch for a rematch
+  /// room a friend opened. Network trouble just means trying again later.
+  Future<void> _refresh() async {
+    try {
+      final lobby = await widget.repository.lobby(widget.code);
+      if (mounted && lobby.next != _rematchRoom) setState(() => _rematchRoom = lobby.next);
+    } on DuelUnavailable {
+      // try again on the next tick
+    }
+    if (mounted && _waiting) {
+      setState(() {
+        _others = widget.repository.others(widget.code);
+      });
+    }
+  }
 
   String _clock(Duration d) {
     final s = d.inSeconds;
@@ -62,8 +94,9 @@ class _DuelResultPageState extends State<DuelResultPage> {
             title: 'Sonucun kaydedilemedi.',
             body: '$message Bağlantını kontrol edip tekrar dene.',
             action: 'Tekrar dene',
-            onAction: () => setState(
-                () => _others = widget.repository.submit(widget.code, _me)),
+            onAction: () => setState(() {
+              _others = widget.repository.submit(widget.code, _me);
+            }),
             onDone: widget.onDone,
           );
         }
@@ -73,6 +106,7 @@ class _DuelResultPageState extends State<DuelResultPage> {
             return byScore != 0 ? byScore : a.time.compareTo(b.time);
           });
         final rival = everyone.isEmpty ? null : everyone.first;
+        _waiting = rival == null;
         final verdict = rival == null ? null : _me.against(rival);
         if (verdict != null) _soundOnce(verdict);
 
@@ -94,7 +128,7 @@ class _DuelResultPageState extends State<DuelResultPage> {
             ),
           null => (
               'Sonucun kaydedildi.',
-              'Arkadaşların çözünce sonuçlar burada görünecek.',
+              'Arkadaşın bitirince sonuç burada kendiliğinden görünecek.',
               p.ink,
             ),
         };
@@ -124,11 +158,7 @@ class _DuelResultPageState extends State<DuelResultPage> {
                   ],
                   if (rival == null) ...[
                     const SizedBox(height: 20),
-                    OutlinedButton(
-                      onPressed: () => setState(
-                          () => _others = widget.repository.others(widget.code)),
-                      child: const Text('Yenile'),
-                    ),
+                    Text('Arkadaşın bekleniyor…', style: t.bodyMedium),
                   ],
                   if (everyone.length > 1) ...[
                     const SizedBox(height: 32),
@@ -177,7 +207,14 @@ class _DuelResultPageState extends State<DuelResultPage> {
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
               child: Column(
                 children: [
-                  FilledButton(onPressed: widget.onRematch, child: const Text('Rövanş')),
+                  if (_rematchRoom != null) ...[
+                    Text('Rakibin rövanş odası açtı.', style: t.bodyMedium),
+                    const SizedBox(height: 8),
+                  ],
+                  FilledButton(
+                    onPressed: widget.onRematch,
+                    child: Text(_rematchRoom != null ? 'Rövanşa katıl' : 'Rövanş'),
+                  ),
                   const SizedBox(height: 8),
                   Row(
                     children: [

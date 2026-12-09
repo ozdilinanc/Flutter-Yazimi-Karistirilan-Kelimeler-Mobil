@@ -14,7 +14,7 @@ import 'package:yazimi_karistirilan_kelimeler/views/duel/duel_result_page.dart';
 class _FakeRepo implements DuelRepository {
   final List<DuelPlayer> rivals;
   final bool fail;
-  _FakeRepo(this.rivals, {this.fail = false});
+  _FakeRepo(List<DuelPlayer> rivals, {this.fail = false}) : rivals = [...rivals];
 
   @override
   bool get isDemo => false;
@@ -34,6 +34,18 @@ class _FakeRepo implements DuelRepository {
 
   @override
   Future<List<DuelPlayer>> others(String code) async => rivals;
+
+  /// Rematch room a friend opened, if any.
+  String? next;
+  @override
+  Future<DuelLobby> join(String code, String name) async => lobby(code);
+  @override
+  Future<DuelLobby> lobby(String code) async =>
+      DuelLobby(players: const ['Deniz', 'Ece'], isHost: true, next: next);
+  @override
+  Future<DuelLobby> start(String code) async => lobby(code);
+  @override
+  Future<String> offerRematch(String code, String next) async => next;
 }
 
 /// Ten questions, the first [correct] answered right after 4 s (160 points
@@ -60,7 +72,7 @@ DuelRun runOf(int correct) {
   );
 }
 
-Widget host(int myCorrect, List<DuelPlayer> others, {bool fail = false}) {
+Widget host(int myCorrect, List<DuelPlayer> others, {bool fail = false, _FakeRepo? repo}) {
   return MaterialApp(
     theme: AppTheme.sariTheme,
     home: Scaffold(
@@ -68,7 +80,7 @@ Widget host(int myCorrect, List<DuelPlayer> others, {bool fail = false}) {
         code: 'JR65MZ',
         name: 'Deniz',
         run: runOf(myCorrect),
-        repository: _FakeRepo(others, fail: fail),
+        repository: repo ?? _FakeRepo(others, fail: fail),
         onRematch: () {},
         onDone: () {},
       ),
@@ -155,9 +167,36 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('no rival yet shows the waiting message and a refresh button', (t) async {
+  testWidgets('no rival yet says so and keeps looking', (t) async {
     await show(t, host(7, const []));
     expect(find.text('Sonucun kaydedildi.'), findsOneWidget);
+    expect(find.text('Arkadaşın bekleniyor…'), findsOneWidget);
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('the result appears by itself once the friend has finished', (t) async {
+    final repo = _FakeRepo(const []);
+    await show(t, host(7, const [], repo: repo));
+    expect(find.text('Kazandın.'), findsNothing);
+    repo.rivals.add(rival(320));
+    await t.pump(const Duration(seconds: 4)); // next poll
+    await t.pump();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 100));
+    await t.pump(const Duration(seconds: 4));
+    await t.pump();
+    await t.pump();
+    expect(find.text('Kazandın.'), findsOneWidget);
+  });
+
+  testWidgets('a friend rematch room turns the button into "Rövanşa katıl"', (t) async {
+    final repo = _FakeRepo([rival(960)]);
+    await show(t, host(9, const [], repo: repo));
+    expect(find.text('Rövanş'), findsOneWidget);
+    repo.next = 'K7MQ2X';
+    await t.pump(const Duration(seconds: 4));
+    await t.pump();
+    expect(find.text('Rövanşa katıl'), findsOneWidget);
+    expect(find.textContaining('rövanş odası açtı'), findsOneWidget);
   });
 }

@@ -1,6 +1,5 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/palette.dart';
 import '../../core/theme/type.dart';
@@ -12,11 +11,12 @@ import '../../data/repositories/stats_repository.dart';
 import '../../data/repositories/word_repository.dart';
 import '../../viewmodels/stats_viewmodel.dart';
 import '../components/ui.dart';
+import 'duel_lobby_page.dart';
 import 'duel_race_page.dart';
 import 'duel_result_page.dart';
 
-/// Friend quiz: everyone with the same room code answers the same ten
-/// questions in their own time, then the results are compared.
+/// Friend quiz: everyone with the same room code waits in a lobby, the host
+/// starts it, and all answer the same ten questions together.
 class DuelPage extends StatefulWidget {
   const DuelPage({super.key});
 
@@ -26,7 +26,7 @@ class DuelPage extends StatefulWidget {
 
 class _DuelPageState extends State<DuelPage> {
   final _name = TextEditingController();
-  bool _rematch = false;
+  String? _rematchFrom;
 
   @override
   void initState() {
@@ -58,15 +58,31 @@ class _DuelPageState extends State<DuelPage> {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(text)));
 
-  Future<void> _create() async {
+  /// Opens a new room and waits for friends in its lobby. [rematchOf] is the
+  /// room this one is a rematch of: if someone already opened the rematch
+  /// room there, join that one instead of making a second.
+  Future<void> _create({String? rematchOf}) async {
     if (_needName() || _busy) return;
     final repo = context.read<DuelRepository>();
     setState(() => _busy = true);
     String? code;
+    var host = true;
     try {
+      final offered = rematchOf == null ? null : (await repo.lobby(rematchOf)).next;
+      if (offered != null) {
+        code = offered;
+        host = false;
+      }
       for (var i = 0; i < 5 && code == null; i++) {
         final candidate = _newCode();
         if (await repo.createRoom(candidate)) code = candidate;
+      }
+      if (rematchOf != null && host && code != null) {
+        final standing = await repo.offerRematch(rematchOf, code);
+        if (standing != code) {
+          code = standing;
+          host = false;
+        }
       }
     } on DuelUnavailable catch (e) {
       if (mounted) _say(e.message);
@@ -74,11 +90,7 @@ class _DuelPageState extends State<DuelPage> {
       if (mounted) setState(() => _busy = false);
     }
     if (code == null || !mounted) return;
-    final go = await showDialog<bool>(
-      context: context,
-      builder: (_) => _CodeDialog(code: code!),
-    );
-    if (go == true && mounted) await _play(code);
+    await _enter(code);
   }
 
   Future<void> _join() async {
@@ -99,14 +111,25 @@ class _DuelPageState extends State<DuelPage> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
-    if (exists && mounted) await _play(code);
+    if (exists && mounted) await _enter(code);
   }
 
-  Future<void> _play(String code) async {
+  /// Lobby first, then the race once the host has started it.
+  Future<void> _enter(String code) async {
     final repo = context.read<DuelRepository>();
     final name = _name.text.trim();
     await repo.saveName(name);
     if (!mounted) return;
+    final started = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => DuelLobbyPage(code: code, name: name, repository: repo),
+      ),
+    );
+    if (started == true && mounted) await _play(code, name);
+  }
+
+  Future<void> _play(String code, String name) async {
+    final repo = context.read<DuelRepository>();
     final builder = PracticeBuilder(
       words: context.read<WordRepository>(),
       stats: context.read<StatsRepository>(),
@@ -127,7 +150,7 @@ class _DuelPageState extends State<DuelPage> {
       ghost = null;
     }
     if (!mounted) return;
-    _rematch = false;
+    _rematchFrom = null;
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         fullscreenDialog: true,
@@ -141,7 +164,7 @@ class _DuelPageState extends State<DuelPage> {
             run: run,
             repository: repo,
             onRematch: () {
-              _rematch = true;
+              _rematchFrom = code;
               done();
             },
             onDone: done,
@@ -151,7 +174,8 @@ class _DuelPageState extends State<DuelPage> {
     );
     if (!mounted) return;
     context.read<StatsViewModel>().loadStats();
-    if (_rematch) await _create();
+    final again = _rematchFrom;
+    if (again != null) await _create(rematchOf: again);
   }
 
   @override
@@ -170,9 +194,9 @@ class _DuelPageState extends State<DuelPage> {
               style: AppType.serif(size: 32, color: p.ink, height: 1.2)),
           const SizedBox(height: 16),
           Text(
-            'Bir yarışma kur, kodu arkadaşına gönder. Her soru 10 saniye: doğru ve '
-            'hızlı bilen puan alır. Arkadaşın sonra çözse bile cevaplarını '
-            'görürsün, o da seninkileri.',
+            'Bir oda kur, kodu arkadaşına gönder. O girince yarışı sen başlatırsın '
+            've ikiniz aynı anda başlarsınız. Her soru 10 saniye: doğru ve hızlı '
+            'bilen puan alır.',
             style: t.bodyLarge!.copyWith(fontSize: 16, height: 1.55),
           ),
           if (demo) ...[
@@ -207,58 +231,12 @@ class _DuelPageState extends State<DuelPage> {
                     width: 20,
                     child: CircularProgressIndicator(strokeWidth: 2.4),
                   )
-                : const Text('Yarışma kur'),
+                : const Text('Oda kur'),
           ),
           const SizedBox(height: 10),
           OutlinedButton(onPressed: _busy ? null : _join, child: const Text('Kodla katıl')),
         ],
       ),
-    );
-  }
-}
-
-class _CodeDialog extends StatelessWidget {
-  final String code;
-  const _CodeDialog({required this.code});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = Palette.of(context);
-    final t = Theme.of(context).textTheme;
-    return AlertDialog(
-      title: const Text('Yarışma hazır'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Bu kodu arkadaşına gönder:', style: t.bodyMedium),
-          const SizedBox(height: 14),
-          Center(
-            child: Text(
-              code,
-              style: AppType.serif(size: 40, color: p.ink, weight: FontWeight.w600)
-                  .copyWith(letterSpacing: 6),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Center(
-            child: TextButton(
-              onPressed: () {
-                Clipboard.setData(ClipboardData(
-                    text: 'Yazım Ustası\'nda yarışalım! Kodum: $code'));
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(const SnackBar(content: Text('Kopyalandı.')));
-              },
-              child: const Text('Kodu kopyala'),
-            ),
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Sonra')),
-        TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Başla')),
-      ],
     );
   }
 }

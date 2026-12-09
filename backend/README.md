@@ -6,8 +6,11 @@ kimliktir. Sunucuda yalnızca oda kodu, takma ad, doğru sayısı ve süre tutul
 
 | İstek | Ne yapar |
 | --- | --- |
-| `PUT /v1/rooms/:code` | Oda açar. Kod doluysa `created:false` döner. |
-| `GET /v1/rooms/:code` | O ana kadarki sonuçlar. `X-Player` başlığı kendi satırını `mine:true` yapar. |
+| `PUT /v1/rooms/:code` | Oda açar. Kod doluysa `created:false` döner. `X-Player` başlığındaki oyuncu oda sahibi olur. |
+| `GET /v1/rooms/:code` | Odadakiler (`players`), başlama durumu (`start_in`, milisaniye), rövanş odası (`next`) ve o ana kadarki sonuçlar. `X-Player` başlığı kendi satırını `mine:true`, oda sahibini `host:true` yapar. |
+| `POST /v1/rooms/:code/join` | Takma adla bekleme odasına girer. En fazla 8 kişi. |
+| `POST /v1/rooms/:code/start` | Yalnız oda sahibi, odada en az 2 kişiyken. Başlangıcı 4 saniye sonrasına sabitler; herkes aynı anda geri sayar. |
+| `POST /v1/rooms/:code/rematch` | Üye, rövanş odasının kodunu bildirir. İlk bildirim geçerlidir. |
 | `POST /v1/rooms/:code/results` | Sonuç gönderir. Aynı oyuncunun ilk gönderimi geçerlidir, odaya en fazla 8 kişi girer. |
 
 Odalar 14 gün sonra kendiliğinden silinir.

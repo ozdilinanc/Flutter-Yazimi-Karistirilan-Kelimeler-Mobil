@@ -1,8 +1,11 @@
 // Friend quiz API for Yazım Ustası (Cloudflare Worker + D1).
 //
 //   GET  /health
-//   PUT  /v1/rooms/:code            create a room (idempotent, says if new)
-//   GET  /v1/rooms/:code            results so far; header X-Player marks "mine"
+//   PUT  /v1/rooms/:code            create a room (idempotent, says if new); X-Player becomes host
+//   GET  /v1/rooms/:code            lobby + results so far; header X-Player marks "mine"
+//   POST /v1/rooms/:code/join       enter the lobby with a name
+//   POST /v1/rooms/:code/start      host only: fixes the start time a few seconds ahead
+//   POST /v1/rooms/:code/rematch    offer a rematch room (first offer wins)
 //   POST /v1/rooms/:code/results    submit one result per player (first wins)
 //
 // No accounts. A player is a random id the app makes once; it is never
@@ -15,6 +18,7 @@ const MAX_PLAYERS = 8;
 const MAX_BODY = 2048;
 const MAX_POINTS_PER_QUESTION = 200;
 const QUESTION_MS = 10_000;
+const START_DELAY_MS = 4000;
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -93,23 +97,42 @@ async function roomResults(db, code, viewer) {
   }));
 }
 
+async function roomState(db, code, viewer, now) {
+  const room = await db.prepare('SELECT host, start_at, next_code FROM rooms WHERE code = ?').bind(code).first();
+  const {results: members} = await db
+    .prepare('SELECT name FROM members WHERE code = ? ORDER BY joined_at')
+    .bind(code)
+    .all();
+  return {
+    code,
+    players: members.map((m) => m.name),
+    host: viewer !== null && room.host === viewer,
+    start_in: room.start_at === null ? null : room.start_at - now,
+    next: room.next_code,
+    results: await roomResults(db, code, viewer),
+  };
+}
+
 export default {
   async fetch(request, env, ctx, now = Date.now()) {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers: CORS});
     if (url.pathname === '/health') return json(200, {ok: true});
 
-    const match = /^\/v1\/rooms\/([^/]+)(\/results)?$/.exec(url.pathname);
+    const match = /^\/v1\/rooms\/([^/]+)(?:\/(results|join|start|rematch))?$/.exec(url.pathname);
     if (!match) return fail(404, 'not_found');
     const code = match[1].toUpperCase();
     if (!CODE.test(code)) return fail(400, 'bad_code');
     const db = env.DB;
 
+    const header = request.headers.get('X-Player');
+    const viewer = PLAYER.test(header ?? '') ? header : null;
+
     if (!match[2] && request.method === 'PUT') {
       await db.prepare('DELETE FROM rooms WHERE created_at < ?').bind(now - ROOM_TTL_MS).run();
       const made = await db
-        .prepare('INSERT OR IGNORE INTO rooms (code, created_at) VALUES (?, ?)')
-        .bind(code, now)
+        .prepare('INSERT OR IGNORE INTO rooms (code, created_at, host) VALUES (?, ?, ?)')
+        .bind(code, now, viewer)
         .run();
       return json(200, {code, created: made.meta.changes === 1});
     }
@@ -118,11 +141,56 @@ export default {
     if (!room) return fail(404, 'no_room');
 
     if (!match[2] && request.method === 'GET') {
-      const viewer = request.headers.get('X-Player');
-      return json(200, {code, results: await roomResults(db, code, PLAYER.test(viewer ?? '') ? viewer : null)});
+      return json(200, await roomState(db, code, viewer, now));
     }
 
-    if (match[2] && request.method === 'POST') {
+    if (match[2] === 'join' && request.method === 'POST') {
+      const body = await readJson(request);
+      const name = cleanName(body?.name);
+      if (!PLAYER.test(body?.player ?? '') || !name) return fail(400, 'bad_join');
+      const known = await db
+        .prepare('SELECT 1 AS x FROM members WHERE code = ? AND player = ?')
+        .bind(code, body.player)
+        .first();
+      if (!known) {
+        const count = await db.prepare('SELECT COUNT(*) AS n FROM members WHERE code = ?').bind(code).first();
+        if (count.n >= MAX_PLAYERS) return fail(409, 'room_full');
+      }
+      await db
+        .prepare(
+          'INSERT INTO members (code, player, name, joined_at) VALUES (?, ?, ?, ?) ON CONFLICT(code, player) DO UPDATE SET name = excluded.name',
+        )
+        .bind(code, body.player, name, now)
+        .run();
+      return json(200, await roomState(db, code, body.player, now));
+    }
+
+    if (match[2] === 'start' && request.method === 'POST') {
+      const room = await db.prepare('SELECT host FROM rooms WHERE code = ?').bind(code).first();
+      if (viewer === null || room.host !== viewer) return fail(403, 'not_host');
+      const count = await db.prepare('SELECT COUNT(*) AS n FROM members WHERE code = ?').bind(code).first();
+      if (count.n < 2) return fail(409, 'need_players');
+      await db
+        .prepare('UPDATE rooms SET start_at = ? WHERE code = ? AND start_at IS NULL')
+        .bind(now + START_DELAY_MS, code)
+        .run();
+      return json(200, await roomState(db, code, viewer, now));
+    }
+
+    if (match[2] === 'rematch' && request.method === 'POST') {
+      const body = await readJson(request);
+      const next = typeof body?.next === 'string' ? body.next.toUpperCase() : '';
+      if (!PLAYER.test(body?.player ?? '') || !CODE.test(next) || next === code) return fail(400, 'bad_rematch');
+      const known = await db
+        .prepare('SELECT 1 AS x FROM members WHERE code = ? AND player = ?')
+        .bind(code, body.player)
+        .first();
+      if (!known) return fail(403, 'not_member');
+      await db.prepare('UPDATE rooms SET next_code = ? WHERE code = ? AND next_code IS NULL').bind(next, code).run();
+      return json(200, await roomState(db, code, body.player, now));
+    }
+
+    if (match[2] === 'results' && request.method === 'POST') {
       const result = validResult(await readJson(request));
       if (!result) return fail(400, 'bad_result');
       const existing = await db
