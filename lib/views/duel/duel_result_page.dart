@@ -41,8 +41,7 @@ class _DuelResultPageState extends State<DuelResultPage> {
     total: widget.outcome.total,
     time: widget.elapsed,
   );
-  late final Future<List<DuelPlayer>> _others =
-      widget.repository.submit(widget.code, _me);
+  late Future<List<DuelPlayer>> _others = widget.repository.submit(widget.code, _me);
   bool _played = false;
 
   String _clock(Duration d) {
@@ -63,8 +62,25 @@ class _DuelResultPageState extends State<DuelResultPage> {
     return FutureBuilder<List<DuelPlayer>>(
       future: _others,
       builder: (context, snap) {
+        if (snap.hasError) {
+          final message = snap.error is DuelUnavailable
+              ? (snap.error as DuelUnavailable).message
+              : 'Bir şeyler ters gitti.';
+          return _Notice(
+            title: 'Sonucun kaydedilemedi.',
+            body: '$message Bağlantını kontrol edip tekrar dene.',
+            action: 'Tekrar dene',
+            onAction: () => setState(
+                () => _others = widget.repository.submit(widget.code, _me)),
+            onDone: widget.onDone,
+          );
+        }
         if (!snap.hasData) return const Center(child: CircularProgressIndicator());
-        final rival = snap.data!.isEmpty ? null : snap.data!.first;
+        final everyone = [...snap.data!]..sort((a, b) {
+            final byScore = b.correct.compareTo(a.correct);
+            return byScore != 0 ? byScore : a.time.compareTo(b.time);
+          });
+        final rival = everyone.isEmpty ? null : everyone.first;
         final verdict = rival == null ? null : _me.against(rival);
         if (verdict != null) _soundOnce(verdict);
 
@@ -113,6 +129,20 @@ class _DuelResultPageState extends State<DuelResultPage> {
                   if (widget.repository.isDemo && rival != null) ...[
                     const SizedBox(height: 10),
                     Text('Deneme rakibi: gerçek bir arkadaş değil.', style: t.bodySmall),
+                  ],
+                  if (rival == null) ...[
+                    const SizedBox(height: 20),
+                    OutlinedButton(
+                      onPressed: () => setState(
+                          () => _others = widget.repository.others(widget.code)),
+                      child: const Text('Yenile'),
+                    ),
+                  ],
+                  if (everyone.length > 1) ...[
+                    const SizedBox(height: 32),
+                    const Eyebrow('Sıralama'),
+                    const SizedBox(height: 10),
+                    _Ranking(me: _me, others: everyone, clock: _clock),
                   ],
                   if (widget.outcome.missedWords.isNotEmpty) ...[
                     const SizedBox(height: 36),
@@ -299,6 +329,97 @@ class _Score extends StatelessWidget {
             ),
           ),
           Container(height: 4, color: mark),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// Everyone in the room, best first. The viewer's own row is marked.
+class _Ranking extends StatelessWidget {
+  final DuelPlayer me;
+  final List<DuelPlayer> others;
+  final String Function(Duration) clock;
+  const _Ranking({required this.me, required this.others, required this.clock});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    final rows = <(DuelPlayer, bool)>[
+      (me, true),
+      for (final o in others) (o, false),
+    ]..sort((a, b) {
+        final byScore = b.$1.correct.compareTo(a.$1.correct);
+        return byScore != 0 ? byScore : a.$1.time.compareTo(b.$1.time);
+      });
+    return PaperCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          for (var i = 0; i < rows.length; i++) ...[
+            if (i > 0) const Divider(indent: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 28,
+                    child: Text('${i + 1}', style: AppType.serif(size: 20, color: p.inkFaint)),
+                  ),
+                  Expanded(
+                    child: Text(
+                      rows[i].$2 ? '${rows[i].$1.name} (sen)' : rows[i].$1.name,
+                      style: AppType.serif(
+                        size: 18,
+                        color: p.ink,
+                        weight: rows[i].$2 ? FontWeight.w600 : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                  Text('${rows[i].$1.correct}/${rows[i].$1.total} · ${clock(rows[i].$1.time)}',
+                      style: t.bodySmall),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Notice extends StatelessWidget {
+  final String title;
+  final String body;
+  final String action;
+  final VoidCallback onAction;
+  final VoidCallback onDone;
+  const _Notice({
+    required this.title,
+    required this.body,
+    required this.action,
+    required this.onAction,
+    required this.onDone,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 48, 24, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: AppType.serif(size: 32, color: p.ink, height: 1.2)),
+          const SizedBox(height: 12),
+          Text(body, style: t.bodyLarge!.copyWith(fontSize: 16, height: 1.5)),
+          const Spacer(),
+          FilledButton(onPressed: onAction, child: Text(action)),
+          const SizedBox(height: 8),
+          Center(child: TextButton(onPressed: onDone, child: const Text('Vazgeç'))),
         ],
       ),
     );

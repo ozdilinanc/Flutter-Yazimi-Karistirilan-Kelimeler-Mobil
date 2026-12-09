@@ -73,7 +73,11 @@ void main() async {
         Provider.value(value: rulesRepository),
         Provider.value(value: curriculumRepository),
         Provider.value(value: practiceBuilder),
-        Provider<DuelRepository>.value(value: DemoDuelRepository()),
+        Provider<DuelRepository>.value(
+          value: AppConfig.duelServer.isEmpty
+              ? DemoDuelRepository()
+              : HttpDuelRepository(AppConfig.duelServer),
+        ),
         ChangeNotifierProvider.value(value: themeViewModel),
         ChangeNotifierProvider.value(value: onboardingViewModel),
         ChangeNotifierProvider(

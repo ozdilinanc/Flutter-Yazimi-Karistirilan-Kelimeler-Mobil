@@ -1,9 +1,18 @@
+import 'dart:convert';
 import 'dart:math';
+import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/duel.dart';
 
-/// Where friend-quiz results live. A real backend plugs in here: submit my
-/// result for a room code, get back whoever else has finished it.
+/// The server could not be reached or answered with an error.
+class DuelUnavailable implements Exception {
+  final String message;
+  const DuelUnavailable([this.message = 'Sunucuya ulaşılamadı.']);
+  @override
+  String toString() => message;
+}
+
+/// Where friend-quiz rooms and results live.
 abstract class DuelRepository {
   /// True while results come from a stand-in opponent, not real friends.
   bool get isDemo;
@@ -11,14 +20,23 @@ abstract class DuelRepository {
   Future<String> savedName();
   Future<void> saveName(String name);
 
+  /// Opens a room for [code]. False if the code is already taken.
+  Future<bool> createRoom(String code);
+
+  Future<bool> roomExists(String code);
+
   /// Stores my result and returns the other players' results for [code].
   Future<List<DuelPlayer>> submit(String code, DuelPlayer me);
+
+  /// The other players' results so far (for "Yenile").
+  Future<List<DuelPlayer>> others(String code);
 }
 
-/// No server yet: the opponent is generated from the room code, so the
-/// screens can be tried alone. Clearly labelled in the UI.
+const _nameKey = 'duel_name_v1';
+
+/// No server: the opponent is generated from the room code, so the screens
+/// can be tried alone. Clearly labelled in the UI.
 class DemoDuelRepository implements DuelRepository {
-  static const _nameKey = 'duel_name_v1';
   static const _opponents = ['Ece', 'Deniz', 'Mert', 'Zeynep', 'Kerem'];
 
   @override
@@ -33,9 +51,17 @@ class DemoDuelRepository implements DuelRepository {
       (await SharedPreferences.getInstance()).setString(_nameKey, name.trim());
 
   @override
-  Future<List<DuelPlayer>> submit(String code, DuelPlayer me) async {
+  Future<bool> createRoom(String code) async => true;
+
+  @override
+  Future<bool> roomExists(String code) async => true;
+
+  @override
+  Future<List<DuelPlayer>> submit(String code, DuelPlayer me) => others(code, total: me.total);
+
+  @override
+  Future<List<DuelPlayer>> others(String code, {int total = 10}) async {
     final rng = Random(DuelCode.seedOf(code) ^ 0x5bd1e995);
-    final total = me.total;
     final correct = (total * 0.5).round() + rng.nextInt((total * 0.5).round() + 1);
     return [
       DuelPlayer(
@@ -45,5 +71,104 @@ class DemoDuelRepository implements DuelRepository {
         time: Duration(seconds: 35 + rng.nextInt(50)),
       ),
     ];
+  }
+}
+
+/// Talks to the Worker in `backend/`. A player is a random id kept on the
+/// phone; no account, no personal data.
+class HttpDuelRepository implements DuelRepository {
+  static const _idKey = 'duel_player_id_v1';
+  static const _timeout = Duration(seconds: 10);
+
+  final String baseUrl;
+  final http.Client _client;
+
+  HttpDuelRepository(this.baseUrl, {http.Client? client}) : _client = client ?? http.Client();
+
+  @override
+  bool get isDemo => false;
+
+  @override
+  Future<String> savedName() async =>
+      (await SharedPreferences.getInstance()).getString(_nameKey) ?? '';
+
+  @override
+  Future<void> saveName(String name) async =>
+      (await SharedPreferences.getInstance()).setString(_nameKey, name.trim());
+
+  Future<String> _playerId() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(_idKey);
+    if (saved != null && saved.length >= 8) return saved;
+    final rng = Random.secure();
+    final id = List.generate(24, (_) => rng.nextInt(16).toRadixString(16)).join();
+    await prefs.setString(_idKey, id);
+    return id;
+  }
+
+  Uri _uri(String path) => Uri.parse('${baseUrl.replaceAll(RegExp(r'/+$'), '')}$path');
+
+  Future<http.Response> _send(Future<http.Response> Function() request) async {
+    try {
+      return await request().timeout(_timeout);
+    } on Exception {
+      throw const DuelUnavailable();
+    }
+  }
+
+  @override
+  Future<bool> createRoom(String code) async {
+    final res = await _send(() => _client.put(_uri('/v1/rooms/$code')));
+    if (res.statusCode != 200) throw const DuelUnavailable();
+    return (jsonDecode(res.body) as Map)['created'] == true;
+  }
+
+  @override
+  Future<bool> roomExists(String code) async {
+    final res = await _send(() => _client.get(_uri('/v1/rooms/$code')));
+    if (res.statusCode == 404) return false;
+    if (res.statusCode != 200) throw const DuelUnavailable();
+    return true;
+  }
+
+  List<DuelPlayer> _others(String body) {
+    final results = (jsonDecode(body) as Map)['results'] as List;
+    return [
+      for (final r in results.cast<Map>())
+        if (r['mine'] != true)
+          DuelPlayer(
+            name: r['name'] as String,
+            correct: r['correct'] as int,
+            total: r['total'] as int,
+            time: Duration(milliseconds: r['millis'] as int),
+          ),
+    ];
+  }
+
+  @override
+  Future<List<DuelPlayer>> submit(String code, DuelPlayer me) async {
+    final id = await _playerId();
+    final res = await _send(() => _client.post(
+          _uri('/v1/rooms/$code/results'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'player': id,
+            'name': me.name,
+            'correct': me.correct,
+            'total': me.total,
+            'millis': me.time.inMilliseconds.clamp(1000, 3600000),
+          }),
+        ));
+    if (res.statusCode == 409) throw const DuelUnavailable('Bu yarışma dolu (en fazla 8 kişi).');
+    if (res.statusCode != 200) throw const DuelUnavailable();
+    return _others(res.body);
+  }
+
+  @override
+  Future<List<DuelPlayer>> others(String code) async {
+    final id = await _playerId();
+    final res = await _send(() => _client.get(_uri('/v1/rooms/$code'), headers: {'X-Player': id}));
+    if (res.statusCode != 200) throw const DuelUnavailable();
+    return _others(res.body);
   }
 }

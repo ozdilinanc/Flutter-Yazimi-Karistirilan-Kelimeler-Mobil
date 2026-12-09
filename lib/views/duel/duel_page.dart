@@ -53,23 +53,54 @@ class _DuelPageState extends State<DuelPage> {
     return true;
   }
 
+  bool _busy = false;
+
+  void _say(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
+
   Future<void> _create() async {
-    if (_needName()) return;
-    final code = _newCode();
+    if (_needName() || _busy) return;
+    final repo = context.read<DuelRepository>();
+    setState(() => _busy = true);
+    String? code;
+    try {
+      for (var i = 0; i < 5 && code == null; i++) {
+        final candidate = _newCode();
+        if (await repo.createRoom(candidate)) code = candidate;
+      }
+    } on DuelUnavailable catch (e) {
+      if (mounted) _say(e.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    if (code == null || !mounted) return;
     final go = await showDialog<bool>(
       context: context,
-      builder: (_) => _CodeDialog(code: code),
+      builder: (_) => _CodeDialog(code: code!),
     );
     if (go == true && mounted) await _play(code);
   }
 
   Future<void> _join() async {
-    if (_needName()) return;
+    if (_needName() || _busy) return;
+    final repo = context.read<DuelRepository>();
     final code = await showDialog<String>(
       context: context,
       builder: (_) => const _JoinDialog(),
     );
-    if (code != null && mounted) await _play(code);
+    if (code == null || !mounted) return;
+    setState(() => _busy = true);
+    bool exists = false;
+    try {
+      exists = await repo.roomExists(code);
+      if (!exists && mounted) _say('Böyle bir yarışma bulunamadı. Kodu kontrol et.');
+    } on DuelUnavailable catch (e) {
+      if (mounted) _say(e.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    if (exists && mounted) await _play(code);
   }
 
   Future<void> _play(String code) async {
@@ -155,9 +186,18 @@ class _DuelPageState extends State<DuelPage> {
             decoration: const InputDecoration(hintText: 'Örn. Deniz', counterText: ''),
           ),
           const SizedBox(height: 28),
-          FilledButton(onPressed: _create, child: const Text('Yarışma kur')),
+          FilledButton(
+            onPressed: _busy ? null : _create,
+            child: _busy
+                ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2.4),
+                  )
+                : const Text('Yarışma kur'),
+          ),
           const SizedBox(height: 10),
-          OutlinedButton(onPressed: _join, child: const Text('Kodla katıl')),
+          OutlinedButton(onPressed: _busy ? null : _join, child: const Text('Kodla katıl')),
         ],
       ),
     );

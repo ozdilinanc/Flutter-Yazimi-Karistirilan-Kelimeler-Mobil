@@ -20,6 +20,10 @@ class AppConfig {
   static String get signalRHubUrl =>
       _signalRHubUrl.isNotEmpty ? _signalRHubUrl : '$apiBaseUrl/gameHub';
 
+  /// Friend-quiz server (Cloudflare Worker, see backend/). Empty means the
+  /// demo opponent is used instead.
+  static const String duelServer = String.fromEnvironment('DUEL_SERVER');
+
   /// Environment mode: 'development', 'staging', or 'production'
   static const String environment =
       String.fromEnvironment('APP_ENV', defaultValue: 'development');

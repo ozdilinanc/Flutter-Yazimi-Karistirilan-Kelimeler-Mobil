@@ -8,8 +8,10 @@ class SoundService {
   static final instance = SoundService._();
 
   final _prefs = PreferencesDataSource();
-  final _correct = AudioPlayer();
-  final _wrong = AudioPlayer();
+  // Created on first use, so code that never plays a sound (tests, a muted
+  // app) never touches the audio plugin.
+  late final _correct = AudioPlayer();
+  late final _wrong = AudioPlayer();
   bool _enabled = true;
   bool get enabled => _enabled;
 
