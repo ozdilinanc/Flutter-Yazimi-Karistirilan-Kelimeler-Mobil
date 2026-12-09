@@ -27,7 +27,7 @@ Future<void> startLesson(BuildContext context, Lesson lesson) async {
 
   if (lesson.kind == LessonKind.rule) {
     await Navigator.of(context).push(MaterialPageRoute(
-      builder: (ctx) => RulePage(
+      builder: (ctx) => RuleLessonPage(
         rule: lesson.rule!,
         eyebrow: unit != null ? 'Bölüm ${unit.number} · Kural' : 'Kural',
         onStart: () async {

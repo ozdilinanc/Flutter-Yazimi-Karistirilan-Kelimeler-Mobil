@@ -150,7 +150,8 @@ class RulePage extends StatelessWidget {
 /// result; nothing is scored.
 class _DecisionTest extends StatefulWidget {
   final RuleDecision decision;
-  const _DecisionTest(this.decision);
+  final bool showEyebrow;
+  const _DecisionTest(this.decision, {this.showEyebrow = true});
 
   @override
   State<_DecisionTest> createState() => _DecisionTestState();
@@ -168,8 +169,10 @@ class _DecisionTestState extends State<_DecisionTest> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Eyebrow('Hızlı test'),
-        const SizedBox(height: 12),
+        if (widget.showEyebrow) ...[
+          const Eyebrow('Hızlı test'),
+          const SizedBox(height: 12),
+        ],
         Text(d.question, style: AppType.serif(size: 22, color: p.ink, height: 1.3)),
         if (d.sample != null) ...[
           const SizedBox(height: 10),
@@ -390,6 +393,253 @@ class _Example extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// The rule as a lesson on the learning path: one idea per screen, four
+/// short steps (the mistake, the rule, the quick test, side by side), then
+/// the exercises. The dictionary keeps the full reference page, [RulePage].
+class RuleLessonPage extends StatefulWidget {
+  final SpellingRuleModel rule;
+  final String? eyebrow;
+  final VoidCallback onStart;
+
+  const RuleLessonPage({
+    super.key,
+    required this.rule,
+    required this.onStart,
+    this.eyebrow,
+  });
+
+  @override
+  State<RuleLessonPage> createState() => _RuleLessonPageState();
+}
+
+class _RuleLessonPageState extends State<RuleLessonPage> {
+  final _controller = PageController();
+  int _step = 0;
+
+  late final List<Widget Function(BuildContext)> _steps = _buildSteps();
+
+  List<Widget Function(BuildContext)> _buildSteps() {
+    final r = widget.rule;
+    final steps = <Widget Function(BuildContext)>[
+      (c) => _MistakeStep(r, widget.eyebrow),
+      (c) => _RuleStep(r),
+    ];
+    if (r.decision != null || r.formula.isNotEmpty || (r.tip ?? '').isNotEmpty) {
+      steps.add((c) => _TestStep(r));
+    }
+    if (r.table != null) steps.add((c) => _TableStep(r));
+    return steps;
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _go(int to) => _controller.animateToPage(
+        to,
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final last = _step == _steps.length - 1;
+    return Scaffold(
+      appBar: AppBar(),
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
+              child: Row(
+                children: [
+                  for (var i = 0; i < _steps.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 4),
+                    Expanded(
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        height: 3,
+                        decoration: BoxDecoration(
+                          color: i <= _step ? p.ink : p.hairline,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            Expanded(
+              child: PageView(
+                controller: _controller,
+                onPageChanged: (i) => setState(() => _step = i),
+                children: [
+                  for (final build in _steps)
+                    SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                      child: build(context),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+              child: Row(
+                children: [
+                  if (_step > 0) ...[
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => _go(_step - 1),
+                        child: const Text('Geri'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                  ],
+                  Expanded(
+                    flex: 2,
+                    child: FilledButton(
+                      onPressed: last ? widget.onStart : () => _go(_step + 1),
+                      child: Text(last ? 'Alıştırmaya başla' : 'Devam'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StepHeader extends StatelessWidget {
+  final String label;
+  const _StepHeader(this.label);
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Eyebrow(label),
+      );
+}
+
+class _MistakeStep extends StatelessWidget {
+  final SpellingRuleModel rule;
+  final String? eyebrow;
+  const _MistakeStep(this.rule, this.eyebrow);
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    final wrong = rule.examples.where((e) => !e.isCorrect && e.correction != null);
+    final e = wrong.isEmpty ? null : wrong.first;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _StepHeader('${eyebrow ?? 'Kural'} · 1 Hata'),
+        Text(rule.title, style: AppType.serif(size: 32, color: p.ink, height: 1.18)),
+        if (rule.pairWrong != null && rule.pairRight != null) ...[
+          const SizedBox(height: 28),
+          RulePair(wrong: rule.pairWrong!, right: rule.pairRight!, size: 28),
+        ],
+        if (e != null) ...[
+          const SizedBox(height: 40),
+          Text('Bunu sık görürsün', style: t.bodySmall),
+          const SizedBox(height: 10),
+          Text(
+            e.sentence,
+            style: AppType.serif(
+              size: 19,
+              color: p.inkFaint,
+              height: 1.4,
+              decoration: TextDecoration.lineThrough,
+              decorationColor: p.red,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(e.correction!, style: AppType.serif(size: 20, color: p.ink, height: 1.4)),
+        ],
+      ],
+    );
+  }
+}
+
+class _RuleStep extends StatelessWidget {
+  final SpellingRuleModel rule;
+  const _RuleStep(this.rule);
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _StepHeader('2 Kural'),
+        Text(
+          rule.summary,
+          style: AppType.serif(size: 25, color: p.ink, height: 1.45, weight: FontWeight.w400),
+        ),
+      ],
+    );
+  }
+}
+
+class _TestStep extends StatelessWidget {
+  final SpellingRuleModel rule;
+  const _TestStep(this.rule);
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _StepHeader('3 Kolay yol'),
+        if (rule.decision != null)
+          _DecisionTest(rule.decision!, showEyebrow: false)
+        else if (rule.formula.isNotEmpty)
+          Text(
+            rule.formula,
+            style: AppType.serif(size: 22, color: p.ink, height: 1.5, weight: FontWeight.w400),
+          ),
+        if ((rule.tip ?? '').isNotEmpty) ...[
+          const SizedBox(height: 28),
+          _Margin(
+            label: 'Dikkat',
+            color: p.inkMuted,
+            child: Text(rule.tip!, style: t.bodyMedium!.copyWith(height: 1.55)),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _TableStep extends StatelessWidget {
+  final SpellingRuleModel rule;
+  const _TableStep(this.rule);
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _StepHeader('4 Yan yana'),
+        _SideBySide(rule.table!),
+        const SizedBox(height: 20),
+        Text('Hazırsan ${rule.exercises.length} cümleyle dene.', style: t.bodyMedium),
+      ],
     );
   }
 }
