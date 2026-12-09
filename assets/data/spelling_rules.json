@@ -28,6 +28,38 @@
       "wrong": "Gitsede",
       "right": "Gitse de"
     },
+    "decision": {
+      "question": "“de”yi çıkarınca cümle bozuluyor mu?",
+      "yes": {
+        "title": "Bitişik yaz.",
+        "note": "Bulunma eki “-de/-da”dır: evde, masada, okulda.",
+        "example": "Kitabım evde kalmış."
+      },
+      "no": {
+        "title": "Ayrı yaz.",
+        "note": "Bağlaçtır, her zaman ayrı yazılır ve asla “te/ta” olmaz.",
+        "example": "Sen de bizimle gel."
+      },
+      "sample": "Sen de bizimle gel."
+    },
+    "table": {
+      "left": "Ayrı (bağlaç)",
+      "right": "Bitişik (ek)",
+      "rows": [
+        [
+          "Sen de gel.",
+          "Evde kal."
+        ],
+        [
+          "Yağmur da başladı.",
+          "Masada duruyor."
+        ],
+        [
+          "Ben de geleceğim.",
+          "Okulda buluşalım."
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Telefonumu yine arabada unutmuşum.",
@@ -108,6 +140,38 @@
       "wrong": "Duydumki",
       "right": "Duydum ki"
     },
+    "decision": {
+      "question": "Sözcüğe “-ler” ekleyince anlamlı kalıyor mu?",
+      "yes": {
+        "title": "Bitişik yaz.",
+        "note": "Sıfat ya da zamir yapan “-ki” sözcüğe yapışır: evdeki, seninki.",
+        "example": "Seninki yine geç kalmış."
+      },
+      "no": {
+        "title": "Ayrı yaz.",
+        "note": "Bağlaç olan “ki” iki cümleyi bağlar: duydum ki, öyle ki.",
+        "example": "Duydum ki yeni işe başlıyormuşsun."
+      },
+      "sample": "Evdeki hesap çarşıya uymaz."
+    },
+    "table": {
+      "left": "Ayrı (bağlaç)",
+      "right": "Bitişik (-ki eki)",
+      "rows": [
+        [
+          "Duydum ki geliyormuşsun.",
+          "Evdeki hesap"
+        ],
+        [
+          "Öyle yoruldum ki uyuyakaldım.",
+          "Seninki daha hafif."
+        ],
+        [
+          "Anladım ki bu iş uzar.",
+          "Dünkü toplantı"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Duydumki haftaya yeni bir işe başlıyormuşsun.",
@@ -181,6 +245,38 @@
     "pair": {
       "wrong": "Gelirmisin",
       "right": "Gelir misin"
+    },
+    "decision": {
+      "question": "“mi”den sonra bir ek geliyor mu? (-yim, -sin, -dir)",
+      "yes": {
+        "title": "Ek “mi”ye bitişik yazılır.",
+        "note": "“Mi” yine ayrı kalır: gelir misin, gelmiş miydi.",
+        "example": "Gidebilir miyim?"
+      },
+      "no": {
+        "title": "“Mi” ayrı yazılır.",
+        "note": "Hiçbir zaman önceki sözcüğe yapışmaz.",
+        "example": "Evde hiç su kaldı mı?"
+      },
+      "sample": "Gidebilir miyim?"
+    },
+    "table": {
+      "left": "Doğru",
+      "right": "Yanlış",
+      "rows": [
+        [
+          "Gelir misin?",
+          "Gelirmisin?"
+        ],
+        [
+          "Kaldı mı?",
+          "Kaldımı?"
+        ],
+        [
+          "Geliyor musun?",
+          "Geliyormusun?"
+        ]
+      ]
     },
     "exercises": [
       {
@@ -264,6 +360,42 @@
     "pair": {
       "wrong": "kitapda",
       "right": "kitapta"
+    },
+    "decision": {
+      "question": "Sözcük f, s, t, k, ç, ş, h, p harflerinden biriyle mi bitiyor?",
+      "yes": {
+        "title": "Ek sert başlar: -ta, -tan, -çı.",
+        "note": "kitapta, sokaktan, işçi, gittim, Türkçe.",
+        "example": "Bisikletimi sokakta bıraktım."
+      },
+      "no": {
+        "title": "Ek yumuşak kalır: -da, -dan, -cı.",
+        "note": "masada, evden, yazıcı, Almanca.",
+        "example": "Çantamı masada unuttum."
+      },
+      "sample": "kitap + -ta / -da ?"
+    },
+    "table": {
+      "left": "Sert ünsüz",
+      "right": "Yumuşak ünsüz / ünlü",
+      "rows": [
+        [
+          "kitapta",
+          "masada"
+        ],
+        [
+          "sokaktan",
+          "evden"
+        ],
+        [
+          "işçi",
+          "yazıcı"
+        ],
+        [
+          "Türkçe",
+          "Almanca"
+        ]
+      ]
     },
     "exercises": [
       {
@@ -360,6 +492,38 @@
       "wrong": "kalem le",
       "right": "kalemle"
     },
+    "decision": {
+      "question": "Sözcük ünlüyle mi bitiyor?",
+      "yes": {
+        "title": "Araya “y” gir: -yla, -yle.",
+        "note": "arabayla, Ali’yle, bahçeyle.",
+        "example": "Okula arabayla gittim."
+      },
+      "no": {
+        "title": "Eki doğrudan ekle: -la, -le.",
+        "note": "kalemle, kaşıkla, arkadaşımla.",
+        "example": "Çayı kaşıkla karıştır."
+      },
+      "sample": "araba + -la / -yla ?"
+    },
+    "table": {
+      "left": "Ünsüzle biten",
+      "right": "Ünlüyle biten",
+      "rows": [
+        [
+          "kalemle",
+          "arabayla"
+        ],
+        [
+          "kaşıkla",
+          "Ali’yle"
+        ],
+        [
+          "ailemle",
+          "bahçeyle"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Arkadaşımla sinemaya gittik.",
@@ -454,6 +618,32 @@
     "pair": {
       "wrong": "yinede",
       "right": "yine de"
+    },
+    "table": {
+      "left": "Doğru",
+      "right": "Yanlış",
+      "rows": [
+        [
+          "ya da",
+          "yada"
+        ],
+        [
+          "yine de",
+          "yinede"
+        ],
+        [
+          "hem de",
+          "hemde"
+        ],
+        [
+          "ne de",
+          "nede"
+        ],
+        [
+          "veya",
+          "ve ya"
+        ]
+      ]
     },
     "exercises": [
       {
@@ -550,6 +740,41 @@
       "wrong": "Herşey",
       "right": "Her şey"
     },
+    "decision": {
+      "question": "Yazacağın sözcük “şey” mi?",
+      "yes": {
+        "title": "Ayrı yaz.",
+        "note": "her şey, bir şey, hiçbir şey.",
+        "example": "Her şey hazır."
+      },
+      "no": {
+        "title": "Miktar sözleri bitişik yazılır.",
+        "note": "birkaç, birçok, birtakım, herhangi, hiçbir.",
+        "example": "Birkaç gün sonra görüşelim."
+      }
+    },
+    "table": {
+      "left": "Bitişik",
+      "right": "Ayrı",
+      "rows": [
+        [
+          "birkaç",
+          "her şey"
+        ],
+        [
+          "birçok",
+          "bir şey"
+        ],
+        [
+          "herhangi",
+          "her zaman"
+        ],
+        [
+          "birtakım",
+          "hiç kimse"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Bu akşam birkaç arkadaşla buluşacağız.",
@@ -641,6 +866,37 @@
       "wrong": "kazan dibi",
       "right": "kazandibi"
     },
+    "decision": {
+      "question": "Birleşince ikinci sözcük anlamını yitiriyor mu?",
+      "yes": {
+        "title": "Bitişik yaz.",
+        "note": "Tek bir kavrama dönüşür: kazandibi, ayçiçeği, gökdelen.",
+        "example": "Tatlı olarak kazandibi yedik."
+      },
+      "no": {
+        "title": "Ayrı yaz.",
+        "note": "Anlam olduğu gibi kalır: duvar saati, hafta sonu, köpek balığı.",
+        "example": "Hafta sonu köye gideceğiz."
+      }
+    },
+    "table": {
+      "left": "Bitişik (anlam kaymış)",
+      "right": "Ayrı (anlam aynı)",
+      "rows": [
+        [
+          "kazandibi",
+          "duvar saati"
+        ],
+        [
+          "gökdelen",
+          "hafta sonu"
+        ],
+        [
+          "çekyat",
+          "masa lambası"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Anahtarımı evde unuttuğumu yolda farkettim.",
@@ -723,6 +979,37 @@
     "pair": {
       "wrong": "kabulettim",
       "right": "kabul ettim"
+    },
+    "decision": {
+      "question": "Birleşirken sözcükte ses düşmesi ya da ikizleşme oluyor mu?",
+      "yes": {
+        "title": "Bitişik yaz.",
+        "note": "his + etmek → hissetmek, af + etmek → affetmek.",
+        "example": "Kendimi çok yorgun hissediyorum."
+      },
+      "no": {
+        "title": "Ayrı yaz.",
+        "note": "Sözcük olduğu gibi kalıyor: kabul etmek, yardım etmek.",
+        "example": "Teklifinizi kabul ediyorum."
+      }
+    },
+    "table": {
+      "left": "Bitişik",
+      "right": "Ayrı",
+      "rows": [
+        [
+          "hissetmek",
+          "kabul etmek"
+        ],
+        [
+          "affetmek",
+          "yardım etmek"
+        ],
+        [
+          "kaybolmak",
+          "memnun olmak"
+        ]
+      ]
     },
     "exercises": [
       {
@@ -819,6 +1106,28 @@
       "wrong": "yurtdışı",
       "right": "yurt dışı"
     },
+    "table": {
+      "left": "Ayrı yaz",
+      "right": "Tek istisna",
+      "rows": [
+        [
+          "yurt dışı",
+          "otoyol"
+        ],
+        [
+          "hafta içi",
+          ""
+        ],
+        [
+          "sıra dışı",
+          ""
+        ],
+        [
+          "kara yolu",
+          ""
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Yazın yurtdışına çıkacağız.",
@@ -913,6 +1222,41 @@
     "pair": {
       "wrong": "yayın evi",
       "right": "yayınevi"
+    },
+    "decision": {
+      "question": "Ad bir kurumu ya da mekânı mı anlatıyor?",
+      "yes": {
+        "title": "Bitişik yaz.",
+        "note": "yayınevi, huzurevi, dershane, depremzede.",
+        "example": "Dedem huzurevinde kalıyor."
+      },
+      "no": {
+        "title": "Ayrı yaz.",
+        "note": "Gerçek bir evi anlatıyorsa: bağ evi, kuş evi.",
+        "example": "Hafta sonu bağ evine gittik."
+      }
+    },
+    "table": {
+      "left": "Bitişik",
+      "right": "Ayrı (gerçek ev)",
+      "rows": [
+        [
+          "yayınevi",
+          "bağ evi"
+        ],
+        [
+          "huzurevi",
+          "kuş evi"
+        ],
+        [
+          "dershane",
+          ""
+        ],
+        [
+          "depremzede",
+          ""
+        ]
+      ]
     },
     "exercises": [
       {
@@ -1009,6 +1353,41 @@
       "wrong": "baş kent",
       "right": "başkent"
     },
+    "decision": {
+      "question": "“Baş” burada “en önemli, en üst” anlamında mı?",
+      "yes": {
+        "title": "Bitişik yaz.",
+        "note": "başkent, başhekim, başyazar, yüzbaşı.",
+        "example": "Ankara, Türkiye’nin başkentidir."
+      },
+      "no": {
+        "title": "Ayrı yaz.",
+        "note": "Gerçek anlamdaki baş: baş ağrısı, baş eğmek.",
+        "example": "Dün gece şiddetli bir baş ağrısı çektim."
+      }
+    },
+    "table": {
+      "left": "Bitişik",
+      "right": "Ayrı (gerçek baş)",
+      "rows": [
+        [
+          "başkent",
+          "baş ağrısı"
+        ],
+        [
+          "başhekim",
+          "baş eğmek"
+        ],
+        [
+          "yüzbaşı",
+          ""
+        ],
+        [
+          "başyazar",
+          ""
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Hastanenin başhekimi toplantıya katıldı.",
@@ -1103,6 +1482,41 @@
     "pair": {
       "wrong": "ay çiçeği",
       "right": "ayçiçeği"
+    },
+    "decision": {
+      "question": "İkinci sözcük kendi anlamını koruyor mu?",
+      "yes": {
+        "title": "Ayrı yaz.",
+        "note": "kılıç balığı gerçekten balık: kılıç balığı, çörek otu, muhabbet kuşu.",
+        "example": "Pazardan kılıç balığı aldık."
+      },
+      "no": {
+        "title": "Bitişik yaz.",
+        "note": "Ad tek bir kavrama dönüşmüş: ayçiçeği, keçiboynuzu, kuşkonmaz, ağaçkakan.",
+        "example": "Ayçiçeği tarlaları sarıya boyanmış."
+      }
+    },
+    "table": {
+      "left": "Ayrı",
+      "right": "Bitişik",
+      "rows": [
+        [
+          "kılıç balığı",
+          "ayçiçeği"
+        ],
+        [
+          "çörek otu",
+          "keçiboynuzu"
+        ],
+        [
+          "muhabbet kuşu",
+          "kuşkonmaz"
+        ],
+        [
+          "yer mantarı",
+          "ağaçkakan"
+        ]
+      ]
     },
     "exercises": [
       {
@@ -1199,6 +1613,37 @@
       "wrong": "Doğuanadolu",
       "right": "Doğu Anadolu"
     },
+    "decision": {
+      "question": "Yön, bir yerin özel adının parçası mı?",
+      "yes": {
+        "title": "Ayrı ve büyük harfle yaz.",
+        "note": "Doğu Anadolu, Orta Asya, Güney Kore.",
+        "example": "Yazın Doğu Anadolu’ya gideceğiz."
+      },
+      "no": {
+        "title": "Ara yön: bitişik yaz.",
+        "note": "kuzeydoğu, güneybatı, güneydoğu.",
+        "example": "Rüzgâr kuzeydoğudan esiyor."
+      }
+    },
+    "table": {
+      "left": "Yer adında (ayrı)",
+      "right": "Ara yön (bitişik)",
+      "rows": [
+        [
+          "Doğu Anadolu",
+          "kuzeydoğu"
+        ],
+        [
+          "Orta Asya",
+          "güneybatı"
+        ],
+        [
+          "Güney Kore",
+          "güneydoğu"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Evimiz güneybatıya bakıyor.",
@@ -1290,6 +1735,28 @@
       "wrong": "adımadım",
       "right": "adım adım"
     },
+    "table": {
+      "left": "Doğru",
+      "right": "Yanlış",
+      "rows": [
+        [
+          "adım adım",
+          "adımadım"
+        ],
+        [
+          "yan yana",
+          "yanyana"
+        ],
+        [
+          "peş peşe",
+          "peşpeşe"
+        ],
+        [
+          "apar topar",
+          "apartopar"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Akşam televizyon izlerken abur cubur yedik.",
@@ -1372,6 +1839,41 @@
     "pair": {
       "wrong": "mas mavi",
       "right": "masmavi"
+    },
+    "decision": {
+      "question": "İlk heceye m, p, r ya da s eklenerek mi yapılmış?",
+      "yes": {
+        "title": "Bitişik yaz.",
+        "note": "masmavi, kapkara, tertemiz, sımsıcak.",
+        "example": "Deniz bugün masmavi."
+      },
+      "no": {
+        "title": "“Mi” ile yapılmışsa ayrı yaz.",
+        "note": "güzel mi güzel, kırmızı mı kırmızı.",
+        "example": "Kırmızı mı kırmızı bir elbise almış."
+      }
+    },
+    "table": {
+      "left": "Bitişik",
+      "right": "Ayrı",
+      "rows": [
+        [
+          "masmavi",
+          "güzel mi güzel"
+        ],
+        [
+          "kapkara",
+          "kırmızı mı kırmızı"
+        ],
+        [
+          "tertemiz",
+          ""
+        ],
+        [
+          "sımsıcak",
+          ""
+        ]
+      ]
     },
     "exercises": [
       {
@@ -1468,6 +1970,37 @@
       "wrong": "ingilizce",
       "right": "İngilizce"
     },
+    "decision": {
+      "question": "Tek bir varlığın özel adı mı?",
+      "yes": {
+        "title": "Büyük harfle başla.",
+        "note": "Ankara, Türkçe, Van Gölü, kedimiz Pamuk.",
+        "example": "Yarın Türkçe sınavım var."
+      },
+      "no": {
+        "title": "Küçük harfle yaz.",
+        "note": "lira, ilçe, kedi, gezegen anlamında olmayan dünya.",
+        "example": "Pendik ilçesinde oturuyoruz."
+      }
+    },
+    "table": {
+      "left": "Büyük harf",
+      "right": "Küçük harf",
+      "rows": [
+        [
+          "Türkçe",
+          "lira"
+        ],
+        [
+          "Van Gölü",
+          "Pendik ilçesi"
+        ],
+        [
+          "Pamuk (kedi adı)",
+          "kedi"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Yarın ingilizce sınavım var.",
@@ -1562,6 +2095,37 @@
     "pair": {
       "wrong": "15 mart",
       "right": "15 Mart"
+    },
+    "decision": {
+      "question": "Takvimde tek bir günü mü gösteriyor?",
+      "yes": {
+        "title": "Büyük harfle yaz.",
+        "note": "15 Mart 2025, 29 Ekim, Cumartesi günü.",
+        "example": "Toplantı 15 Mart 2025 tarihinde yapılacak."
+      },
+      "no": {
+        "title": "Küçük harfle yaz.",
+        "note": "Her yıl ya da her hafta tekrarlanıyorsa: her pazartesi, eylülde.",
+        "example": "Okullar eylülde açılıyor."
+      }
+    },
+    "table": {
+      "left": "Büyük harf",
+      "right": "Küçük harf",
+      "rows": [
+        [
+          "15 Mart 2025",
+          "eylülde"
+        ],
+        [
+          "3 Haziran’da",
+          "her pazartesi"
+        ],
+        [
+          "Mehmet Bey",
+          "Ayşe teyze"
+        ]
+      ]
     },
     "exercises": [
       {
@@ -1658,6 +2222,37 @@
       "wrong": "Antalyaya",
       "right": "Antalya'ya"
     },
+    "decision": {
+      "question": "Ek bir özel adın ya da sayının sonuna mı geliyor?",
+      "yes": {
+        "title": "Kesme koy.",
+        "note": "Antalya’ya, Ali’yle, 1998’de, TDK’ye.",
+        "example": "Yazın Antalya’ya gittik."
+      },
+      "no": {
+        "title": "Kesme koyma.",
+        "note": "Kurum adları ve türeten ekler: Antalyalı, Türkler, Atatürk Ortaokuluna.",
+        "example": "Kızım Atatürk Ortaokuluna başladı."
+      }
+    },
+    "table": {
+      "left": "Kesme var",
+      "right": "Kesme yok",
+      "rows": [
+        [
+          "Antalya’ya",
+          "Antalyalı"
+        ],
+        [
+          "Ali’yle",
+          "Türkler"
+        ],
+        [
+          "1998’de",
+          "Atatürk Ortaokuluna"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Yarın Ali'yle sinemaya gidiyoruz.",
@@ -1753,6 +2348,41 @@
       "wrong": "3'de",
       "right": "3'te"
     },
+    "decision": {
+      "question": "Rakamı sesli okuyunca sert ünsüzle mi bitiyor? (üç, beş, sekiz…)",
+      "yes": {
+        "title": "Ek “-te / -ta” olur.",
+        "note": "3’te (üç), 4’te (dört), 5’te (beş), 60’ta (altmış).",
+        "example": "Ders 3’te bitiyor."
+      },
+      "no": {
+        "title": "Ek “-de / -da” olur.",
+        "note": "6’da (altı), 2’de (iki), 8’de (sekiz), 9’da (dokuz).",
+        "example": "Otobüs 6’da kalkıyor."
+      }
+    },
+    "table": {
+      "left": "Doğru",
+      "right": "Yanlış",
+      "rows": [
+        [
+          "on beş",
+          "onbeş"
+        ],
+        [
+          "ikişer",
+          "2’şer"
+        ],
+        [
+          "3’te",
+          "3’de"
+        ],
+        [
+          "1,5 metre",
+          "1.5 metre"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Toplantıya onbeş kişi katıldı.",
@@ -1844,6 +2474,24 @@
       "wrong": "KYK'ye",
       "right": "KYK'ya"
     },
+    "table": {
+      "left": "Doğru",
+      "right": "Yanlış",
+      "rows": [
+        [
+          "TDK’ye",
+          "TDK’e"
+        ],
+        [
+          "KYK’ya",
+          "KYK’ye"
+        ],
+        [
+          "kg’dan",
+          "kg’den"
+        ]
+      ]
+    },
     "exercises": [
       {
         "sentence": "Yazım kuralını sormak için TDK'ye yazdım.",
@@ -1926,6 +2574,24 @@
     "pair": {
       "wrong": "hala",
       "right": "hâlâ"
+    },
+    "table": {
+      "left": "Şapkalı",
+      "right": "Şapkasız",
+      "rows": [
+        [
+          "hâlâ (henüz)",
+          "hala (akraba)"
+        ],
+        [
+          "kâr (kazanç)",
+          "kar (yağış)"
+        ],
+        [
+          "âdet (gelenek)",
+          "adet (tane)"
+        ]
+      ]
     },
     "exercises": [
       {

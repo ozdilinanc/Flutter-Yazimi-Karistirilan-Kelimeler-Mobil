@@ -51,6 +51,19 @@ void main() {
       expect(onPath.length, all.length);
     });
 
+    test('every rule has a side-by-side table, and decisions are complete', () async {
+      for (final r in await SpellingRulesRepository().getAllRules()) {
+        expect(r.table, isNotNull, reason: r.id);
+        expect(r.table!.rows.length, greaterThanOrEqualTo(3), reason: r.id);
+        final d = r.decision;
+        if (d != null) {
+          expect(d.question, isNotEmpty, reason: r.id);
+          expect(d.yes.title, isNotEmpty, reason: r.id);
+          expect(d.no.title, isNotEmpty, reason: r.id);
+        }
+      }
+    });
+
     test('lesson ids are unique and the path is the same every time', () async {
       final a = await curriculum.getAllLessons();
       final b = await newCurriculum().getAllLessons();
