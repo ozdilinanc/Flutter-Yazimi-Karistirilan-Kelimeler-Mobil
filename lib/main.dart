@@ -1,5 +1,8 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'core/config/app_config.dart';
 import 'core/theme/app_theme.dart';
@@ -22,6 +25,15 @@ import 'views/onboarding/onboarding_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Fonts ship inside the app (google_fonts/); never download them.
+  GoogleFonts.config.allowRuntimeFetching = false;
+  LicenseRegistry.addLicense(() async* {
+    for (final family in const ['Literata', 'Inter']) {
+      final text = await rootBundle.loadString('google_fonts/$family-OFL.txt');
+      yield LicenseEntryWithLineBreaks(['google_fonts'], text);
+    }
+  });
 
   // Compile-time configuration (--dart-define)
   await AppConfig.init();

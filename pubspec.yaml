@@ -84,6 +84,8 @@ flutter:
   assets:
     - assets/data/
     - assets/images/
+    # Literata + Inter, bundled so the app never fetches fonts at runtime
+    - google_fonts/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
