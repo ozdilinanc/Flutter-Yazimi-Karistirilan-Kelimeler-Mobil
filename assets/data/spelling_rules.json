@@ -234,6 +234,291 @@
     ]
   },
   {
+    "id": "rule_sertlesme",
+    "title": "Sert Ünsüzden Sonra: -ta, -tan, -çı",
+    "category": "Ekler ve bağlaçlar",
+    "summary": "Sert ünsüzle biten sözcüklere gelen ek de sert ünsüzle başlar: kitapta, sokaktan, işçi, Türkçe, gittim. Yumuşak ünsüzle ya da ünlüyle bitenlerde ek yumuşak kalır: masada, evden, yazıcı.",
+    "formula": "Son harf “fıstıkçı şahap” harflerinden biriyse (f, s, t, k, ç, ş, h, p) ek t ya da ç ile başlar.",
+    "tip": "Dikkat: “kitapçı” ünlüyle bittiği için “kitapçıda” olur. Kitap sözcüğü p ile bittiği için ise “kitapta” yazılır. Eke değil, ekten önceki son harfe bak.",
+    "examples": [
+      {
+        "sentence": "Bisikletimi sokakta bıraktım.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Sokak” k ile biter, sert ünsüz olduğu için ek “-ta” olur."
+      },
+      {
+        "sentence": "Kitapcıya uğrayıp dergi aldım.",
+        "is_correct": false,
+        "correction": "Kitapçıya uğrayıp dergi aldım.",
+        "explanation": "“Kitap” p ile bittiği için ek “-çı” olur."
+      },
+      {
+        "sentence": "Çantamı kitapçıda unuttum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Kitapçı” ünlüyle bittiği için ek yumuşak kalır: “-da”."
+      }
+    ],
+    "short_title": "kitapta, işçi",
+    "pair": {
+      "wrong": "kitapda",
+      "right": "kitapta"
+    },
+    "exercises": [
+      {
+        "sentence": "Bahçedeki ağaçta kuşlar var.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Ağaç” ç ile biter, ek “-ta” olur."
+      },
+      {
+        "sentence": "Kitabı rafdan aldım.",
+        "is_correct": false,
+        "correction": "Kitabı raftan aldım.",
+        "explanation": "“Raf” f ile biter, ek “-tan” olur."
+      },
+      {
+        "sentence": "Annem çarşıdan ekmek aldı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Çarşı” ünlüyle bittiği için ek “-dan” olur."
+      },
+      {
+        "sentence": "Toplantı akşam saat beşde başlıyor.",
+        "is_correct": false,
+        "correction": "Toplantı akşam saat beşte başlıyor.",
+        "explanation": "“Beş” ş ile biter, ek “-te” olur."
+      },
+      {
+        "sentence": "Ders saat ikide bitiyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“İki” ünlüyle bittiği için ek yumuşak kalır."
+      },
+      {
+        "sentence": "Dün gece geç yatdım.",
+        "is_correct": false,
+        "correction": "Dün gece geç yattım.",
+        "explanation": "“Yat” t ile biter, ek “-tım” olur."
+      },
+      {
+        "sentence": "Kapıyı açıp balkona çıkdım.",
+        "is_correct": false,
+        "correction": "Kapıyı açıp balkona çıktım.",
+        "explanation": "“Çık” k ile biter, ek “-tım” olur."
+      },
+      {
+        "sentence": "Yarın Türkce sınavım var.",
+        "is_correct": false,
+        "correction": "Yarın Türkçe sınavım var.",
+        "explanation": "“Türk” k ile biter, ek “-çe” olur."
+      },
+      {
+        "sentence": "Arkadaşım fabrikada işçi olarak çalışıyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“İş” ş ile biter, ek “-çi” olur; “fabrika” ünlüyle bittiği için “-da” yazılır."
+      },
+      {
+        "sentence": "Yaz tatilinde kampta üç gün kaldık.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Kamp” p ile biter, ek “-ta” olur."
+      }
+    ]
+  },
+  {
+    "id": "rule_ile",
+    "title": "“İle” ve “-la / -le” Eki",
+    "category": "Ekler ve bağlaçlar",
+    "summary": "“İle” ayrı yazılabilir: Ali ile Veli. Kısalıp eke dönüşünce sözcüğe bitişik yazılır: kalemle, arabayla, Ali'yle. Ünlüyle biten sözcüklerde araya “y” girer.",
+    "formula": "“Le/la” asla tek başına durmaz. Sözcüğün sonuna yapıştır. Ünlüyle bitiyorsa araya y koy: araba → arabayla.",
+    "tip": "Özel adlara gelen ek kesmeyle ayrılır: Ali'yle, Ayşe'yle.",
+    "examples": [
+      {
+        "sentence": "Çayı kaşıkla karıştır.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Kaşık” ünsüzle bittiği için ek doğrudan eklenir."
+      },
+      {
+        "sentence": "Okula arabala gittim.",
+        "is_correct": false,
+        "correction": "Okula arabayla gittim.",
+        "explanation": "Ünlüyle biten sözcüğe gelen ekte araya “y” girer."
+      },
+      {
+        "sentence": "Ali ile Veli yarın gelecek.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“İle” ayrı yazılabilir."
+      }
+    ],
+    "short_title": "ile / -la, -le",
+    "pair": {
+      "wrong": "kalem le",
+      "right": "kalemle"
+    },
+    "exercises": [
+      {
+        "sentence": "Arkadaşımla sinemaya gittik.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Arkadaşım” ünsüzle bittiği için ek doğrudan eklenir."
+      },
+      {
+        "sentence": "Arkadaşım la sinemaya gittik.",
+        "is_correct": false,
+        "correction": "Arkadaşımla sinemaya gittik.",
+        "explanation": "“La” ek olarak sözcüğe bitişik yazılır."
+      },
+      {
+        "sentence": "Çayı kaşık la karıştır.",
+        "is_correct": false,
+        "correction": "Çayı kaşıkla karıştır.",
+        "explanation": "“La” ek olarak sözcüğe bitişik yazılır."
+      },
+      {
+        "sentence": "Okula arabayla gittim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Ünlüyle biten sözcüğe gelen ekte araya “y” girer."
+      },
+      {
+        "sentence": "Seninle konuşmam lazım.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Seninle” tek sözcük olarak yazılır."
+      },
+      {
+        "sentence": "Ali'yle yarın görüşeceğim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Özel ada gelen ek kesmeyle ayrılır, ünlü sonrası “y” girer."
+      },
+      {
+        "sentence": "Ali yle yarın görüşeceğim.",
+        "is_correct": false,
+        "correction": "Ali'yle yarın görüşeceğim.",
+        "explanation": "“-yle” eki özel adın sonuna kesmeyle bitişir."
+      },
+      {
+        "sentence": "Hafta sonu ailemle köye gideceğiz.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Ailem” ünsüzle bittiği için ek doğrudan eklenir."
+      },
+      {
+        "sentence": "Defteri kurşun kalem le yazdım.",
+        "is_correct": false,
+        "correction": "Defteri kurşun kalemle yazdım.",
+        "explanation": "“Le” ek olarak sözcüğe bitişik yazılır."
+      },
+      {
+        "sentence": "Annem ile babam yarın gelecek.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“İle” ayrı yazılabilir."
+      }
+    ]
+  },
+  {
+    "id": "rule_baglac_kaliplari",
+    "title": "“Ya da”, “Yine de”, “Hem de” Gibi Kalıplar",
+    "category": "Ekler ve bağlaçlar",
+    "summary": "Birden çok sözcükten kurulu bağlaç kalıplarında “da/de” ayrı yazılır: ya da, yine de, hem de, ne de. “Veya, yahut, yoksa” ise tek sözcüktür, bitişik yazılır.",
+    "formula": "“Da/de” kalıbın içinde ayrı bir bağlaçsa ayrı yaz. “Veya” ve “yahut” tek sözcüktür, ikiye bölme.",
+    "tip": "Bu kalıplar sık yazım hatası olur: “yada, yinede, hemde, nede, ve ya” yanlıştır.",
+    "examples": [
+      {
+        "sentence": "Çay ya da kahve alır mısın?",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Ya da” iki ayrı sözcüktür."
+      },
+      {
+        "sentence": "Yorgundum, yinede toplantıya gittim.",
+        "is_correct": false,
+        "correction": "Yorgundum, yine de toplantıya gittim.",
+        "explanation": "“Yine de” ayrı yazılır."
+      },
+      {
+        "sentence": "Yarın veya cuma görüşelim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Veya” tek sözcüktür, bitişik yazılır."
+      }
+    ],
+    "short_title": "ya da, yine de",
+    "pair": {
+      "wrong": "yinede",
+      "right": "yine de"
+    },
+    "exercises": [
+      {
+        "sentence": "Çay yada kahve alır mısın?",
+        "is_correct": false,
+        "correction": "Çay ya da kahve alır mısın?",
+        "explanation": "“Ya da” ayrı yazılır."
+      },
+      {
+        "sentence": "Hem çalışıyor hem de okuyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Hem de” ayrı yazılır."
+      },
+      {
+        "sentence": "Hem çalışıyor hemde okuyor.",
+        "is_correct": false,
+        "correction": "Hem çalışıyor hem de okuyor.",
+        "explanation": "“Hem de” ayrı yazılır."
+      },
+      {
+        "sentence": "Yorgundum, yine de toplantıya gittim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Yine de” ayrı yazılır."
+      },
+      {
+        "sentence": "Ne telefona baktı ne de mesaj yazdı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Ne de” ayrı yazılır."
+      },
+      {
+        "sentence": "Ne yemek yedi nede su içti.",
+        "is_correct": false,
+        "correction": "Ne yemek yedi ne de su içti.",
+        "explanation": "“Ne de” ayrı yazılır."
+      },
+      {
+        "sentence": "Yarın ve ya cuma görüşelim.",
+        "is_correct": false,
+        "correction": "Yarın veya cuma görüşelim.",
+        "explanation": "“Veya” tek sözcüktür, bitişik yazılır."
+      },
+      {
+        "sentence": "Ya yarın ya da cuma gelirim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Ya… ya da” kalıbında “ya da” ayrı yazılır."
+      },
+      {
+        "sentence": "Hava yağmurlu, yinede dışarı çıktık.",
+        "is_correct": false,
+        "correction": "Hava yağmurlu, yine de dışarı çıktık.",
+        "explanation": "“Yine de” ayrı yazılır."
+      },
+      {
+        "sentence": "Acele et yoksa otobüsü kaçırırız.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Yoksa” tek sözcüktür, bitişik yazılır."
+      }
+    ]
+  },
+  {
     "id": "rule_bitisik_kaliplar",
     "title": "“Birkaç” ve “Her Şey” Gibi Kalıplar",
     "category": "Bitişik mi, ayrı mı?",
@@ -594,6 +879,386 @@
         "is_correct": true,
         "correction": null,
         "explanation": "“İç” ile kurulan söz ayrı yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_ev_hane_zede",
+    "title": "“-evi”, “-hane”, “-zede” ile Kurulanlar",
+    "category": "Bitişik mi, ayrı mı?",
+    "summary": "“Ev” sözüyle kurulan kurum adları (yayınevi, huzurevi, doğumevi), “hane” ile kurulanlar (dershane, kıraathane) ve “zede” ile kurulanlar (depremzede, selzede) bitişik yazılır.",
+    "formula": "Ad bir kurumu ya da mekânı anlatıyorsa bitişik. Gerçek bir evi anlatıyorsa ayrı: bağ evi, kuş evi.",
+    "tip": "Karışmasın: “Doğumevi” hastanedir, “doğum evi” diye ayrı yazılmaz. Ama “bağ evine gittik” gerçek bir ev olduğu için ayrıdır.",
+    "examples": [
+      {
+        "sentence": "Yeni romanı bir yayınevi çıkardı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Kurum adı olan “yayınevi” bitişik yazılır."
+      },
+      {
+        "sentence": "Okuldan sonra ders haneye gidiyorum.",
+        "is_correct": false,
+        "correction": "Okuldan sonra dershaneye gidiyorum.",
+        "explanation": "“Dershane” tek sözcüktür, bitişik yazılır."
+      },
+      {
+        "sentence": "Hafta sonu bağ evine gittik.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Gerçek bir evi anlatan “bağ evi” ayrı yazılır."
+      }
+    ],
+    "short_title": "-evi, -hane, -zede",
+    "pair": {
+      "wrong": "yayın evi",
+      "right": "yayınevi"
+    },
+    "exercises": [
+      {
+        "sentence": "Dedem huzurevinde kalıyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Kurum adı olan “huzurevi” bitişik yazılır."
+      },
+      {
+        "sentence": "Dedem huzur evinde kalıyor.",
+        "is_correct": false,
+        "correction": "Dedem huzurevinde kalıyor.",
+        "explanation": "“Huzurevi” bitişik yazılır."
+      },
+      {
+        "sentence": "Okuldan sonra dershaneye gidiyorum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Dershane” bitişik yazılır."
+      },
+      {
+        "sentence": "Depremzedeler için yardım toplandı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“-zede” ile kurulan sözcükler bitişik yazılır."
+      },
+      {
+        "sentence": "Deprem zedeler için yardım toplandı.",
+        "is_correct": false,
+        "correction": "Depremzedeler için yardım toplandı.",
+        "explanation": "“Depremzede” bitişik yazılır."
+      },
+      {
+        "sentence": "Doğum evinde yoğun bir gece geçti.",
+        "is_correct": false,
+        "correction": "Doğumevinde yoğun bir gece geçti.",
+        "explanation": "“Doğumevi” kurum adıdır, bitişik yazılır."
+      },
+      {
+        "sentence": "Yeni kitabımız için bir yayın evi ile görüştük.",
+        "is_correct": false,
+        "correction": "Yeni kitabımız için bir yayınevi ile görüştük.",
+        "explanation": "“Yayınevi” bitişik yazılır."
+      },
+      {
+        "sentence": "Yazlıkta bahçeye bir kuş evi astık.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Gerçek bir evi anlatan “kuş evi” ayrı yazılır."
+      },
+      {
+        "sentence": "Ders hane yerine evde çalışmayı seçti.",
+        "is_correct": false,
+        "correction": "Dershane yerine evde çalışmayı seçti.",
+        "explanation": "“Dershane” bitişik yazılır."
+      },
+      {
+        "sentence": "Selzedeler için okul spor salonu açıldı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“-zede” ile kurulan sözcükler bitişik yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_bas",
+    "title": "“Baş” ile Kurulan Sözcükler",
+    "category": "Bitişik mi, ayrı mı?",
+    "summary": "“Baş” ile unvan ve görev bildiren sözcükler bitişik yazılır: başkent, başhekim, başyazar. Bir topluluğun yöneticisi olan “-başı” sözcükleri de bitişiktir: binbaşı, yüzbaşı, onbaşı. Gerçek anlamdaki baş ayrı yazılır: baş ağrısı.",
+    "formula": "“Baş” “en önemli, en üst” anlamındaysa bitişik. Gerçekten insanın başıysa ayrı: baş ağrısı, baş eğmek.",
+    "tip": "“Başkent, başkomutan, başöğretmen, başmüfettiş” de aynı mantıkla bitişik yazılır.",
+    "examples": [
+      {
+        "sentence": "Ankara, Türkiye'nin başkentidir.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Baş” en önemli anlamında olduğu için bitişik yazılır."
+      },
+      {
+        "sentence": "Dün gece şiddetli bir başağrısı çektim.",
+        "is_correct": false,
+        "correction": "Dün gece şiddetli bir baş ağrısı çektim.",
+        "explanation": "Gerçek anlamdaki “baş” ayrı yazılır."
+      },
+      {
+        "sentence": "Yüzbaşı birliğine döndü.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Yönetici anlamındaki “-başı” bitişik yazılır."
+      }
+    ],
+    "short_title": "başkent, yüzbaşı",
+    "pair": {
+      "wrong": "baş kent",
+      "right": "başkent"
+    },
+    "exercises": [
+      {
+        "sentence": "Hastanenin başhekimi toplantıya katıldı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Başhekim” unvan bildirdiği için bitişik yazılır."
+      },
+      {
+        "sentence": "Hastanenin baş hekimi toplantıya katıldı.",
+        "is_correct": false,
+        "correction": "Hastanenin başhekimi toplantıya katıldı.",
+        "explanation": "“Başhekim” bitişik yazılır."
+      },
+      {
+        "sentence": "Ankara, Türkiye'nin baş kentidir.",
+        "is_correct": false,
+        "correction": "Ankara, Türkiye'nin başkentidir.",
+        "explanation": "“Başkent” bitişik yazılır."
+      },
+      {
+        "sentence": "Dün gece şiddetli bir baş ağrısı çektim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Gerçek anlamdaki “baş” ayrı yazılır."
+      },
+      {
+        "sentence": "Gazetenin başyazarı bugün de köşesini yazdı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Başyazar” unvan bildirdiği için bitişik yazılır."
+      },
+      {
+        "sentence": "Gazetenin baş yazarı bugün de köşesini yazdı.",
+        "is_correct": false,
+        "correction": "Gazetenin başyazarı bugün de köşesini yazdı.",
+        "explanation": "“Başyazar” bitişik yazılır."
+      },
+      {
+        "sentence": "Yüz başı birliğine döndü.",
+        "is_correct": false,
+        "correction": "Yüzbaşı birliğine döndü.",
+        "explanation": "Yönetici anlamındaki “-başı” bitişik yazılır."
+      },
+      {
+        "sentence": "Onbaşı nöbet çizelgesini hazırladı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Onbaşı” bitişik yazılır."
+      },
+      {
+        "sentence": "Başöğretmen sabah töreninde konuştu.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Başöğretmen” bitişik yazılır."
+      },
+      {
+        "sentence": "Başbakan akşam bir açıklama yaptı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Başbakan” unvan bildirdiği için bitişik yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_hayvan_bitki",
+    "title": "Hayvan ve Bitki Adlarının Yazımı",
+    "category": "Bitişik mi, ayrı mı?",
+    "summary": "İkinci sözcük gerçek anlamını koruyorsa ad ayrı yazılır: kılıç balığı, çörek otu, muhabbet kuşu. Birleşirken anlam kayıyor ya da ad tek bir kavrama dönüşüyorsa bitişik yazılır: ayçiçeği, keçiboynuzu, kuşkonmaz, ağaçkakan.",
+    "formula": "İkinci sözcük kendi anlamıyla duruyor mu? Kılıç balığı gerçekten balık, evet: ayrı. Ayçiçeği çiçek ama “ay” gerçek ay değil: bitişik.",
+    "tip": "Bu adlar tek tek sözlükte kayıtlıdır. Emin olamadığında TDK Yazım Kılavuzu'na bak.",
+    "examples": [
+      {
+        "sentence": "Pazardan kılıç balığı aldık.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Balık” anlamını koruduğu için ad ayrı yazılır."
+      },
+      {
+        "sentence": "Salataya kuş konmaz ekledim.",
+        "is_correct": false,
+        "correction": "Salataya kuşkonmaz ekledim.",
+        "explanation": "“Kuşkonmaz” tek bir bitki adıdır, bitişik yazılır."
+      },
+      {
+        "sentence": "Ayçiçeği tarlaları sarıya boyanmış.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Ayçiçeği” tek bir bitki adıdır, bitişik yazılır."
+      }
+    ],
+    "short_title": "balık, kuş, bitki adları",
+    "pair": {
+      "wrong": "ay çiçeği",
+      "right": "ayçiçeği"
+    },
+    "exercises": [
+      {
+        "sentence": "Çorbaya biraz çörek otu serpti.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Ot” anlamını koruduğu için ad ayrı yazılır."
+      },
+      {
+        "sentence": "Çorbaya biraz çörekotu serpti.",
+        "is_correct": false,
+        "correction": "Çorbaya biraz çörek otu serpti.",
+        "explanation": "“Ot” anlamını koruduğu için ad ayrı yazılır."
+      },
+      {
+        "sentence": "Pazardan kılıçbalığı aldık.",
+        "is_correct": false,
+        "correction": "Pazardan kılıç balığı aldık.",
+        "explanation": "“Balık” anlamını koruduğu için ad ayrı yazılır."
+      },
+      {
+        "sentence": "Salataya kuşkonmaz ekledim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Kuşkonmaz” tek bir bitki adıdır, bitişik yazılır."
+      },
+      {
+        "sentence": "Salataya kuş konmaz ekledim.",
+        "is_correct": false,
+        "correction": "Salataya kuşkonmaz ekledim.",
+        "explanation": "“Kuşkonmaz” tek bir bitki adıdır, bitişik yazılır."
+      },
+      {
+        "sentence": "Ayçiçeği tarlaları sarıya boyanmış.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Ayçiçeği” tek bir bitki adıdır, bitişik yazılır."
+      },
+      {
+        "sentence": "Ay çiçeği tarlaları sarıya boyanmış.",
+        "is_correct": false,
+        "correction": "Ayçiçeği tarlaları sarıya boyanmış.",
+        "explanation": "“Ayçiçeği” tek bir bitki adıdır, bitişik yazılır."
+      },
+      {
+        "sentence": "Kafesteki muhabbet kuşu sabahtan beri ötüyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Kuş” anlamını koruduğu için ad ayrı yazılır."
+      },
+      {
+        "sentence": "Dalda bir ağaç kakan görmüştüm.",
+        "is_correct": false,
+        "correction": "Dalda bir ağaçkakan görmüştüm.",
+        "explanation": "“Ağaçkakan” tek bir hayvan adıdır, bitişik yazılır."
+      },
+      {
+        "sentence": "Bu tatlıda keçiboynuzu kullanılmış.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Keçiboynuzu” tek bir bitki adıdır, bitişik yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_yonler",
+    "title": "Yön Adlarının Yazımı",
+    "category": "Bitişik mi, ayrı mı?",
+    "summary": "Ara yönler bitişik yazılır: kuzeydoğu, güneybatı. Yer adlarının içinde geçen yön sözcükleri ise ayrı ve büyük harfle yazılır: Doğu Anadolu, Orta Asya, Güney Kore.",
+    "formula": "Yön tek başına ya da ara yön olarak duruyorsa küçük harfli ve bitişik: güneydoğu. Bir yerin özel adının parçasıysa ayrı ve büyük: Güneydoğu değil, Güney Kore.",
+    "tip": "Bölge adı olan “Güneydoğu Anadolu” sözcüğünde “güneydoğu” ara yön olduğu için bitişiktir; “Anadolu” ayrı yazılır.",
+    "examples": [
+      {
+        "sentence": "Rüzgâr kuzeydoğudan esiyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Ara yönler bitişik yazılır."
+      },
+      {
+        "sentence": "Yazın Doğuanadolu'ya gideceğiz.",
+        "is_correct": false,
+        "correction": "Yazın Doğu Anadolu'ya gideceğiz.",
+        "explanation": "Yer adındaki yön sözcüğü ayrı yazılır."
+      },
+      {
+        "sentence": "Bu sene Güney Kore'ye gitmek istiyorum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Yer adındaki yön sözcüğü ayrı ve büyük harfle yazılır."
+      }
+    ],
+    "short_title": "kuzeydoğu, Doğu Anadolu",
+    "pair": {
+      "wrong": "Doğuanadolu",
+      "right": "Doğu Anadolu"
+    },
+    "exercises": [
+      {
+        "sentence": "Evimiz güneybatıya bakıyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Ara yönler bitişik yazılır."
+      },
+      {
+        "sentence": "Evimiz güney batıya bakıyor.",
+        "is_correct": false,
+        "correction": "Evimiz güneybatıya bakıyor.",
+        "explanation": "Ara yönler bitişik yazılır."
+      },
+      {
+        "sentence": "Orta Asya'dan gelen göçler tarihi değiştirdi.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Yer adındaki “orta” ayrı yazılır."
+      },
+      {
+        "sentence": "Ortaasya'dan gelen göçler tarihi değiştirdi.",
+        "is_correct": false,
+        "correction": "Orta Asya'dan gelen göçler tarihi değiştirdi.",
+        "explanation": "Yer adındaki “orta” ayrı yazılır."
+      },
+      {
+        "sentence": "Yazın Doğu Anadolu'ya gideceğiz.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Yer adındaki yön sözcüğü ayrı ve büyük harfle yazılır."
+      },
+      {
+        "sentence": "Kuzey Kutbu'ndaki buzullar eriyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Yer adındaki yön sözcüğü ayrı ve büyük harfle yazılır."
+      },
+      {
+        "sentence": "Rüzgâr kuzey doğudan esiyor.",
+        "is_correct": false,
+        "correction": "Rüzgâr kuzeydoğudan esiyor.",
+        "explanation": "Ara yönler bitişik yazılır."
+      },
+      {
+        "sentence": "Orta Doğu'daki gelişmeleri izliyorum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Yer adındaki “orta” ayrı yazılır."
+      },
+      {
+        "sentence": "Ev güney doğuya bakıyor.",
+        "is_correct": false,
+        "correction": "Ev güneydoğuya bakıyor.",
+        "explanation": "Ara yönler bitişik yazılır."
+      },
+      {
+        "sentence": "Güneybatı rüzgârı yağmur getirdi.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Ara yön olan “güneybatı” bitişik yazılır."
       }
     ]
   },

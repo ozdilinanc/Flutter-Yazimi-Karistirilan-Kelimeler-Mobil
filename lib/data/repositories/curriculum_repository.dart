@@ -99,6 +99,16 @@ class CurriculumRepository {
       rules: ['rule_birlesik_fiil', 'rule_dis_ic_sira', 'rule_pekistirme'],
     ),
     (
+      title: 'Ekler ve bağlaçlar',
+      description: 'Sert ünsüzler, “ile” ve sık kullanılan kalıplar.',
+      rules: ['rule_sertlesme', 'rule_ile', 'rule_baglac_kaliplari'],
+    ),
+    (
+      title: 'Bitişik mi, ayrı mı? II',
+      description: 'Kurumlar, unvanlar, yönler, hayvan ve bitki adları.',
+      rules: ['rule_ev_hane_zede', 'rule_bas', 'rule_yonler', 'rule_hayvan_bitki'],
+    ),
+    (
       title: 'Sayılar ve kısaltmalar',
       description: 'Rakamlara, saatlere ve kısaltmalara gelen ekler.',
       rules: ['rule_sayilar', 'rule_kisaltmalar'],
