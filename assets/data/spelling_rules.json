@@ -116,8 +116,8 @@
     "title": "“ki” Bağlacı ve Ekinin Yazımı",
     "category": "Ekler ve bağlaçlar",
     "summary": "Bağlaç olan “ki” ayrı yazılır. Sıfat yapan ve zamir olan “-ki” bitişik yazılır.",
-    "formula": "Kelimenin sonuna “-ler” çoğul ekini getirin: Anlamlı oluyorsa BİTİŞİK, anlamsız oluyorsa AYRI yazılır.",
-    "tip": "İstisna: 'SOMBAHÇEMİ' (Sanki, Oysaki, Mademki, Belki, Halbuki, Çünkü, Meğerki, İllaki) bağlaç olmasına rağmen kalıplaştığı için bitişik yazılır!",
+    "formula": "Kelimenin sonuna “-ler” çoğul ekini getirin: Anlamlı oluyorsa BİTİŞİK, anlamsız oluyorsa AYRI yazılır. Kalıplaşmış bağlaçlar bu testin dışındadır.",
+    "tip": "İstisna: ‘sanki, oysaki, mademki, belki, hâlbuki, çünkü, meğerki’ bağlaç olmalarına rağmen kalıplaştığı için bitişik yazılır. ‘İllaki’ (kesinlikle) de bitişik yazılan bir zarftır.",
     "examples": [
       {
         "sentence": "Evdeki hesap çarşıya uymaz.",
@@ -333,7 +333,7 @@
     "id": "rule_sertlesme",
     "title": "Sert Ünsüzden Sonra: -ta, -tan, -çı",
     "category": "Ekler ve bağlaçlar",
-    "summary": "Sert ünsüzle biten sözcüklere gelen ek de sert ünsüzle başlar: kitapta, sokaktan, işçi, Türkçe, gittim. Yumuşak ünsüzle ya da ünlüyle bitenlerde ek yumuşak kalır: masada, evden, yazıcı.",
+    "summary": "Sert ünsüzle biten sözcüğe -da, -dan, -cı gibi ekler sert başlangıçlı biçimleriyle gelir (-ta, -tan, -çı): kitapta, sokaktan, işçi, gittim, Türkçe. Yumuşak ünsüzle ya da ünlüyle bitenlerde ek yumuşak kalır: masada, evden, yazıcı.",
     "formula": "Son harf “fıstıkçı şahap” harflerinden biriyse (f, s, t, k, ç, ş, h, p) ek t ya da ç ile başlar.",
     "tip": "Dikkat: “kitapçı” ünlüyle bittiği için “kitapçıda” olur. Kitap sözcüğü p ile bittiği için ise “kitapta” yazılır. Eke değil, ekten önceki son harfe bak.",
     "examples": [
@@ -362,7 +362,7 @@
       "right": "kitapta"
     },
     "decision": {
-      "question": "Sözcük f, s, t, k, ç, ş, h, p harflerinden biriyle mi bitiyor?",
+      "question": "Sözcük f, s, t, k, ç, ş, h, p harflerinden biriyle mi bitiyor? (-da, -dan, -cı gibi ekler için)",
       "yes": {
         "title": "Ek sert başlar: -ta, -tan, -çı.",
         "note": "kitapta, sokaktan, işçi, gittim, Türkçe.",
@@ -848,7 +848,7 @@
       {
         "sentence": "Yayınevi, öğretmenevi ve huzurevi yeni açıldı.",
         "is_correct": true,
-        "explanation": "“-evi” ile biten kelimeler her zaman bitişik yazılır."
+        "explanation": "‘-evi’ ile kurulan kalıplaşmış birleşik kelimeler (yayınevi, huzurevi) bitişik yazılır."
       },
       {
         "sentence": "Bahçede açan aslanağzı çiçeklerini suladı.",
@@ -870,7 +870,7 @@
       "question": "Birleşince ikinci sözcük anlamını yitiriyor mu?",
       "yes": {
         "title": "Bitişik yaz.",
-        "note": "Tek bir kavrama dönüşür: kazandibi, ayçiçeği, gökdelen.",
+        "note": "Tek bir kavrama dönüşür: kazandibi, gökdelen. Kalıplaşmış birleşiklerde emin olmadığında sözlüğe bak.",
         "example": "Tatlı olarak kazandibi yedik."
       },
       "no": {
@@ -926,7 +926,7 @@
         "sentence": "Yaralı kediyi belediyenin bakım evine götürdük.",
         "is_correct": false,
         "correction": "Yaralı kediyi belediyenin bakımevine götürdük.",
-        "explanation": "'-evi' sözcüğüyle kurulan birleşik kelimeler her zaman bitişik yazılır."
+        "explanation": "‘-evi’ ile kurulan kalıplaşmış birleşik kelimeler (bakımevi) bitişik yazılır; serbest tamlamalar ayrı yazılır."
       },
       {
         "sentence": "Salondaki uğur böceği pencereden uçup gitti.",
@@ -1585,8 +1585,8 @@
     "id": "rule_yonler",
     "title": "Yön Adlarının Yazımı",
     "category": "Bitişik mi, ayrı mı?",
-    "summary": "Ara yönler bitişik yazılır: kuzeydoğu, güneybatı. Yer adlarının içinde geçen yön sözcükleri ise ayrı ve büyük harfle yazılır: Doğu Anadolu, Orta Asya, Güney Kore.",
-    "formula": "Yön tek başına ya da ara yön olarak duruyorsa küçük harfli ve bitişik: güneydoğu. Bir yerin özel adının parçasıysa ayrı ve büyük: Güneydoğu değil, Güney Kore.",
+    "summary": "Ara yönler bitişik yazılır: kuzeydoğu, güneybatı. Yer adlarının içinde geçen yön sözcükleri büyük harfle başlar ve adın diğer ögesinden ayrı yazılır: Doğu Anadolu, Orta Asya, Güney Kore, Güneydoğu Anadolu.",
+    "formula": "Yön tek başına ya da ara yön olarak duruyorsa küçük harfli ve bitişik: güneydoğu. Bir yerin özel adının parçasıysa büyük harfle başlar ve adın diğer ögesinden ayrı yazılır: Güney Kore. Ara yön bu adın içindeyse iki yön yine bitişiktir: Güneydoğu Anadolu.",
     "tip": "Bölge adı olan “Güneydoğu Anadolu” sözcüğünde “güneydoğu” ara yön olduğu için bitişiktir; “Anadolu” ayrı yazılır.",
     "examples": [
       {
@@ -1616,8 +1616,8 @@
     "decision": {
       "question": "Yön, bir yerin özel adının parçası mı?",
       "yes": {
-        "title": "Ayrı ve büyük harfle yaz.",
-        "note": "Doğu Anadolu, Orta Asya, Güney Kore.",
+        "title": "Büyük harfle yaz, adın diğer ögesinden ayır.",
+        "note": "Doğu Anadolu, Orta Asya, Güney Kore, Güneydoğu Anadolu.",
         "example": "Yazın Doğu Anadolu’ya gideceğiz."
       },
       "no": {
@@ -1812,7 +1812,7 @@
     "id": "rule_pekistirme",
     "title": "Pekiştirmelerin Yazımı",
     "category": "Bitişik mi, ayrı mı?",
-    "summary": "Bir sözcüğün ilk hecesine m, p, r ya da s eklenerek yapılan pekiştirmeler bitişik yazılır: masmavi, kapkara, tertemiz, sapasağlam.",
+    "summary": "Sözcüğün başına m, p, r ya da s gibi bir ses veya hece eklenerek yapılan pekiştirmeler bitişik yazılır: masmavi, kapkara, tertemiz, sapasağlam.",
     "formula": "Pekiştirilmiş sözcük tek parça okunur, tek parça yazılır. Araya boşluk koyma.",
     "tip": "“Güzel mi güzel” gibi “mi” ile kurulan pekiştirmeler ayrı yazılır.",
     "examples": [
@@ -1841,7 +1841,7 @@
       "right": "masmavi"
     },
     "decision": {
-      "question": "İlk heceye m, p, r ya da s eklenerek mi yapılmış?",
+      "question": "Sözcüğün başına m, p, r ya da s’li bir parça eklenerek mi yapılmış?",
       "yes": {
         "title": "Bitişik yaz.",
         "note": "masmavi, kapkara, tertemiz, sımsıcak.",
@@ -1942,7 +1942,7 @@
     "id": "rule_buyuk_harf",
     "title": "Özel Adlarda Büyük Harf",
     "category": "Büyük harf ve kesme işareti",
-    "summary": "Kişi, hayvan, ülke, şehir, dil ve millet adları büyük harfle başlar. Para birimleri ve yer adından sonra gelen “il, ilçe, köy” gibi sözler küçük yazılır.",
+    "summary": "Kişi, ülke, şehir, dil ve millet adları ile hayvanlara verilen özel adlar (Pamuk, Karabaş) büyük harfle başlar; “kedi, kuş” gibi cins adları küçük yazılır. Para birimleri ve yer adından sonra gelen “il, ilçe, köy” gibi sözler de küçük yazılır.",
     "formula": "Tek bir varlığın adıysa büyük harf: Ankara, Türkçe, Van Gölü. Genel bir sözse küçük: lira, ilçe, dünya.",
     "tip": "“Dünya, güneş, ay” gezegen olarak anılmıyorsa küçük yazılır: “Dünyam başıma yıkıldı.”",
     "examples": [
@@ -2068,7 +2068,7 @@
     "id": "rule_buyuk_harf_tarih",
     "title": "Tarih, Unvan ve Akrabalıkta Büyük Harf",
     "category": "Büyük harf ve kesme işareti",
-    "summary": "Belirli bir tarih bildiren ay ve gün adları büyük, genel olarak anılanlar küçük yazılır. “Bey, Hanım” gibi saygı sözleri büyük; “teyze, amca” gibi akrabalık sözleri küçük yazılır.",
+    "summary": "Belirli bir tarih bildiren ay ve gün adları büyük, genel olarak anılanlar küçük yazılır. “Bey, Hanım” gibi saygı sözleri kişi adıyla birlikte büyük; “teyze, amca” gibi akrabalık sözleri küçük yazılır (ad yerine lakap ya da unvan olarak kullanılanlar hariç: Hala Sultan).",
     "formula": "Takvimde tek bir günü gösteriyorsa büyük (15 Mart 2025), her hafta ya da her yıl tekrarlanıyorsa küçük (her pazartesi, eylülde).",
     "tip": "İki noktadan sonra tam bir cümle geliyorsa büyük, sadece bir liste geliyorsa küçük harfle başlanır.",
     "examples": [
@@ -2100,12 +2100,12 @@
       "question": "Takvimde tek bir günü mü gösteriyor?",
       "yes": {
         "title": "Büyük harfle yaz.",
-        "note": "15 Mart 2025, 29 Ekim, Cumartesi günü.",
+        "note": "15 Mart 2025, 29 Ekim, 23 Nisan.",
         "example": "Toplantı 15 Mart 2025 tarihinde yapılacak."
       },
       "no": {
         "title": "Küçük harfle yaz.",
-        "note": "Her yıl ya da her hafta tekrarlanıyorsa: her pazartesi, eylülde.",
+        "note": "Her yıl ya da her hafta tekrarlanıyorsa: her pazartesi, eylülde; tarihsiz gün adı: cumartesi günü.",
         "example": "Okullar eylülde açılıyor."
       }
     },
@@ -2194,7 +2194,7 @@
     "id": "rule_kesme",
     "title": "Kesme İşareti",
     "category": "Büyük harf ve kesme işareti",
-    "summary": "Özel adlara gelen ekler kesme işaretiyle ayrılır: Ali'ye, Ankara'da. Kurum adlarına, sıradan sözcüklere ve “-li, -ler, -ce” gibi eklere kesme konmaz.",
+    "summary": "Özel adlara gelen çekim ekleri kesme işaretiyle ayrılır: Ali'ye, Ankara'da. Kurum adlarına, sıradan sözcüklere ve türetme ya da çokluk ekleri (-li, -ler, -ce) ile onlardan sonra gelen eklere kesme konmaz: Antalyalı, Türklerin, Türkçeyi.",
     "formula": "Ekten önce büyük harfle başlayan bir ad varsa kesme koy: İzmir'e. Ad bir okul, şirket gibi bir kurumun adıysa ya da ek yeni bir sözcük türetiyorsa koyma: İzmirli, Pendik Lisesine.",
     "tip": "Sayılara ve büyük harfli kısaltmalara gelen ekler de kesmeyle ayrılır: 1998'de, TDK'ye.",
     "examples": [
@@ -2223,7 +2223,7 @@
       "right": "Antalya'ya"
     },
     "decision": {
-      "question": "Ek bir özel adın ya da sayının sonuna mı geliyor?",
+      "question": "Çekim eki bir kişi, yer ya da sayı adının sonuna mı geliyor?",
       "yes": {
         "title": "Kesme koy.",
         "note": "Antalya’ya, Ali’yle, 1998’de, TDK’ye.",
@@ -2231,7 +2231,7 @@
       },
       "no": {
         "title": "Kesme koyma.",
-        "note": "Kurum adları ve türeten ekler: Antalyalı, Türkler, Atatürk Ortaokuluna.",
+        "note": "Kurum adları, türetme ve çokluk ekleri: Antalyalı, Türkler, Türklerin, Atatürk Ortaokuluna.",
         "example": "Kızım Atatürk Ortaokuluna başladı."
       }
     },
@@ -2349,7 +2349,7 @@
       "right": "3'te"
     },
     "decision": {
-      "question": "Rakamı sesli okuyunca sert ünsüzle mi bitiyor? (üç, beş, sekiz…)",
+      "question": "Rakama “-de / -da” eki geliyor: sesli okunuşu sert ünsüzle mi bitiyor? (üç, beş, dört…)",
       "yes": {
         "title": "Ek “-te / -ta” olur.",
         "note": "3’te (üç), 4’te (dört), 5’te (beş), 60’ta (altmış).",
@@ -2450,13 +2450,13 @@
     "id": "rule_kisaltmalar",
     "title": "Kısaltmaların ve Eklerinin Yazımı",
     "category": "Sayılar ve kısaltmalar",
-    "summary": "Büyük harfle yapılan kısaltmalara gelen ekler son harfin okunuşuna göre, küçük harfli olanlar kelimenin açılışına göre ek alır.",
+    "summary": "Harf harf okunan büyük harfli kısaltmalara gelen ekler son harfin okunuşuna göre gelir: TDK'ye, TBMM'de. Sözcük gibi okunanlarda ek söyleyişe göre gelir: NATO'dan, BOTAŞ'ın. Küçük harfli kısaltmalarda ek açılışa göre gelir: kg'dan.",
     "formula": "TDK'de büyük harf kısaltmalarında 'K' harfi 'ka' değil 'ke' diye okunur: TDK'nin (TDK'nın YANLIŞ).",
     "examples": [
       {
         "sentence": "TDK'nin güncel sözlüğünden kontrol ettim.",
         "is_correct": true,
-        "explanation": "Türkçede 'ka' sesi yoktur, 'ke' olarak okunur: Te-De-Ke'nin."
+        "explanation": "K harfinin adı ‘ke’dir: Te-De-Ke’nin."
       },
       {
         "sentence": "THY'de çalışan bir arkadaşım var.",
@@ -2471,8 +2471,8 @@
     ],
     "short_title": "Kısaltmalar",
     "pair": {
-      "wrong": "KYK'ye",
-      "right": "KYK'ya"
+      "wrong": "KYK'ya",
+      "right": "KYK'ye"
     },
     "table": {
       "left": "Doğru",
@@ -2483,8 +2483,8 @@
           "TDK’e"
         ],
         [
-          "KYK’ya",
-          "KYK’ye"
+          "KYK’ye",
+          "KYK’ya"
         ],
         [
           "kg’dan",
@@ -2500,10 +2500,10 @@
         "explanation": "Büyük harfli kısaltmalarda 'K' harfi 'ke' diye okunduğu için '-ye' eki gelir."
       },
       {
-        "sentence": "Yurt başvurusu için sabah KYK'ye gittim.",
+        "sentence": "Yurt başvurusu için sabah KYK'ya gittim.",
         "is_correct": false,
-        "correction": "Yurt başvurusu için sabah KYK'ya gittim.",
-        "explanation": "KYK \"ka-ye-ka\" diye okunur; ek son hece \"ka\"ya uyar: KYK'ya."
+        "correction": "Yurt başvurusu için sabah KYK'ye gittim.",
+        "explanation": "KYK'nin son harfi K, ‘ke’ diye okunur; ek ona uyar: KYK'ye."
       },
       {
         "sentence": "Bu valiz kesinlikle 15 kg'den ağırdır.",
@@ -2515,7 +2515,7 @@
         "sentence": "TBMM'nin yeni yasama yılı bugün başladı.",
         "is_correct": true,
         "correction": null,
-        "explanation": "Büyük harfli kısaltmalara gelen ekler son harfin okunuşuna göre getirilir."
+        "explanation": "Harf harf okunan büyük harfli kısaltmalara gelen ekler son harfin okunuşuna göre getirilir."
       },
       {
         "sentence": "Kargo paketi 5 kg'dan hafif çıktı.",
@@ -2527,7 +2527,7 @@
         "sentence": "Yarın TBMM'nde bütçe görüşmeleri başlayacak.",
         "is_correct": false,
         "correction": "Yarın TBMM'de bütçe görüşmeleri başlayacak.",
-        "explanation": "Büyük harfli kısaltmalara ek açılıma göre değil, son harfin okunuşuna göre getirilir."
+        "explanation": "Harf harf okunan büyük harfli kısaltmalara ek açılıma göre değil, son harfin okunuşuna göre getirilir."
       },
       {
         "sentence": "Akşamki maç TRT'de canlı yayınlanacak.",

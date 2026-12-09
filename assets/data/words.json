@@ -55,7 +55,7 @@
     ],
     "category": "Yabancı Kökenli",
     "meaning": "Özgün, taklit olmayan, ilk biçimine uygun.",
-    "example_sentence": "Müzede tablonun orijinal halini yakından inceledik.",
+    "example_sentence": "Müzede tablonun orijinal hâlini yakından inceledik.",
     "tip": "Aradaki 'i' harfini yutmayın: O-ri-ji-nal."
   },
   {
@@ -65,7 +65,7 @@
       "Dinazor"
     ],
     "category": "Sağlık & Bilim",
-    "meaning": "Mezozoik Çağ'da yaşamış dev sürüngen.",
+    "meaning": "Mezozoik Çağ’da yaşamış, farklı büyüklüklerde sürüngenler grubundan hayvan.",
     "example_sentence": "Çocuklar müzedeki dev dinozor iskeletine hayran kaldı.",
     "tip": "İkinci sesli harf 'a' değil 'o' dur: Di-no-zor."
   },
@@ -90,7 +90,7 @@
     ],
     "category": "Günlük Yaşam",
     "meaning": "Gömlek yakası altına takılan bağ.",
-    "example_sentence": "Resmi tören için koyu mavi bir kravat seçti.",
+    "example_sentence": "Resmî tören için koyu mavi bir kravat seçti.",
     "tip": "Batı kökenli kelimelerde başta iki ünsüz arasına 'ı' girmez: Kravat."
   },
   {
@@ -276,7 +276,7 @@
     ],
     "category": "Günlük Yaşam",
     "meaning": "Bir spor dalında veya işte hazırlık çalışması, idman.",
-    "example_sentence": "Milli takım yarınki maç öncesi son antrenmanını tamamladı.",
+    "example_sentence": "Millî takım yarınki maç öncesi son antrenmanını tamamladı.",
     "tip": "Fransızca entraînement kelimesinden gelir; ortada 'n' vardır: Ant-ren-man."
   },
   {
@@ -288,7 +288,7 @@
     "category": "Sağlık & Bilim",
     "meaning": "Yer kabuğunu oluşturan kayaların su, rüzgâr etkisiyle aşınması.",
     "example_sentence": "Ağaçlandırma çalışmaları bölgedeki erozyon tehlikesini azalttı.",
-    "tip": "İkinci harf 'o' dur: E-roz-yon."
+    "tip": "İkinci hecenin ünlüsü ‘o’dur, ‘e’ değil: E-roz-yon."
   },
   {
     "id": "w26",
@@ -310,7 +310,7 @@
     "category": "Eğitim & Sanat",
     "meaning": "Gerekli kararları kendiliğinden alabilme yeteneği veya öncelik.",
     "example_sentence": "Kriz anında inisiyatif alarak doğru adımları attı.",
-    "tip": "Başta iki tane 'i' harfi arka arkaya gelir: İ-ni-si-ya-tif."
+    "tip": "İlk iki hecede de ‘i’ vardır: i-ni-si-ya-tif."
   },
   {
     "id": "w28",
@@ -515,7 +515,7 @@
     "category": "Yiyecek & İçecek",
     "meaning": "Bitkisel besinlerle beslenen, et yemeyen kimse.",
     "example_sentence": "Kardeşim iki yıldır vejetaryen beslenme tarzını benimsedi.",
-    "tip": "Üçüncü hece 'a' dır: Ve-je-tar-yen."
+    "tip": "Üçüncü hecenin ünlüsü ‘a’dır: Ve-je-tar-yen."
   },
   {
     "id": "w46",
@@ -570,7 +570,7 @@
     ],
     "category": "Eğitim & Sanat",
     "meaning": "İsa Mesih'in dinine mensup kimse.",
-    "example_sentence": "Tarihi Hristiyan eserleri müzede sergileniyor.",
+    "example_sentence": "Tarihî Hristiyan eserleri müzede sergileniyor.",
     "tip": "TDK güncel imlasında başta 'ı' yoktur: Hristiyan."
   },
   {
@@ -670,7 +670,7 @@
     "category": "Günlük Yaşam",
     "meaning": "Kendisiyle yakın ilişki kurulmuş olan dost, arkadaş.",
     "example_sentence": "Eski bir ahbapla yıllar sonra çarşıda karşılaştık.",
-    "tip": "Son harfi ‘p’ değil, ‘b’ ile biter: Ahbap."
+    "tip": "Son harfi ‘p’dir; ‘p’den önce ‘b’ gelir: ah-bap."
   },
   {
     "id": "w60",
@@ -725,7 +725,7 @@
     "category": "Teknoloji & Ulaşım",
     "meaning": "Motorlu taşıtlarda sarsıntıları hafifleten yaylı düzenek.",
     "example_sentence": "Çukurlara sert girince arabanın amortisörü patladı.",
-    "tip": "İlk hecede ‘o’ sesi yer alır: A-mor-ti-sör."
+    "tip": "İkinci hecede ‘o’ vardır: a-mor-ti-sör."
   },
   {
     "id": "w65",
@@ -757,7 +757,7 @@
     ],
     "category": "Eğitim & Sanat",
     "meaning": "basamaklı olarak yükselen büyük derslik",
-    "example_sentence": "Hukuk fakültesinin tarihi amfisinde konferans düzenlendi.",
+    "example_sentence": "Hukuk fakültesinin tarihî amfisinde konferans düzenlendi.",
     "tip": "‘n’ harfiyle değil ‘m’ ile yazılır: Am-fi."
   },
   {
@@ -972,7 +972,7 @@
     "category": "Hukuk & Resmi",
     "meaning": "elçilik uzmanı",
     "example_sentence": "Kültür ataşesi iki ülke arasındaki öğrenci değişimini koordine etti.",
-    "tip": "‘e’ değil, ‘a’ harfiyle başlar: A-ta-şe."
+    "tip": "‘Ateş’ ile karıştırılmasın: ikinci hece ‘ta’dır: a-ta-şe."
   },
   {
     "id": "w87",
@@ -993,7 +993,7 @@
     ],
     "category": "Doğa & Çevre",
     "meaning": "Güney Kafkasya'da yer alan kardeş Türk devleti.",
-    "example_sentence": "Azerbaycan ile Türkiye arasında güçlü tarihi bağlar vardır.",
+    "example_sentence": "Azerbaycan ile Türkiye arasında güçlü tarihî bağlar vardır.",
     "tip": "İkinci hecedeki harf ‘e’ değil ‘a’ harfidir: Azerbaycan."
   },
   {
@@ -1113,14 +1113,14 @@
   },
   {
     "id": "w99",
-    "correct": "Boy bos",
+    "correct": "Boy pos",
     "wrong_variants": [
-      "Boy pos"
+      "Boy bos"
     ],
     "category": "Günlük Yaşam",
     "meaning": "Boy ve beden yapısı, endam.",
-    "example_sentence": "Maşallah, boyu bosu tam bir basketbolcu gibi.",
-    "tip": "İkilemedeki ikinci sözcük ‘pos’ değil ‘bos’tur: Boy bos."
+    "example_sentence": "Maşallah, boyu posu tam bir basketbolcu gibi.",
+    "tip": "İkilemedeki ikinci sözcük ‘bos’ değil ‘pos’tur: Boy pos."
   },
   {
     "id": "w100",
@@ -1209,7 +1209,7 @@
     "category": "Hukuk & Resmi",
     "meaning": "Oy vermekten veya bir tarafı tutmaktan kaçınan, tarafsız kalan.",
     "example_sentence": "Oylamada üç delege çekimser oy kullandı.",
-    "tip": "‘çekin-’ değil ‘çekim-’ kökünden gelir: Çe-kim-ser."
+    "tip": "‘m’ ile yazılır, ‘n’ ile değil: Çe-kim-ser."
   },
   {
     "id": "w108",
@@ -1355,7 +1355,7 @@
     "category": "Eğitim & Sanat",
     "meaning": "Aydın, fikir ve kültür alanında derin bilgiye sahip kimse.",
     "example_sentence": "Toplumun gelişmesinde entelektüel insanların katkısı büyüktür.",
-    "tip": "Tek ‘l’ harfiyle yazılır: En-te-lek-tü-el."
+    "tip": "‘lek’ hecesinde tek ‘l’ vardır: En-te-lek-tü-el."
   },
   {
     "id": "w121",
@@ -1365,7 +1365,7 @@
     ],
     "category": "Günlük Yaşam",
     "meaning": "İlgi çekici, şaşırtıcı, tuhaf.",
-    "example_sentence": "Kitapta çok enteresan bir tarihi olay anlatılıyordu.",
+    "example_sentence": "Kitapta çok enteresan bir tarihî olay anlatılıyordu.",
     "tip": "Fransızca ‘intéressant’ kelimesinden gelir: En-te-re-san."
   },
   {
@@ -1677,7 +1677,7 @@
       "Karisör"
     ],
     "category": "Teknoloji & Ulaşım",
-    "meaning": "Otomobil veya otobüslerin dış gövdesi ve şasisi.",
+    "meaning": "Motorlu taşıtın şasi üzerine yerleştirilen dış gövdesi.",
     "example_sentence": "Otobüsün karoseri fabrikada özenle monte edildi.",
     "tip": "Fransızca ‘carrosserie’ kökenlidir: Ka-ro-ser."
   },
@@ -1716,14 +1716,15 @@
   },
   {
     "id": "w156",
-    "correct": "Kaparo",
+    "correct": "Kapora",
     "wrong_variants": [
+      "Kaparo",
       "Kaporo"
     ],
     "category": "Ekonomi & İş",
     "meaning": "Bir alışverişi kesinleştirmek için önceden verilen ön ödeme.",
-    "example_sentence": "Evi kiralamak için ev sahibine küçük bir kaparo verdi.",
-    "tip": "Son hecede ‘o’ sesi bulunur: Ka-pa-ro."
+    "example_sentence": "Evi kiralamak için ev sahibine küçük bir kapora verdi.",
+    "tip": "Son hecede ‘ra’ vardır: Ka-po-ra."
   },
   {
     "id": "w157",
@@ -1789,7 +1790,7 @@
     ],
     "category": "Eğitim & Sanat",
     "meaning": "Kitap ve gazete okunup sohbet edilen mekan.",
-    "example_sentence": "Eski kıraathanelerde edebiyatçılar saatlerce edebi tartışmalar yapardı.",
+    "example_sentence": "Eski kıraathanelerde edebîyatçılar saatlerce edebi tartışmalar yapardı.",
     "tip": "Arapça ‘kıraat’ (okuma) ve ‘hane’ birleşimidir: Kı-ra-at-ha-ne."
   },
   {
@@ -1900,7 +1901,7 @@
     ],
     "category": "Hukuk & Resmi",
     "meaning": "Komünizm öğretisini benimseyen kimse.",
-    "example_sentence": "Tarih dersinde 20. yüzyıl siyasi akımları tartışıldı.",
+    "example_sentence": "Tarih dersinde komünist düşünürlerin görüşleri tartışıldı.",
     "tip": "İlk iki sesli harf ‘o’ ve ‘ü’ şeklindedir: Ko-mü-nist."
   },
   {
@@ -1979,7 +1980,7 @@
       "Layik"
     ],
     "category": "Hukuk & Resmi",
-    "meaning": "Din ve devlet işlerinin birbirinden ayrıldığı yönetim anlayışı.",
+    "meaning": "Din işlerini devlet işlerinden ayrı tutan; din kurallarına dayanmayan.",
     "example_sentence": "Türkiye Cumhuriyeti demokratik ve laik bir hukuk devletidir.",
     "tip": "‘y’ harfi türetilmez: La-ik."
   },
@@ -2290,7 +2291,7 @@
       "Muşanba"
     ],
     "category": "Günlük Yaşam",
-    "meaning": "Su geçirmez su geçirmez bez veya yer döşemesi.",
+    "meaning": "Su geçirmez bez veya yer döşemesi.",
     "example_sentence": "Mutfak masasının üzerine desenli bir muşamba örttü.",
     "tip": "‘b’ harfinden önce ‘m’ gelir: Mu-şam-ba."
   },
@@ -2335,7 +2336,7 @@
       "Mürivet"
     ],
     "category": "Eğitim & Sanat",
-    "meaning": "cömertlik, yiğitlik",
+    "meaning": "Çocukların doğumu, evliliği, iyi bir göreve geçmesi gibi olaylardan duyulan sevinç; ayrıca cömertlik, yiğitlik.",
     "example_sentence": "Anne ve babalar evlatlarının mürüvvetini görmeyi çok ister.",
     "tip": "İçinde ‘ü’ harfi yer alır: Mü-rüv-vet."
   },
@@ -2402,7 +2403,7 @@
     ],
     "category": "Duygu & Kişilik",
     "meaning": "Tanrı'nın veya insanların gazabı, kargış.",
-    "example_sentence": "Bütün gün aksilikler peşini bırakmayınca içinden söylendi.",
+    "example_sentence": "Bütün gün aksilikler peşini bırakmayınca içinden lanet okudu.",
     "tip": "‘l’ ile başlar: La-net."
   },
   {
@@ -2489,7 +2490,7 @@
       "Opsayd"
     ],
     "category": "Günlük Yaşam",
-    "meaning": "Futbolda hücum oyuncusunun toptan ve rakipten önde olması kural dışılığı.",
+    "meaning": "Futbolda hücum oyuncusunun, pas anında rakibin sondan ikinci oyuncusundan daha ileride bulunması nedeniyle oluşan kural ihlali.",
     "example_sentence": "Hakem atılan golü ofsayt gerekçesiyle iptal etti.",
     "tip": "İngilizce ‘offside’ kökenlidir, ‘f’ ve ‘t’ ile yazılır: Of-sayt."
   },
@@ -2500,7 +2501,7 @@
       "Ötenazi"
     ],
     "category": "Sağlık & Bilim",
-    "meaning": "ölme hakkı",
+    "meaning": "İyileşme umudu olmayan, dayanılmaz acı çeken bir hastanın yaşamına bilinçli olarak son verilmesi.",
     "example_sentence": "Bazı Avrupa ülkelerinde ötanazi yasal düzenlemelerle uygulanmaktadır.",
     "tip": "İlk iki sesli harf ‘ö’ ve ‘a’ şeklindedir: Ö-ta-na-zi."
   },
@@ -2557,7 +2558,7 @@
     ],
     "category": "Günlük Yaşam",
     "meaning": "Mevsim geçişlerinde giyilen hafif kumaş üstlük.",
-    "example_sentence": "Sonbahar rüzgarından korunmak için pardösüsünün yakasını kaldırdı.",
+    "example_sentence": "Sonbahar rüzgârından korunmak için pardösüsünün yakasını kaldırdı.",
     "tip": "İkinci hecede ‘ö’ harfi bulunur: Par-dö-sü."
   },
   {
@@ -2691,7 +2692,7 @@
     "category": "Hukuk & Resmi",
     "meaning": "kışkırtmacı",
     "example_sentence": "Miting alanında olay çıkarmak isteyen provokatörler yakalandı.",
-    "tip": "İkinci ve dördüncü hecede ‘o’ harfi bulunur: Pro-vo-ka-tör."
+    "tip": "İlk iki hecede ‘o’ vardır: pro-vo-ka-tör."
   },
   {
     "id": "w247",
@@ -2768,7 +2769,7 @@
     "category": "Ekonomi & İş",
     "meaning": "Zarara uğrama veya tehlikeye girme olasılığı.",
     "example_sentence": "Finansal yatırımlarda risk yönetimini iyi planlamak gerekir.",
-    "tip": "‘ks’ ile biter, ‘iks’ değil: Risk."
+    "tip": "‘s’ ile ‘k’ bu sırayla yazılır, ‘riks’ değil: Risk."
   },
   {
     "id": "w258",
@@ -2791,7 +2792,7 @@
     ],
     "category": "Ekonomi & İş",
     "meaning": "Satılmak üzere piyasaya çıkarılmış olan.",
-    "example_sentence": "Caddenin köşesindeki dükkanın camına satılık ilanı asıldı.",
+    "example_sentence": "Caddenin köşesindeki dükkânın camına satılık ilanı asıldı.",
     "tip": "‘ı’ harfi düşürülmez: Sa-tı-lık."
   },
   {
@@ -2880,7 +2881,7 @@
     "category": "Günlük Yaşam",
     "meaning": "Spor müsabakalarının yapıldığı büyük tribünlü alan.",
     "example_sentence": "Derbi maçını izlemek için stadyumu binlerce taraftar doldurdu.",
-    "tip": "‘a’ harfi türetilmez: Stad-yum."
+    "tip": "İlk hece ‘stad’dır ve ‘d’ ile yazılır: Stad-yum."
   },
   {
     "id": "w268",
@@ -3124,7 +3125,7 @@
       "Tasviye"
     ],
     "category": "Ekonomi & İş",
-    "meaning": "arıtma",
+    "meaning": "Bir işletmenin işlerini bitirip varlık ve borçlarını hesaplayarak kapatma; ayrıca arıtma.",
     "example_sentence": "İflas eden işletme tasfiye sürecine girdi.",
     "tip": "‘f’ harfiyle yazılır: Tas-fi-ye."
   },
@@ -3158,7 +3159,7 @@
     ],
     "category": "Sağlık & Bilim",
     "meaning": "İnsan ihtiyaçlarını karşılamak için bilginin pratik alana uygulanması.",
-    "example_sentence": "Yapay zeka teknolojisi dünyayı hızla dönüştürüyor.",
+    "example_sentence": "Yapay zekâ teknolojisi dünyayı hızla dönüştürüyor.",
     "tip": "İkinci sesli harf ‘o’dur: Tek-no-lo-ji."
   },
   {
@@ -3257,7 +3258,7 @@
       "Tetanoz"
     ],
     "category": "Sağlık & Bilim",
-    "meaning": "Paslı metaller veya kirli yaralanmalarla bulaşan tehlikeli enfeksiyon hastalığı.",
+    "meaning": "Bakterinin zehirinin yol açtığı, kasılmalarla seyreden tehlikeli enfeksiyon hastalığı.",
     "example_sentence": "Ayağına paslı çivi batınca hastanede tetanos aşısı oldu.",
     "tip": "Son harfi ‘s’ ile biter: Te-ta-nos."
   },
@@ -3302,7 +3303,7 @@
     ],
     "category": "Yiyecek & İçecek",
     "meaning": "Özel makinede kızartılarak yapılan kaşarlı veya sucuklu sıcak sandviç.",
-    "example_sentence": "Sabah kahvaltısında sıcacık kaşarlı tost ve çay içti.",
+    "example_sentence": "Sabah kahvaltısında sıcacık kaşarlı tost yedi ve çay içti.",
     "tip": "Sonunda ‘st’ bulunur: Tost."
   },
   {
@@ -3326,7 +3327,7 @@
     "category": "Günlük Yaşam",
     "meaning": "Stadyum ve spor salonlarında seyircilerin oturduğu basamaklı yer.",
     "example_sentence": "Maçın son dakikalarında bütün tribün ayağa kalktı.",
-    "tip": "İlk hecede ‘i’ harfi türetilmez: Tri-bün."
+    "tip": "‘t’ ile ‘r’ arasına ‘ü’ girmez: tri-bün."
   },
   {
     "id": "w309",
@@ -3335,7 +3336,7 @@
       "Ukte"
     ],
     "category": "Duygu & Kişilik",
-    "meaning": "yükümlülük, sorumluluk",
+    "meaning": "Gönülde kalan, gerçekleşmemiş istek veya dert.",
     "example_sentence": "Üniversite okuyamamak onun içinde hep bir ukde olarak kaldı.",
     "tip": "Arapça kökenlidir, ‘d’ harfiyle yazılır: Uk-de."
   },
@@ -3944,7 +3945,7 @@
     "category": "Birleşik Sözcükler",
     "meaning": "İlgi çekici görünüm, çekicilik, cazibe.",
     "example_sentence": "Ürünün sade ama şık ambalajı rakiplerine göre çok daha fazla albeni taşıyor.",
-    "tip": "İki çekimli fiilin kalıplaşarak tek bir ad oluşturmasıyla türediği için bitişik yazılır (al + beni)."
+    "tip": "‘Al’ emir biçimindeki fiil, ‘beni’ ise zamirdir; kalıplaşmış söz bitişik yazılır."
   },
   {
     "id": "w374",
@@ -4043,7 +4044,7 @@
     "category": "Ekonomi & İş",
     "meaning": "Bir ürünü korumak ve taşımak için dışına sarılan kâğıt, karton veya plastik kap.",
     "example_sentence": "Doğaya zarar vermemek için geri dönüştürülebilir ambalaj kullanan markaları seçiyoruz.",
-    "tip": "Dudak ünsüzü 'b' kendisinden önceki 'n' sesini 'm'ye dönüştürür (n-b çatışması): anbalaj değil, ambalaj."
+    "tip": "Ses benzeşmesiyle ‘n’ yerine ‘m’ yazılır: am-ba-laj, ‘anbalaj’ değil."
   },
   {
     "id": "w383",
@@ -4054,7 +4055,7 @@
     "category": "Hukuk & Resmi",
     "meaning": "Bir ülkeye veya kuruma uygulanan mal alım satım yasağı.",
     "example_sentence": "İki ülke arasında imzalanan anlaşmayla yıllardır süren ticari ambargo kaldırıldı.",
-    "tip": "n-b çatışması nedeniyle 'b'den önce 'n' değil 'm' yazılır: am-bar-go."
+    "tip": "‘m’ ile yazılır: am-bar-go, ‘anbargo’ değil."
   },
   {
     "id": "w384",
@@ -4065,7 +4066,7 @@
     "category": "Doğa & Çevre",
     "meaning": "Güzel kokulu, kül renginde değerli bir madde veya bir çiçek türü.",
     "example_sentence": "Parfümün alt notalarında yoğun bir amber ve sandal ağacı kokusu hissediliyor.",
-    "tip": "Farsça 'anber' kökenli olsa da Türkçede n-b çatışması gereği 'm' ile yazılır: amber."
+    "tip": "‘m’ ile yazılır: am-ber, ‘anber’ değil."
   },
   {
     "id": "w385",
@@ -4121,7 +4122,7 @@
     "category": "Ayrı Yazılanlar",
     "meaning": "Kendisinden başka diller veya lehçeler türemiş olan kaynak dil (kişinin doğup büyüdüğü aile dili 'ana dili').",
     "example_sentence": "Dil bilimciler, bu bölgedeki lehçelerin ortak bir ana dilden türediğini savunuyor.",
-    "tip": "'Ana' sözcüğüyle kurulan sıfat tamlaması olduğu için her zaman ayrı yazılır."
+    "tip": "‘Ana dil’ ayrı yazılır; ‘anaokulu’ gibi bazı birleşikler ise bitişiktir."
   },
   {
     "id": "w391",
@@ -4132,7 +4133,7 @@
     "category": "Ayrı Yazılanlar",
     "meaning": "Bir yazının veya konuşmanın okura vermek istediği temel ileti, ana fikir.",
     "example_sentence": "Paragraf sorularını çözerken metnin ana düşüncesini tek bir cümleyle özetlemek işe yarar.",
-    "tip": "'Ana' sözcüğüyle kurulan tamlamalar TDK kurallarına göre ayrı yazılır."
+    "tip": "‘Ana düşünce’ ayrı yazılır; ‘anaokulu’ gibi bazı birleşikler ise bitişiktir."
   },
   {
     "id": "w392",
@@ -4298,7 +4299,7 @@
     "category": "Eğitim & Sanat",
     "meaning": "Herhangi bir söz veya metnin Arapça dilindeki karşılığı.",
     "example_sentence": "Osmanlıca metinlerde geçen bazı kavramların Arapçası da sözlüğün ek bölümünde yer alıyor.",
-    "tip": "Dil adlarına gelen '-ca/-ça' yapım eki sert ünsüz 'p'den sonra değil, 'Arap' + 'ça' kalıbıyla 'ç' ile yazılır."
+    "tip": "‘Arap’ sert ‘p’ ile bittiği için ek ‘ça’ olur, ‘ca’ değil: Arap-ça-sı."
   },
   {
     "id": "w411",
@@ -4407,7 +4408,7 @@
     ],
     "category": "Birleşik Sözcükler",
     "meaning": "Bir çözeltinin asitlik derecesini ölçmeye yarayan alet, asidimetre.",
-    "example_sentence": "Laboratuvarda sıvının yoğunluğunu belirlemek için asitölçer kullandılar.",
+    "example_sentence": "Laboratuvarda çözeltinin asitlik derecesini belirlemek için asitölçer kullandılar.",
     "tip": "İkinci sözcüğü '-er' sıfat-fiil ekiyle kalıplaşmış ölçüm aleti adları bitişik yazılır."
   },
   {
@@ -4428,8 +4429,8 @@
       "Astikmat"
     ],
     "category": "Sağlık & Bilim",
-    "meaning": "Göz merceğindeki kavis bozukluğu nedeniyle görüntüyü bulanık görme kusuru veya bu kusura sahip göz.",
-    "example_sentence": "Gece araba kullanırken ışıkların dağıldığını fark edince gözünde astigmat olduğunu öğrendi.",
+    "meaning": "Astigmatizma kusuru olan, net görmeyen (göz).",
+    "example_sentence": "Gece araba kullanırken ışıkların dağıldığını fark edince muayenede gözünün astigmat olduğunu öğrendi.",
     "tip": "Fransızca 'astigmate' sözcüğünden gelir; 'k' değil 'g' harfiyle yazılır: as-tig-mat."
   },
   {
@@ -4674,7 +4675,7 @@
     "category": "Eğitim & Sanat",
     "meaning": "Mimarlık ve teknik çizimde üzerinden kopya çıkarmak için kullanılan yarı saydam kâğıt.",
     "example_sentence": "Mimar, projenin son kat planını ince uçlu kalemle aydınger üzerine temize çekti.",
-    "tip": "Alman özel adı 'Eidinger'den Türkçeye 'aydınger' olarak yerleşmiştir; tüm ünlüleri kalındır."
+    "tip": "Ünlüleri ‘a’, ‘ı’ ve ‘e’dir: ay-dın-ger."
   },
   {
     "id": "w458",
@@ -4883,7 +4884,7 @@
     ],
     "category": "Ayrı Yazılanlar",
     "meaning": "Başta hissedilen ağrı; mecaz olarak insanı yoran, uğraştıran sorun.",
-    "example_sentence": "Bitmek bilmeyen evrak işleri şirket için tam bir baş ağrısı haline geldi.",
+    "example_sentence": "Bitmek bilmeyen evrak işleri şirket için tam bir baş ağrısı hâline geldi.",
     "tip": "Her 'baş' ile başlayan söz bitişik değildir; ikinci sözcük anlamını koruduğu için 'baş ağrısı' ayrı yazılır."
   },
   {
@@ -4943,14 +4944,14 @@
   },
   {
     "id": "w493",
-    "correct": "Başıkabak",
+    "correct": "Başı kabak",
     "wrong_variants": [
-      "Başı kabak"
+      "Başıkabak"
     ],
     "category": "Birleşik Sözcükler",
     "meaning": "Başı açık, şapkasız ve örtüsüz gezen; mecaz olarak pervasız.",
-    "example_sentence": "Dondurucu soğukta başıkabak dışarı çıkınca ertesi gün hemen üşüttü.",
-    "tip": "Kalıplaşarak mecazi ve nitelik bildirici bir sıfat haline geldiği için bitişik yazılır."
+    "example_sentence": "Dondurucu soğukta başı kabak dışarı çıkınca ertesi gün hemen üşüttü.",
+    "tip": "Bu söz TDK sözlüğünde ayrı yazılır: başı kabak."
   },
   {
     "id": "w494",
@@ -4965,14 +4966,14 @@
   },
   {
     "id": "w495",
-    "correct": "Baş kaldırma",
+    "correct": "Başkaldırma",
     "wrong_variants": [
-      "Başkaldırma"
+      "Baş kaldırma"
     ],
     "category": "Ayrı Yazılanlar",
     "meaning": "Haksızlığa, otoriteye veya düzene karşı gelme eylemi.",
-    "example_sentence": "Tarih boyunca adaletsizliğe baş kaldırma hareketleri toplumsal değişimleri tetiklemiştir.",
-    "tip": "'Başkaldırı' bitişik yazılırken, 'baş kaldırmak' deyiminden gelen 'baş kaldırma' eylem adı ayrı yazılır."
+    "example_sentence": "Tarih boyunca adaletsizliğe başkaldırma hareketleri toplumsal değişimleri tetiklemiştir.",
+    "tip": "‘Başkaldırı’, ‘başkaldırma’ ve ‘başkaldırmak’ bitişik yazılır."
   },
   {
     "id": "w496",
@@ -5093,7 +5094,7 @@
     "category": "Birleşik Sözcükler",
     "meaning": "Olasılıkla, olabilir ki, kim bilir.",
     "example_sentence": "Hava biraz daha açarsa belki akşam sahilde yürüyüşe çıkarız.",
-    "tip": "'Ki' bağlacı normalde ayrı yazılır ancak 'sanki, oysaki, mademki, belki, halbuki, çünkü, meğerki' kalıplaştığı için bitişiktir (SOMBaHÇeM)."
+    "tip": "'Ki' bağlacı normalde ayrı yazılır ancak 'sanki, oysaki, mademki, belki, hâlbuki, çünkü, meğerki' kalıplaştığı için bitişiktir (SOMBaHÇeM)."
   },
   {
     "id": "w511",
@@ -5535,7 +5536,7 @@
     "category": "Ayrı Yazılanlar",
     "meaning": "'Bu' işaret zamirine veya sıfatına 'dahi, üstelik' anlamı katan bağlaçlı kullanım.",
     "example_sentence": "Önceki öneri gibi bu da kurul üyelerinden tam destek aldı.",
-    "tip": "Cümleden çıkarıldığında anlam bozulmayan 'da/de' bağlaçtır ve daima ayrı yazılır ('Buda' din kurucusu özel addır)."
+    "tip": "‘Da/de’ bağlacı ayrı yazılır; ‘Buda’ ise din kurucusunun özel adıdır."
   },
   {
     "id": "w558",
@@ -5733,7 +5734,7 @@
     "category": "Ayrı Yazılanlar",
     "meaning": "Avrupa ve Asya'da yaşayan, çok küçük, zeytin yeşili tüylü ötücü bir kuş türü.",
     "example_sentence": "Orman yürüyüşünde çam dallarının arasında hızla zıplayan bir çalı kuşu gördük.",
-    "tip": "Hayvan tür adlarında ikinci sözcük anlamını koruduğu için ayrı yazılır (Reşat Nuri'nin roman adı 'Çalıkuşu' özel ad olarak bitişiktir)."
+    "tip": "Bu kuş adında ikinci sözcük anlamını koruduğu için ayrı yazılır (Reşat Nuri’nin romanı ‘Çalıkuşu’ özel ad olarak bitişiktir)."
   },
   {
     "id": "w581",
@@ -5788,7 +5789,7 @@
     "category": "Birleşik Sözcükler",
     "meaning": "Elazığ yöresine özgü, oyuncuların ellerinde yanan mumlarla oynadığı geleneksel halk oyunu.",
     "example_sentence": "Düğün salonunun ışıkları kısılınca ekip ellerinde mumlarla çaydaçıra oynamaya başladı.",
-    "tip": "Geleneksel oyun ve halk oyunu adları kalıplaştığı için bitişik yazılır (çaydaçıra)."
+    "tip": "‘Çaydaçıra’ bu oyun adında bitişik yazılır."
   },
   {
     "id": "w587",
@@ -5953,7 +5954,7 @@
     "category": "Ayrı Yazılanlar",
     "meaning": "Poğaça ve böreklerin üzerine serpilen, siyah renkli ve hoş kokulu şifalı tohum.",
     "example_sentence": "Fırından yeni çıkmış, üzeri bol çörek otu serpilmiş açmaların kokusu bütün sokağı sardı.",
-    "tip": "İkinci sözcük (ot) anlamını koruduğu için bitki adları ayrı yazılır (dereotu ve semizotu hariç)."
+    "tip": "‘Dereotu’ ve ‘semizotu’ bitişik yazılır; ‘çörek otu’ ayrı yazılır."
   },
   {
     "id": "w606",
@@ -6111,14 +6112,14 @@
   },
   {
     "id": "w623",
-    "correct": "Delibozuk",
+    "correct": "Deli bozuk",
     "wrong_variants": [
-      "Deli bozuk"
+      "Delibozuk"
     ],
     "category": "Birleşik Sözcükler",
     "meaning": "Davranışları ölçüsüz, dengesiz ve kavgacı olan kimse.",
-    "example_sentence": "Mahallenin o delibozuk genci yaş aldıkça oldukça sakinleşti.",
-    "tip": "İki sıfatın kalıplaşarak tek bir kişilik özelliği bildirmesiyle oluştuğu için bitişik yazılır."
+    "example_sentence": "Mahallenin o deli bozuk genci yaş aldıkça oldukça sakinleşti.",
+    "tip": "TDK sözlüğünde ayrı yazılır: deli bozuk."
   },
   {
     "id": "w624",
@@ -6211,14 +6212,14 @@
   },
   {
     "id": "w632",
-    "correct": "Deniz aslanı",
+    "correct": "Denizaslanı",
     "wrong_variants": [
-      "Denizaslanı"
+      "Deniz aslanı"
     ],
     "category": "Ayrı Yazılanlar",
-    "meaning": "Fokgillerden, kulak kepçesi bulunan ve yüzgeçleriyle karada da yürüyebilen deniz memelisi.",
-    "example_sentence": "Belgeselde kıyı kayalıklarında güneşlenen onlarca deniz aslanı gösterildi.",
-    "tip": "İkinci sözcüğü hayvan türü bildiren veya anlamını koruyan ad tamlamaları TDK'ye göre ayrı yazılır."
+    "meaning": "Kulaklı fokgillerden, kulak kepçesi bulunan ve yüzgeçleriyle karada da yürüyebilen deniz memelisi.",
+    "example_sentence": "Belgeselde kıyı kayalıklarında güneşlenen onlarca denizaslanı gösterildi.",
+    "tip": "Bu hayvan adı TDK sözlüğünde bitişik yazılır: denizaslanı."
   },
   {
     "id": "w633",
@@ -6306,7 +6307,7 @@
     "category": "Birleşik Sözcükler",
     "meaning": "Maydanozgillerden, ince yapraklı ve hoş kokulu, yemeklerde kullanılan otsu bitki.",
     "example_sentence": "Zeytinyağlı enginarın üzerine taze doğranmış dereotu serpiştirdi.",
-    "tip": "Ot adları genelde ayrı yazılsa da 'dereotu' ve 'çörekotu' gelenekleşmiş istisna olarak bitişik yazılır."
+    "tip": "‘Dereotu’ ve ‘semizotu’ gelenekleşmiş bitişik yazımlardır; ‘çörek otu’ ayrı yazılır."
   },
   {
     "id": "w642",
@@ -6396,7 +6397,7 @@
     "category": "Ayrı Yazılanlar",
     "meaning": "Birden çok devleti ilgilendiren, devletler arasındaki ilişkilere dair.",
     "example_sentence": "Devletler arası ticaret anlaşması iki ülkenin bakanlarınca imzalandı.",
-    "tip": "'Uluslararası' istisnası dışında 'arası' sözüyle kurulan tamlamalar (devletler arası, şehirler arası) ayrı yazılır."
+    "tip": "‘Devletler arası’ ve ‘şehirler arası’ ayrı yazılır; ‘uluslararası’ ve ‘milletlerarası’ bitişiktir."
   },
   {
     "id": "w650",
@@ -6422,14 +6423,14 @@
   },
   {
     "id": "w652",
-    "correct": "Dışavurum",
+    "correct": "Dışa vurum",
     "wrong_variants": [
-      "Dışa vurum"
+      "Dışavurum"
     ],
     "category": "Birleşik Sözcükler",
     "meaning": "İç dünyadaki duygu, düşünce veya ruhsal durumların davranış ya da sanat yoluyla ortaya konması.",
-    "example_sentence": "Resim yapmak, çocukların sözle anlatamadıkları duyguların en doğal dışavurumudur.",
-    "tip": "Kalıplaşmış bir psikoloji ve sanat terimi olarak TDK Güncel Türkçe Sözlük'te bitişik yazılır."
+    "example_sentence": "Resim yapmak, çocukların sözle anlatamadıkları duyguların en doğal dışa vurumudur.",
+    "tip": "TDK sözlüğünde ayrı yazılır: dışa vurum."
   },
   {
     "id": "w653",
@@ -6651,7 +6652,7 @@
       "Dönmedolap"
     ],
     "category": "Ayrı Yazılanlar",
-    "meaning": "Lunaparklarda dikey eksende dönen, çevresinde yolcu kabinleri bulunan büyük eğlence aracı.",
+    "meaning": "Düşey düzlemde dönen, çevresinde yolcu kabinleri bulunan büyük eğlence aracı.",
     "example_sentence": "Dönme dolabın en tepesine çıktığımızda bütün sahil şeridi ayaklarımızın altındaydı.",
     "tip": "İki sözcükten oluşan bu ad tamlaması TDK Yazım Kılavuzu'nda ayrı yazılır."
   },
@@ -7035,7 +7036,7 @@
     "category": "Duygu & Kişilik",
     "meaning": "Aklını kaçırmak, çıldırmak, sinirden kendini kaybetmek.",
     "example_sentence": "Saatlerce trafikte kımıldamadan bekleyince neredeyse fıttıracaktım.",
-    "tip": "İçinde 'r' harfi yoktur; çift 't' ile yazılır: fıt-tır-mak."
+    "tip": "İlk hecede ‘r’ yoktur: fıt-tır-mak."
   },
   {
     "id": "w712",
@@ -7222,7 +7223,7 @@
     "category": "Günlük Yaşam",
     "meaning": "Ortak özellikleri veya amaçları bulunan kişi ya da nesneler topluluğu, küme.",
     "example_sentence": "Üniversiteden bir grup arkadaşla hafta sonu Kapadokya'ya gezi düzenledik.",
-    "tip": "Topluluk anlamındaki 'grup'ta 'u' yoktur; 'gurup' ise güneşin batması anlamına gelen bambaşka bir sözcüktür."
+    "tip": "‘Grup’ta ‘g’ ile ‘r’ arasında ‘u’ yoktur; ‘gurup’ ise güneşin batması anlamına gelen ayrı bir sözcüktür."
   },
   {
     "id": "w732",
@@ -7375,7 +7376,7 @@
       "Halk oyu"
     ],
     "category": "Birleşik Sözcükler",
-    "meaning": "Önemli siyasi veya toplumsal konularda halkın doğrudan oyuna başvurma, referandum oyu; kamuoyu.",
+    "meaning": "Halkın bir konuda bildirdiği oy; bir konunun halk oylamasına sunulması.",
     "example_sentence": "Anayasa değişikliği yürürlüğe girmeden önce halkoyuna sunuldu.",
     "tip": "Kalıplaşmış hukuk ve siyaset terimi olan 'halkoyu' (tıpkı 'güvenoyu' gibi) TDK'ye göre bitişik yazılır."
   },
@@ -7723,7 +7724,7 @@
     "category": "Günlük Yaşam",
     "meaning": "Bakımından, yönünden, esas alınarak, başlangıç kabul edilerek.",
     "example_sentence": "Yeni tarife gelecek pazartesi itibarıyla yürürlüğe girecek.",
-    "tip": "Kökü 'itibar' kalın ünlülüdür; büyük ünlü uyumu gereği '-iyle' değil '-ıyla' eki gelir: itibarıyla."
+    "tip": "‘İtibar’ın son ünlüsü kalın olduğu için ek ‘-ıyla’ olur, ‘-iyle’ olmaz: itibarıyla."
   },
   {
     "id": "w781",
@@ -7778,7 +7779,7 @@
     "category": "Hukuk & Resmi",
     "meaning": "Taşınmaz malların sınırlarını, yüz ölçümlerini ve değerlerini belirleyip haritaya bağlama işlemi.",
     "example_sentence": "Arsanın sınır anlaşmazlığı kadastro ekiplerinin ölçümüyle çözüldü.",
-    "tip": "İtalyanca 'catastro' sözcüğünden gelir; ikinci hece 'a', son harf 'o'dur: ka-dast-ro."
+    "tip": "Fransızca ‘cadastre’ sözcüğünden gelir; ‘o’ ile biter: ka-das-tro."
   },
   {
     "id": "w787",
@@ -7810,7 +7811,7 @@
     ],
     "category": "Birleşik Sözcükler",
     "meaning": "Kötülükten arınmış, temiz ve saf gönül.",
-    "example_sentence": "İnsanlara her zaman önyargısız yaklaşan, kalbiselim sahibi bir büyüğümüzdü.",
+    "example_sentence": "İnsanlara her zaman ön yargısız yaklaşan, kalbiselim sahibi bir büyüğümüzdü.",
     "tip": "Arapça ve Farsça kurallara göre oluşturulmuş kalıplaşmış tamlamalar Türkçede bitişik yazılır: kalbiselim, hüsnükabul."
   },
   {
@@ -8023,7 +8024,7 @@
     "category": "Ayrı Yazılanlar",
     "meaning": "Motorlu taşıtların ve yayaların ulaşımda kullandığı kara üzerindeki yol ağı.",
     "example_sentence": "Bayram tatilinde kara yolu trafiği her zamankinden daha yoğundu.",
-    "tip": "Yol ve ulaşımla ilgili birleşik sözcükler ayrı yazılır: kara yolu, hava yolu, deniz yolu, demir yolu."
+    "tip": "‘Kara yolu’, ‘hava yolu’, ‘deniz yolu’, ‘demir yolu’ ayrı yazılır; ‘otoyol’ ise bitişiktir."
   },
   {
     "id": "w814",
@@ -8357,7 +8358,7 @@
     "category": "Birleşik Sözcükler",
     "meaning": "İsteğe bağlı, keyfi olarak, zorunluluk bulunmaksızın.",
     "example_sentence": "Aracın kaportasındaki küçük çizikler yüzünden keyfekeder boya yaptırmamış.",
-    "tip": "Kalıplaşmış zarf görevindeki birleşik sözcükler bitişik yazılır: keyfekeder."
+    "tip": "‘Keyfekeder’ kalıplaşmış bir zarf olarak bitişik yazılır."
   },
   {
     "id": "w845",
@@ -8394,27 +8395,27 @@
   },
   {
     "id": "w848",
-    "correct": "Kırk yılda bir",
+    "correct": "Kırkyılda bir",
     "wrong_variants": [
-      "Kırkyılda bir",
+      "Kırk yılda bir",
       "Kırkyıldabir"
     ],
     "category": "Ayrı Yazılanlar",
     "meaning": "Çok seyrek olarak, nadiren, pek uzun aralıklarla.",
-    "example_sentence": "Kırk yılda bir dışarıda yemek yiyoruz, bari tadını çıkaralım.",
-    "tip": "Sayı adıyla kurulan deyim ve zaman öbekleri ayrı yazılır: kırk yılda bir."
+    "example_sentence": "Kırkyılda bir dışarıda yemek yiyoruz, bari tadını çıkaralım.",
+    "tip": "TDK sözlüğünde ‘kırkyılda’ bitişik, ‘bir’ ayrı yazılır: kırkyılda bir."
   },
   {
     "id": "w849",
-    "correct": "Kırk yılın başı",
+    "correct": "Kırkyılın başı",
     "wrong_variants": [
-      "Kırkyılın başı",
+      "Kırk yılın başı",
       "Kırkyılınbaşı"
     ],
     "category": "Ayrı Yazılanlar",
     "meaning": "Çok seyrek rastlanan bir fırsatla, pek nadir olarak.",
-    "example_sentence": "Kırk yılın başı bütün aile bir araya gelmişken bol bol fotoğraf çektik.",
-    "tip": "Sayı adıyla kurulan deyim ve tamlama yapıları ayrı yazılır: kırk yılın başı."
+    "example_sentence": "Kırkyılın başı bütün aile bir araya gelmişken bol bol fotoğraf çektik.",
+    "tip": "TDK sözlüğünde ‘kırkyılın’ bitişik, ‘başı’ ayrı yazılır: kırkyılın başı."
   },
   {
     "id": "w850",
@@ -8468,7 +8469,7 @@
     ],
     "category": "Birleşik Sözcükler",
     "meaning": "Kenarı bir kilometre olan karenin alanına eşit yüz ölçümü birimi (km²).",
-    "example_sentence": "Milli park yaklaşık iki yüz kilometrekarelik bir orman alanını kaplıyor.",
+    "example_sentence": "Millî park yaklaşık iki yüz kilometrekarelik bir orman alanını kaplıyor.",
     "tip": "Ölçü birimlerinin 'kare' ve 'küp' ile oluşturduğu birleşik adlar TDK'ye göre bitişik yazılır: kilometrekare, metrekare."
   },
   {
@@ -8512,7 +8513,7 @@
     ],
     "category": "Yabancı Kökenli",
     "meaning": "Özellikle sporda takımların veya sporcuların başarı sırasına göre sınıflandırılması, sıralama.",
-    "example_sentence": "Milli tenisçimiz bu galibiyetle dünya klasmanında ilk elliye yükseldi.",
+    "example_sentence": "Millî tenisçimiz bu galibiyetle dünya klasmanında ilk elliye yükseldi.",
     "tip": "Fransızca 'classement' sözcüğünden gelir; başındaki 'k' ve 'l' harfleri arasına 'ı' konmaz."
   },
   {
@@ -8557,7 +8558,7 @@
     "category": "Günlük Yaşam",
     "meaning": "Oturularak kullanılan, sifonlu modern tuvalet taşı.",
     "example_sentence": "Banyo tadilatında eski klozet sökülüp yerine duvara asılı yeni bir model takıldı.",
-    "tip": "İngilizce 'closet' sözcüğünden gelir; başındaki 'k' ve 'l' arasına 'ı' harfi konulmaz."
+    "tip": "Fransızca ‘closette’ sözcüğünden gelir; başındaki ‘k’ ve ‘l’ arasına ‘ı’ konmaz."
   },
   {
     "id": "w864",
@@ -9072,7 +9073,7 @@
     "category": "Birleşik Sözcükler",
     "meaning": "Öyleyse, şu hâlde, -diğine göre.",
     "example_sentence": "Mademki erken çıkacaksın, o hâlde alışverişi de aradan çıkaralım.",
-    "tip": "'SOMBAHÇEM' (Sanki, Oysaki, Mademki, Belki, Hâlbuki, Çünkü, Eğerki, Meğerki) kalıbında olduğu için 'ki' bitişik yazılır."
+    "tip": "‘Sanki, Oysaki, Mademki, Belki, Hâlbuki, Çünkü, Meğerki’ sözcüklerinde ‘ki’ bitişik yazılır; ‘eğer ki’ ise ayrı yazılır."
   },
   {
     "id": "w918",
@@ -9590,7 +9591,7 @@
     "category": "Ayrı Yazılanlar",
     "meaning": "Bir kimse veya şeyle ilgili yeterli bilgi edinmeden önceden verilmiş olumlu ya da olumsuz yargı.",
     "example_sentence": "İnsanları tanımadan ön yargı ile değerlendirmek doğru değildir.",
-    "tip": "'Ön' sözcüğü başa geldiğinde genellikle ayrı yazılır: ön yargı, ön söz, ön sezi."
+    "tip": "‘Ön yargı’ ve ‘ön söz’ ayrı yazılır; ‘önsezi’ ve ‘önayak’ gibi bazı sözcükler ise bitişiktir."
   },
   {
     "id": "w976",
@@ -9821,7 +9822,7 @@
     "category": "Günlük Yaşam",
     "meaning": "Palto, şapka ve şemsiye gibi eşyaların asıldığı askılık.",
     "example_sentence": "Eve girer girmez ıslak paltosunu çıkarıp portmantoya astı.",
-    "tip": "Fransızca 'porte-manteau' sözcüğünden gelir; üçüncü hece 'mon' değil 'man'dır."
+    "tip": "İkinci hece ‘man’dır, ‘mon’ değil: port-man-to."
   },
   {
     "id": "w999",
@@ -9953,7 +9954,7 @@
     "category": "Ekonomi & İş",
     "meaning": "Röportaj yapan gazeteci veya yazar.",
     "example_sentence": "Deneyimli röportör, ünlü yönetmenle iki saat süren kapsamlı bir söyleşi yaptı.",
-    "tip": "Fransızca 'reporteur' sözcüğünden gelir; ilk iki sesli harf de 'ö'dür: rö-por-tör (ikinci hece 'o')."
+    "tip": "İlk ve son ünlü ‘ö’, ortadaki ünlü ‘o’dur: rö-por-tör."
   },
   {
     "id": "w1014",
@@ -11065,7 +11066,7 @@
     ],
     "category": "Ayrı Yazılanlar",
     "meaning": "Pehlivanların vücutlarını zeytinyağıyla yağlayarak çayırda yaptıkları geleneksel Türk güreşi.",
-    "example_sentence": "Her yaz Edirne Kırkpınar'da düzenlenen tarihi yağlı güreş müsabakaları binlerce izleyiciyi bir araya getirir.",
+    "example_sentence": "Her yaz Edirne Kırkpınar'da düzenlenen tarihî yağlı güreş müsabakaları binlerce izleyiciyi bir araya getirir.",
     "tip": "Güreşin yapılış biçimini belirten sıfat tamlamasında iki sözcük de gerçek anlamını koruduğu için ayrı yazılır (serbest güreş, yağlı güreş)."
   },
   {
@@ -11121,7 +11122,7 @@
     "category": "Ayrı Yazılanlar",
     "meaning": "Bir kimsenin doğduğu günün her yıl kutlanan yıl dönümü, doğum günü.",
     "example_sentence": "En yakın arkadaşımın yaş günü için çikolatalı bir pasta pişirip mumlarla süsledik.",
-    "tip": "'Gün' sözcüğü gerçek zaman anlamını koruduğu için belirtisiz ad tamlaması ayrı yazılır (anneler günü, doğum günü, yaş günü)."
+    "tip": "‘Gün’ sözcüğü gerçek zaman anlamını koruduğu için ayrı yazılır (doğum günü, yaş günü); ‘Anneler Günü’ özel gün adı olarak büyük harfle başlar."
   },
   {
     "id": "w1137",
@@ -11131,7 +11132,7 @@
     ],
     "category": "Birleşik Sözcükler",
     "meaning": "Gazete, dergi veya edebiyat dünyasında yazarlık ve çizerlikle uğraşan kimse.",
-    "example_sentence": "Beyoğlu'ndaki o tarihi kahvehane yıllarca pek çok ünlü yazarçizer için buluşma noktası olmuştu.",
+    "example_sentence": "Beyoğlu'ndaki o tarihî kahvehane yıllarca pek çok ünlü yazarçizer için buluşma noktası olmuştu.",
     "tip": "Her iki ögesi geniş zaman eki ('-ar/-er') almış kalıplaşmış birleşik isimler bitişik yazılır (okuryazar, uyurgezer, yazarçizer)."
   },
   {
@@ -11275,7 +11276,7 @@
     "category": "Birleşik Sözcükler",
     "meaning": "Silahlı kuvvetlerde rütbesi üsteğmen ile binbaşı arasında bulunan subay.",
     "example_sentence": "Tören alanında bölüğün en önünde yürüyen yüzbaşı protokol tribününü selamladı.",
-    "tip": "'Baş' ve 'başı' sözcüğüyle kurulan rütbe, meslek ve yönetici ünvanları bitişik yazılır (onbaşı, binbaşı, aşçıbaşı, yüzbaşı)."
+    "tip": "'Baş' ve 'başı' sözcüğüyle kurulan rütbe, meslek ve yönetici unvanları bitişik yazılır (onbaşı, binbaşı, aşçıbaşı, yüzbaşı)."
   },
   {
     "id": "w1157",
@@ -11386,7 +11387,7 @@
     "category": "Günlük Yaşam",
     "meaning": "Bir sağa bir sola keskin açılarla yön değiştirerek ilerleyen kırık çizgi; tutarsız davranış.",
     "example_sentence": "Dik yokuşu bisikletle doğrudan çıkmakta zorlanınca yol boyunca zikzak çizerek ilerledi.",
-    "tip": "Fransızca 'zigzag' sözcüğü Türkçeye geçerken sert ünsüz 'z' ve hece sonu etkisiyle iki hecede de 'k' ile yerleşmiştir: zik-zak."
+    "tip": "Fransızca ‘zigzag’ sözcüğü Türkçede iki hecede de ‘k’ ile yazılır: zik-zak."
   },
   {
     "id": "w1172",
