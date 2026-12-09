@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/palette.dart';
 import '../../core/theme/type.dart';
+import '../../core/utils/turkish.dart';
 import '../../data/models/practice.dart';
 import '../../data/models/spelling_rule_model.dart';
 import '../../data/repositories/practice_builder.dart';
@@ -13,7 +14,7 @@ import '../learn/rule_page.dart';
 import '../practice/practice_page.dart';
 import 'word_detail_bottom_sheet.dart';
 
-/// "Sözlük": search every word, or read the rules.
+/// "Sözlük": search every word, read the rules, or see your own lists.
 class DictionaryPage extends StatefulWidget {
   const DictionaryPage({super.key});
 
@@ -22,7 +23,7 @@ class DictionaryPage extends StatefulWidget {
 }
 
 class _DictionaryPageState extends State<DictionaryPage> {
-  int _tab = 0; // 0 words, 1 rules, 2 saved
+  int _tab = 0; // 0 words, 1 rules, 2 my lists
   final _search = TextEditingController();
   late final Future<List<SpellingRuleModel>> _rules =
       context.read<SpellingRulesRepository>().getAllRules();
@@ -63,7 +64,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
               segments: const [
                 ButtonSegment(value: 0, label: Text('Kelimeler', maxLines: 1, softWrap: false)),
                 ButtonSegment(value: 1, label: Text('Kurallar', maxLines: 1, softWrap: false)),
-                ButtonSegment(value: 2, label: Text('Kayıtlı', maxLines: 1, softWrap: false)),
+                ButtonSegment(value: 2, label: Text('Listelerim', maxLines: 1, softWrap: false)),
               ],
               selected: {_tab},
               onSelectionChanged: (s) => setState(() => _tab = s.first),
@@ -74,7 +75,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
             child: switch (_tab) {
               0 => _WordsTab(search: _search),
               1 => _RulesTab(rules: _rules),
-              _ => const _SavedTab(),
+              _ => const _MyListsTab(),
             },
           ),
         ],
@@ -179,7 +180,10 @@ class _WordsTab extends StatelessWidget {
 
 class _WordList extends StatelessWidget {
   final List words;
-  const _WordList({required this.words});
+
+  /// wordId -> text shown at the right instead of the misspelling.
+  final Map<String, String>? trailing;
+  const _WordList({required this.words, this.trailing});
 
   @override
   Widget build(BuildContext context) {
@@ -205,15 +209,17 @@ class _WordList extends StatelessWidget {
                 const SizedBox(width: 12),
                 Flexible(
                   child: Text(
-                    w.primaryWrong,
+                    trailing?[w.id] ?? w.primaryWrong,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,
-                    style: t.bodyMedium!.copyWith(
-                      color: p.inkFaint,
-                      decoration: TextDecoration.lineThrough,
-                      decorationColor: p.red.withValues(alpha: 0.7),
-                    ),
+                    style: trailing != null
+                        ? t.bodySmall!.copyWith(color: p.inkMuted)
+                        : t.bodyMedium!.copyWith(
+                            color: p.inkFaint,
+                            decoration: TextDecoration.lineThrough,
+                            decorationColor: p.red.withValues(alpha: 0.7),
+                          ),
                   ),
                 ),
               ],
@@ -225,31 +231,129 @@ class _WordList extends StatelessWidget {
   }
 }
 
-class _SavedTab extends StatelessWidget {
-  const _SavedTab();
+/// Two personal lists: words you saved and words you got wrong.
+class _MyListsTab extends StatefulWidget {
+  const _MyListsTab();
+
+  @override
+  State<_MyListsTab> createState() => _MyListsTabState();
+}
+
+class _MyListsTabState extends State<_MyListsTab> {
+  bool _showMistakes = false;
+
+  Future<void> _practiceMistakes() async {
+    final builder = context.read<PracticeBuilder>();
+    final stats = context.read<StatsViewModel>();
+    await PracticePage.open(
+      context,
+      kind: SessionKind.review,
+      title: 'Hata listem',
+      source: builder.review,
+    );
+    if (mounted) stats.loadStats();
+  }
 
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<DictionaryViewModel>();
+    final counts = context.watch<StatsViewModel>().stats.mistakeCounts;
+    final p = Palette.of(context);
     final t = Theme.of(context).textTheme;
+
     final saved = vm.allWords.where((w) => vm.isFavorite(w.id)).toList();
-    if (saved.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(32, 40, 32, 0),
-        child: Column(
+    final mistakes = vm.allWords.where((w) => counts.containsKey(w.id)).toList()
+      ..sort((a, b) {
+        final c = counts[b.id]!.compareTo(counts[a.id]!);
+        return c != 0 ? c : compareTr(a.correct, b.correct);
+      });
+
+    Widget chip(String label, bool selected, VoidCallback onTap) => ChoiceChip(
+          label: Text(label),
+          selected: selected,
+          labelStyle: t.bodySmall!.copyWith(
+            color: selected ? p.onInk : p.ink,
+            fontWeight: FontWeight.w500,
+          ),
+          onSelected: (_) => onTap(),
+        );
+
+    final Widget body;
+    if (_showMistakes) {
+      if (mistakes.isEmpty) {
+        body = _EmptyList(
+          title: 'Hata listen boş',
+          text: 'Alıştırmalarda yanlış yaptığın kelimeler burada birikir. Doğru yapınca listeden çıkar.',
+        );
+      } else {
+        body = Column(
           children: [
-            Text('Henüz kaydettiğin kelime yok', style: t.titleMedium),
-            const SizedBox(height: 6),
-            Text(
-              'Bir kelimeyi açıp sağ üstteki işaretle buraya ekleyebilirsin.',
-              style: t.bodyMedium,
-              textAlign: TextAlign.center,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: _practiceMistakes,
+                  child: Text('Bu kelimeleri çalış · ${mistakes.length < 12 ? mistakes.length : 12} soru'),
+                ),
+              ),
+            ),
+            Expanded(
+              child: _WordList(
+                words: mistakes,
+                trailing: {for (final w in mistakes) w.id: '${counts[w.id]} kez yanlış'},
+              ),
             ),
           ],
-        ),
+        );
+      }
+    } else if (saved.isEmpty) {
+      body = _EmptyList(
+        title: 'Henüz kaydettiğin kelime yok',
+        text: 'Bir kelimeyi açıp sağ üstteki işaretle buraya ekleyebilirsin.',
       );
+    } else {
+      body = _WordList(words: saved);
     }
-    return _WordList(words: saved);
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+          child: Row(
+            children: [
+              chip('Kaydettiklerim · ${saved.length}', !_showMistakes,
+                  () => setState(() => _showMistakes = false)),
+              const SizedBox(width: 8),
+              chip('Hata listem · ${mistakes.length}', _showMistakes,
+                  () => setState(() => _showMistakes = true)),
+            ],
+          ),
+        ),
+        Expanded(child: body),
+      ],
+    );
+  }
+}
+
+class _EmptyList extends StatelessWidget {
+  final String title;
+  final String text;
+  const _EmptyList({required this.title, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(32, 40, 32, 0),
+      child: Column(
+        children: [
+          Text(title, style: t.titleMedium),
+          const SizedBox(height: 6),
+          Text(text, style: t.bodyMedium, textAlign: TextAlign.center),
+        ],
+      ),
+    );
   }
 }
 
