@@ -39,6 +39,7 @@ dependencies:
   provider: ^6.1.5+1
   shared_preferences: ^2.5.5
   google_fonts: ^8.2.1
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -84,6 +85,7 @@ flutter:
   assets:
     - assets/data/
     - assets/images/
+    - assets/sounds/
     # Literata + Inter, bundled so the app never fetches fonts at runtime
     - google_fonts/
 

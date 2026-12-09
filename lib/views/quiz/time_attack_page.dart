@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../core/sound/sound_service.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/palette.dart';
@@ -118,6 +119,7 @@ class _TimeAttackPageState extends State<TimeAttackPage> {
                               ok
                                   ? HapticFeedback.selectionClick()
                                   : HapticFeedback.mediumImpact();
+                              SoundService.instance.play(ok);
                               vm.answer(i);
                             },
                           ),
@@ -165,7 +167,9 @@ class _FastOption extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(AppTheme.radius),
-        border: Border.all(color: border, width: feedback == null ? 1 : 1.6),
+        border: Border.all(
+            color: border, width: (feedback == null ? 1 : 1.6) * (p.bold ? 1.6 : 1)),
+        boxShadow: p.bold ? [BoxShadow(color: p.ink, offset: const Offset(3, 4))] : null,
       ),
       child: Material(
         type: MaterialType.transparency,

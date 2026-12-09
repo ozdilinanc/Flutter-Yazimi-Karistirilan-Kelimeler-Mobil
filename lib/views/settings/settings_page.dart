@@ -1,11 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/palette.dart';
+import '../../core/sound/sound_service.dart';
 import '../../data/datasources/preferences_data_source.dart';
 import '../../viewmodels/learn_viewmodel.dart';
 import '../../viewmodels/stats_viewmodel.dart';
 import '../../viewmodels/theme_viewmodel.dart';
 import '../components/ui.dart';
+
+class _SoundToggle extends StatefulWidget {
+  const _SoundToggle();
+
+  @override
+  State<_SoundToggle> createState() => _SoundToggleState();
+}
+
+class _SoundToggleState extends State<_SoundToggle> {
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return RowGroup(children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Ses efektleri', style: t.titleMedium),
+                  const SizedBox(height: 2),
+                  Text('Doğru ve yanlış cevapta kısa bir ses', style: t.bodySmall),
+                ],
+              ),
+            ),
+            Switch(
+              value: SoundService.instance.enabled,
+              onChanged: (v) async {
+                await SoundService.instance.setEnabled(v);
+                if (mounted) setState(() {});
+              },
+            ),
+          ],
+        ),
+      ),
+    ]);
+  }
+}
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -25,23 +66,30 @@ class SettingsPage extends StatelessWidget {
         children: [
           const Eyebrow('Görünüm'),
           const SizedBox(height: 10),
-          SegmentedButton<ThemeMode>(
+          SegmentedButton<AppearanceChoice>(
             showSelectedIcon: false,
             style: ButtonStyle(
-              side: WidgetStateProperty.all(BorderSide(color: p.hairline)),
-              backgroundColor: WidgetStateProperty.resolveWith(
-                  (s) => s.contains(WidgetState.selected) ? p.ink : p.surface),
-              foregroundColor: WidgetStateProperty.resolveWith(
-                  (s) => s.contains(WidgetState.selected) ? p.onInk : p.ink),
+              side: WidgetStateProperty.all(
+                  BorderSide(color: p.hairline, width: p.bold ? 2 : 1)),
+              backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected)
+                  ? (p.bold ? p.accent : p.ink)
+                  : p.surface),
+              foregroundColor: WidgetStateProperty.resolveWith((s) =>
+                  s.contains(WidgetState.selected) && !p.bold ? p.onInk : p.ink),
             ),
             segments: const [
-              ButtonSegment(value: ThemeMode.system, label: Text('Sistem')),
-              ButtonSegment(value: ThemeMode.light, label: Text('Açık')),
-              ButtonSegment(value: ThemeMode.dark, label: Text('Koyu')),
+              ButtonSegment(value: AppearanceChoice.system, label: Text('Sistem')),
+              ButtonSegment(value: AppearanceChoice.light, label: Text('Açık')),
+              ButtonSegment(value: AppearanceChoice.dark, label: Text('Koyu')),
+              ButtonSegment(value: AppearanceChoice.sari, label: Text('Sarı')),
             ],
-            selected: {themeVm.themeMode},
-            onSelectionChanged: (s) => themeVm.setMode(s.first),
+            selected: {themeVm.choice},
+            onSelectionChanged: (s) => themeVm.setChoice(s.first),
           ),
+          const SizedBox(height: 32),
+          const Eyebrow('Ses'),
+          const SizedBox(height: 10),
+          const _SoundToggle(),
           const SizedBox(height: 32),
           const Eyebrow('Veriler'),
           const SizedBox(height: 10),

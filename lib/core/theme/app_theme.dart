@@ -10,6 +10,10 @@ class AppTheme {
 
   static ThemeData get lightTheme => _build(Palette.light, Brightness.light);
   static ThemeData get darkTheme => _build(Palette.dark, Brightness.dark);
+  static ThemeData get sariTheme => _build(Palette.sari, Brightness.light);
+
+  /// Border width for outlined surfaces: hairline normally, chunky in Sarı.
+  static double stroke(Palette p) => p.bold ? 2 : 1;
 
   static ThemeData _build(Palette p, Brightness b) {
     final text = AppType.textTheme(p.ink, p.inkMuted);
@@ -50,14 +54,15 @@ class AppTheme {
       dividerTheme: DividerThemeData(color: p.hairline, thickness: 1, space: 1),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: p.ink,
-          foregroundColor: p.onInk,
+          backgroundColor: p.bold ? p.accent : p.ink,
+          foregroundColor: p.bold ? p.ink : p.onInk,
           disabledBackgroundColor: p.sunken,
           disabledForegroundColor: p.inkFaint,
           minimumSize: const Size.fromHeight(54),
           textStyle: text.labelLarge,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(radius),
+            side: p.bold ? BorderSide(color: p.ink, width: 2) : BorderSide.none,
           ),
         ),
       ),
@@ -65,7 +70,7 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: p.ink,
           minimumSize: const Size.fromHeight(54),
-          side: BorderSide(color: p.hairline),
+          side: BorderSide(color: p.hairline, width: stroke(p)),
           textStyle: text.labelLarge,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(radius),
@@ -100,7 +105,7 @@ class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: p.paper,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: p.sunken,
+        indicatorColor: p.bold ? p.accent : p.sunken,
         elevation: 0,
         height: 64,
         labelTextStyle: WidgetStateProperty.resolveWith(
@@ -131,6 +136,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius + 4),
+          side: p.bold ? BorderSide(color: p.ink, width: 2) : BorderSide.none,
         ),
         titleTextStyle: text.titleLarge,
         contentTextStyle: text.bodyMedium,
@@ -145,18 +151,18 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: p.paper,
-        selectedColor: p.ink,
-        side: BorderSide(color: p.hairline),
+        selectedColor: p.bold ? p.accent : p.ink,
+        side: BorderSide(color: p.hairline, width: stroke(p)),
         labelStyle: text.bodySmall!.copyWith(color: p.ink),
-        secondaryLabelStyle: text.bodySmall!.copyWith(color: p.onInk),
+        secondaryLabelStyle: text.bodySmall!.copyWith(color: p.bold ? p.ink : p.onInk),
         showCheckmark: false,
         shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(horizontal: 4),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: p.ink,
-        linearTrackColor: p.hairline,
-        circularTrackColor: p.hairline,
+        linearTrackColor: p.bold ? p.sunken : p.hairline,
+        circularTrackColor: p.bold ? p.sunken : p.hairline,
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(

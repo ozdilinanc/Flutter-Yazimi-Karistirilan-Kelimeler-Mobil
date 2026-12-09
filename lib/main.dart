@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'core/sound/sound_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -58,6 +59,7 @@ void main() async {
   // Settings needed before the first frame
   final themeViewModel = ThemeViewModel(prefsDataSource: prefs);
   await themeViewModel.initialize();
+  await SoundService.instance.initialize();
   final onboardingViewModel = OnboardingViewModel();
   final isFirstLaunch = await onboardingViewModel.checkFirstLaunch();
 
@@ -111,7 +113,7 @@ class YazimiKaristirilanKelimelerApp extends StatelessWidget {
     return MaterialApp(
       title: 'Yazım Ustası',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
+      theme: themeVm.isSari ? AppTheme.sariTheme : AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeVm.themeMode,
       locale: const Locale('tr', 'TR'),

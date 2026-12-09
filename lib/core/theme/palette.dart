@@ -18,6 +18,8 @@ class Palette extends ThemeExtension<Palette> {
   final Color redSoft; // tinted background for wrong
   final Color green; // "correct"
   final Color greenSoft; // tinted background for correct
+  final Color accent; // fill for primary actions in the bold theme
+  final bool bold; // thick outlines and hard shadows (Sarı theme)
 
   const Palette({
     required this.paper,
@@ -32,6 +34,8 @@ class Palette extends ThemeExtension<Palette> {
     required this.redSoft,
     required this.green,
     required this.greenSoft,
+    this.accent = const Color(0xFF000000),
+    this.bold = false,
   });
 
   static const light = Palette(
@@ -64,6 +68,24 @@ class Palette extends ThemeExtension<Palette> {
     greenSoft: Color(0xFF1D3326),
   );
 
+  /// Neo-brutalist yellow: cream paper, black outlines, flat saturated fills.
+  static const sari = Palette(
+    paper: Color(0xFFF2EDE3),
+    surface: Color(0xFFFFFFFF),
+    sunken: Color(0xFFFCEFB8),
+    ink: Color(0xFF151515),
+    inkMuted: Color(0xFF4B4A45),
+    inkFaint: Color(0xFF8C887D),
+    hairline: Color(0xFF151515),
+    onInk: Color(0xFFFFFFFF),
+    red: Color(0xFFE23D28),
+    redSoft: Color(0xFFFFD6CC),
+    green: Color(0xFF14935A),
+    greenSoft: Color(0xFFC9EFD7),
+    accent: Color(0xFFFBDD7A),
+    bold: true,
+  );
+
   static Palette of(BuildContext context) =>
       Theme.of(context).extension<Palette>()!;
 
@@ -87,6 +109,8 @@ class Palette extends ThemeExtension<Palette> {
       redSoft: l(redSoft, other.redSoft),
       green: l(green, other.green),
       greenSoft: l(greenSoft, other.greenSoft),
+      accent: l(accent, other.accent),
+      bold: t < 0.5 ? bold : other.bold,
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../core/sound/sound_service.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/palette.dart';
@@ -226,11 +227,9 @@ class _SessionBody extends StatelessWidget {
 
   void _answer(int i) {
     if (vm.answered) return;
-    if (i == vm.current.correctIndex) {
-      HapticFeedback.selectionClick();
-    } else {
-      HapticFeedback.mediumImpact();
-    }
+    final ok = i == vm.current.correctIndex;
+    ok ? HapticFeedback.selectionClick() : HapticFeedback.mediumImpact();
+    SoundService.instance.play(ok);
     vm.answer(i);
   }
 
@@ -342,8 +341,12 @@ class _OptionCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppTheme.radius),
         border: Border.all(
           color: border,
-          width: state == _OptionState.idle || state == _OptionState.dimmed ? 1 : 1.6,
+          width: (state == _OptionState.idle || state == _OptionState.dimmed ? 1 : 1.6) *
+              (p.bold ? 1.6 : 1),
         ),
+        boxShadow: p.bold && state != _OptionState.dimmed
+            ? [BoxShadow(color: p.ink, offset: const Offset(3, 4))]
+            : null,
       ),
       child: Material(
         type: MaterialType.transparency,

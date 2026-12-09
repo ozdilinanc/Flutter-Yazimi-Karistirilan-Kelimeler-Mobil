@@ -41,17 +41,26 @@ class PaperCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     final radius = BorderRadius.circular(AppTheme.radius);
-    return Material(
+    final card = Material(
       color: color ?? p.surface,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
-        side: BorderSide(color: borderColor ?? p.hairline),
+        side: BorderSide(color: borderColor ?? p.hairline, width: AppTheme.stroke(p)),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(padding: padding, child: child),
       ),
+    );
+    if (!p.bold) return card;
+    // Sarı theme: a hard, un-blurred shadow offset down and to the right.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: [BoxShadow(color: p.ink, offset: const Offset(3, 4))],
+      ),
+      child: card,
     );
   }
 }
@@ -157,8 +166,8 @@ class ThinProgress extends StatelessWidget {
         builder: (_, v, _) => LinearProgressIndicator(
           value: v,
           minHeight: height,
-          backgroundColor: p.hairline,
-          color: color ?? p.ink,
+          backgroundColor: p.bold ? p.sunken : p.hairline,
+          color: color ?? (p.bold ? p.red : p.ink),
         ),
       ),
     );
