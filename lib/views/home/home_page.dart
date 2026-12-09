@@ -1,280 +1,272 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../core/constants/app_colors.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/theme/palette.dart';
+import '../../core/theme/type.dart';
+import '../../data/models/practice.dart';
 import '../../data/models/word_model.dart';
-import '../../viewmodels/dictionary_viewmodel.dart';
+import '../../data/repositories/practice_builder.dart';
+import '../duel/duel_page.dart';
+import '../../data/repositories/word_repository.dart';
+import '../../viewmodels/learn_viewmodel.dart';
 import '../../viewmodels/stats_viewmodel.dart';
-import '../online/online_battle_page.dart';
-import '../quiz/classic_quiz_page.dart';
+import '../components/ui.dart';
+import '../dictionary/word_detail_bottom_sheet.dart';
+import '../learn/lesson_launcher.dart';
+import '../practice/practice_page.dart';
+import '../progress/progress_page.dart';
 import '../quiz/time_attack_page.dart';
-import '../quiz/true_false_quiz_page.dart';
-import '../review/mistakes_review_page.dart';
-import '../widgets/animated_game_card.dart';
-import '../widgets/daily_word_card.dart';
-import '../widgets/streak_bar_widget.dart';
+import '../settings/settings_page.dart';
 
-class HomePage extends StatelessWidget {
+/// "Bugün": where you left off, today's word, and quick practice.
+class HomePage extends StatefulWidget {
   final ValueChanged<int>? onNavigateTab;
-
   const HomePage({super.key, this.onNavigateTab});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  WordModel? _wordOfDay;
+
+  @override
+  void initState() {
+    super.initState();
+    _pickWordOfDay();
+  }
+
+  /// Same word all day, a different one tomorrow.
+  Future<void> _pickWordOfDay() async {
+    final words = await context.read<WordRepository>().getAllWords();
+    final candidates = words.where((w) => w.tip.isNotEmpty && w.meaning.isNotEmpty).toList();
+    if (candidates.isEmpty) return;
+    final now = DateTime.now();
+    final day = DateTime(now.year, now.month, now.day).difference(DateTime(2026)).inDays;
+    final index = (day * 7919).abs() % candidates.length;
+    if (mounted) setState(() => _wordOfDay = candidates[index]);
+  }
+
+  Future<void> _run(SessionKind kind, QuestionSource source, String title) async {
+    await PracticePage.open(context, kind: kind, source: source, title: title);
+    if (!mounted) return;
+    await context.read<StatsViewModel>().loadStats();
+    if (!mounted) return;
+    await context.read<LearnViewModel>().load();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final statsVm = context.watch<StatsViewModel>();
-    final dictVm = context.watch<DictionaryViewModel>();
+    final t = Theme.of(context).textTheme;
+    final stats = context.watch<StatsViewModel>().stats;
+    final learn = context.watch<LearnViewModel>();
+    final builder = context.read<PracticeBuilder>();
+    final mistakes = stats.mistakeCounts.length;
 
-    final stats = statsVm.stats;
-    final totalScore = stats.totalCorrect * 15;
-
-    // Word of the day (first word or random)
-    final dailyWord = dictVm.filteredWords.isNotEmpty
-        ? dictVm.filteredWords.first
-        : const WordModel(
-            id: 'w1',
-            correct: 'Yalnız',
-            wrongVariants: ['Yanlız'],
-            category: 'Günlük Yaşam',
-            meaning: 'Yanında başkaları bulunmayan, tek başına olan.',
-            exampleSentence: 'Akşamları evde yalnız kalıp kitap okumayı severim.',
-            tip: '“Yalın” (tek, sade) kökünden gelir, “l” önce gelir.',
-          );
-
-    return Scaffold(
-      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return SafeArea(
+      bottom: false,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+        children: [
+          // Header
+          Row(
             children: [
-              // 1. Top Greeting Bar
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Merhaba, Asimptot 👋',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w900,
-                          color: isDark
-                              ? AppColors.textPrimaryDark
-                              : AppColors.textPrimaryLight,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Bugün kaç kelime öğreneceksin?',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: isDark
-                              ? AppColors.textSecondaryDark
-                              : AppColors.textSecondaryLight,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  // XP Pill
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: AppColors.amber.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
-                        color: AppColors.amber.withValues(alpha: 0.3),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.bolt_rounded, color: AppColors.amber, size: 20),
-                        const SizedBox(width: 4),
-                        Text(
-                          '$totalScore XP',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.amber,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+              Expanded(child: Text('Bugün', style: t.headlineMedium)),
+              IconButton(
+                tooltip: 'İlerleme',
+                icon: const Icon(Icons.bar_chart_rounded),
+                onPressed: () => Navigator.push(
+                    context, MaterialPageRoute(builder: (_) => const ProgressPage())),
               ),
-              const SizedBox(height: 20),
-
-              // 2. Weekly Streak Bar
-              StreakBarWidget(
-                currentStreak: stats.currentStreakDays,
-                weeklyDays: stats.weeklyActiveDays,
+              IconButton(
+                tooltip: 'Ayarlar',
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: () => Navigator.push(
+                    context, MaterialPageRoute(builder: (_) => const SettingsPage())),
               ),
-              const SizedBox(height: 20),
-
-              // 3. Daily Word Spotlight
-              DailyWordCard(
-                word: dailyWord,
-                onTap: () {
-                  onNavigateTab?.call(1); // switch to dictionary
-                },
-              ),
-              const SizedBox(height: 24),
-
-              // 4. Game Modes Header
-              Text(
-                'Oyun & Test Modları',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: isDark
-                      ? AppColors.textPrimaryDark
-                      : AppColors.textPrimaryLight,
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // Mode 1: İkilem (2 Şık)
-              AnimatedGameCard(
-                title: 'İkilem Testi',
-                subtitle: 'İki seçenekten doğru olanı hızlıca seç',
-                icon: Icons.splitscreen_rounded,
-                gradientColors: const [Color(0xFF3D5CFF), Color(0xFF657EFF)],
-                badgeText: 'Popüler',
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const ClassicQuizPage()),
-                  );
-                },
-              ),
-              const SizedBox(height: 14),
-
-              // Mode 2: Doğru mu? Yanlış mı?
-              AnimatedGameCard(
-                title: 'Doğru mu? Yanlış mı?',
-                subtitle: 'Gösterilen kelimenin imlasına anında karar ver',
-                icon: Icons.flaky_rounded,
-                gradientColors: const [Color(0xFF00D2B4), Color(0xFF00A890)],
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const TrueFalseQuizPage()),
-                  );
-                },
-              ),
-              const SizedBox(height: 14),
-
-              // Mode 3: Zamana Karşı
-              AnimatedGameCard(
-                title: 'Zamana Karşı',
-                subtitle: '60 saniyede kaç kelime çözebilirsin? Kombo yap!',
-                icon: Icons.timer_outlined,
-                gradientColors: const [Color(0xFFFF7A00), Color(0xFFFFB800)],
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const TimeAttackPage()),
-                  );
-                },
-              ),
-              const SizedBox(height: 14),
-
-              // Mode 4: Online 1v1 Kapışma
-              AnimatedGameCard(
-                title: 'Online 1v1 Kapışma',
-                subtitle: 'Canlı rakiple aynı anda yarış, kim daha hızlı?',
-                icon: Icons.sports_esports_rounded,
-                gradientColors: const [Color(0xFF8E59FF), Color(0xFF6D28D9)],
-                badgeText: '.NET Canlı',
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const OnlineBattlePage()),
-                  );
-                },
-              ),
-              const SizedBox(height: 14),
-
-              // Mode 5: Hata Defterim (Review Mistakes)
-              AnimatedGameCard(
-                title: 'Hata Defterim',
-                subtitle: '${stats.mistakeCounts.length} kelime tekrar edilmeyi bekliyor',
-                icon: Icons.auto_stories_rounded,
-                gradientColors: const [Color(0xFFFF5A5F), Color(0xFFE11D48)],
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const MistakesReviewPage()),
-                  );
-                },
-              ),
-              const SizedBox(height: 24),
-
-              // 5. Grammar Rules Quick Banner
-              GestureDetector(
-                onTap: () {
-                  onNavigateTab?.call(1); // open dictionary & rules
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: isDark ? AppColors.surfaceDark : Colors.white,
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: isDark ? AppColors.borderDark : AppColors.borderLight,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: 0.12),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.menu_book_rounded,
-                          color: AppColors.primary,
-                          size: 26,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Yazım Kuralları Rehberi',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: isDark
-                                    ? AppColors.textPrimaryDark
-                                    : AppColors.textPrimaryLight,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              '“de/da”, “ki”, birleşik sözcükler ve TDK tüyoları',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: isDark
-                                    ? AppColors.textSecondaryDark
-                                    : AppColors.textSecondaryLight,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.arrow_forward_ios_rounded, size: 16),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
             ],
           ),
-        ),
+          const SizedBox(height: 16),
+
+          // Where you left off
+          if (learn.loaded) _ContinueCard(learn: learn),
+          const SizedBox(height: 32),
+
+          // Word of the day
+          if (_wordOfDay != null) ...[
+            const Eyebrow('Günün kelimesi'),
+            const SizedBox(height: 10),
+            _WordOfDayCard(word: _wordOfDay!),
+            const SizedBox(height: 32),
+          ],
+
+          // Practice
+          const Eyebrow('Pratik'),
+          const SizedBox(height: 10),
+          RowGroup(children: [
+            RowTile(
+              leading: const _RowIcon(Icons.replay_rounded, 1),
+              title: 'Günlük tekrar',
+              subtitle: '10 soru, öğrendiklerinden karışık',
+              onTap: () => _run(SessionKind.daily, builder.daily, 'Günlük tekrar'),
+            ),
+            RowTile(
+              leading: const _RowIcon(Icons.edit_note_rounded, 3),
+              title: 'Hata listem',
+              subtitle: mistakes == 0
+                  ? 'Yanlış yaptığın kelimeler burada birikir'
+                  : 'Yanlış yaptığın kelimeler',
+              trailing: mistakes == 0 ? null : '$mistakes',
+              onTap: () => _run(SessionKind.review, builder.review, 'Hata listem'),
+            ),
+            RowTile(
+              leading: const _RowIcon(Icons.compare_arrows_rounded, 2),
+              title: 'Hangisi doğru?',
+              subtitle: 'İki yazımdan doğrusunu seç',
+              onTap: () => _run(SessionKind.quickChoice,
+                  () => builder.quick(QuestionKind.choice), 'Hangisi doğru?'),
+            ),
+            RowTile(
+              leading: const _RowIcon(Icons.rule_rounded, 4),
+              title: 'Doğru mu, yanlış mı?',
+              subtitle: 'Tek yazıma karar ver',
+              onTap: () => _run(SessionKind.quickJudge,
+                  () => builder.quick(QuestionKind.judge), 'Doğru mu, yanlış mı?'),
+            ),
+            RowTile(
+              leading: const _RowIcon(Icons.people_alt_outlined, 2),
+              title: 'Arkadaşla yarış',
+              subtitle: 'Aynı 10 soru, kim daha çok bilecek?',
+              onTap: () => Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => const DuelPage())),
+            ),
+            RowTile(
+              leading: const _RowIcon(Icons.timer_outlined, 0),
+              title: '60 saniye',
+              subtitle: 'Süre bitmeden kaç tane bilirsin?',
+              onTap: () async {
+                await Navigator.push(
+                    context, MaterialPageRoute(builder: (_) => const TimeAttackPage()));
+                if (context.mounted) context.read<StatsViewModel>().loadStats();
+              },
+            ),
+          ]),
+        ],
       ),
+    );
+  }
+}
+
+class _ContinueCard extends StatelessWidget {
+  final LearnViewModel learn;
+  const _ContinueCard({required this.learn});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final next = learn.nextLesson;
+    if (next == null) {
+      return PaperCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Eyebrow('Öğrenme yolu'),
+            const SizedBox(height: 8),
+            Text('Yolun sonuna geldin', style: t.titleLarge),
+            const SizedBox(height: 4),
+            Text('Bütün dersleri bitirdin. Günlük tekrarla tazede tut.', style: t.bodyMedium),
+          ],
+        ),
+      );
+    }
+    final unit = learn.unitOf(next)!;
+    final done = learn.doneInUnit(unit);
+    final started = learn.doneCount > 0;
+    return PaperCard(
+      color: Palette.of(context).bold ? Palette.of(context).tint(0) : null,
+      onTap: () => startLesson(context, next),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Eyebrow(started ? 'Kaldığın yer' : 'Buradan başla'),
+          const SizedBox(height: 10),
+          Text(unit.title, style: t.titleLarge),
+          const SizedBox(height: 4),
+          Text('Bölüm ${unit.number} · ${lessonName(next, unit)}', style: t.bodyMedium),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(child: ThinProgress(value: done / unit.lessons.length)),
+              const SizedBox(width: 12),
+              Text('$done/${unit.lessons.length}', style: t.bodySmall),
+            ],
+          ),
+          const SizedBox(height: 18),
+          FilledButton(
+            onPressed: () => startLesson(context, next),
+            child: Text(started ? 'Devam et' : 'İlk derse başla'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WordOfDayCard extends StatelessWidget {
+  final WordModel word;
+  const _WordOfDayCard({required this.word});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    return PaperCard(
+      color: p.bold ? p.tint(1) : null,
+      onTap: () => WordDetailBottomSheet.show(context, word),
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(word.correct, style: AppType.serif(size: 36, color: p.ink)),
+          const SizedBox(height: 4),
+          Text(
+            word.primaryWrong,
+            style: AppType.serif(
+              size: 18,
+              color: p.inkFaint,
+              decoration: TextDecoration.lineThrough,
+              decorationColor: p.red,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(word.meaning, style: t.bodyMedium),
+          const SizedBox(height: 14),
+          Divider(color: p.hairline),
+          const SizedBox(height: 14),
+          Text(word.tip, style: t.bodyMedium!.copyWith(color: p.ink)),
+        ],
+      ),
+    );
+  }
+}
+
+class _RowIcon extends StatelessWidget {
+  final IconData icon;
+  final int tint;
+  const _RowIcon(this.icon, this.tint);
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Container(
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(
+        color: p.tint(tint),
+        borderRadius: BorderRadius.circular(AppTheme.radius - 4),
+        border: p.bold ? Border.all(color: p.ink, width: 1.6) : null,
+      ),
+      child: Icon(icon, size: 20, color: p.ink),
     );
   }
 }

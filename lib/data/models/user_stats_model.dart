@@ -13,7 +13,8 @@ class UserStatsModel {
   final int currentStreakDays;
   final int bestStreakDays;
   final String? lastActiveDate; // YYYY-MM-DD
-  final List<bool> weeklyActiveDays; // 7 days (Pzt, Sal, Çar, Per, Cum, Cmt, Paz)
+  final List<bool> weeklyActiveDays; // legacy, unused by the UI
+  final List<String> activeDates; // YYYY-MM-DD, most recent last (≤ 90)
 
   const UserStatsModel({
     this.totalSolved = 0,
@@ -29,7 +30,23 @@ class UserStatsModel {
     this.bestStreakDays = 0,
     this.lastActiveDate,
     this.weeklyActiveDays = const [false, false, false, false, false, false, false],
+    this.activeDates = const [],
   });
+
+  static String dayKey(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// The streak as it stands today: it only counts if you practised today
+  /// or yesterday.
+  int get effectiveStreak {
+    if (lastActiveDate == null) return 0;
+    final now = DateTime.now();
+    final today = dayKey(now);
+    final yesterday = dayKey(now.subtract(const Duration(days: 1)));
+    return (lastActiveDate == today || lastActiveDate == yesterday) ? currentStreakDays : 0;
+  }
+
+  bool wasActiveOn(DateTime d) => activeDates.contains(dayKey(d));
 
   double get overallAccuracy =>
       totalSolved > 0 ? (totalCorrect / totalSolved) * 100 : 0.0;
@@ -48,6 +65,7 @@ class UserStatsModel {
     int? bestStreakDays,
     String? lastActiveDate,
     List<bool>? weeklyActiveDays,
+    List<String>? activeDates,
   }) {
     return UserStatsModel(
       totalSolved: totalSolved ?? this.totalSolved,
@@ -63,6 +81,7 @@ class UserStatsModel {
       bestStreakDays: bestStreakDays ?? this.bestStreakDays,
       lastActiveDate: lastActiveDate ?? this.lastActiveDate,
       weeklyActiveDays: weeklyActiveDays ?? this.weeklyActiveDays,
+      activeDates: activeDates ?? this.activeDates,
     );
   }
 
@@ -89,6 +108,10 @@ class UserStatsModel {
               ?.map((e) => e as bool)
               .toList() ??
           const [false, false, false, false, false, false, false],
+      activeDates: (json['activeDates'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          const [],
     );
   }
 
@@ -107,6 +130,7 @@ class UserStatsModel {
       'bestStreakDays': bestStreakDays,
       'lastActiveDate': lastActiveDate,
       'weeklyActiveDays': weeklyActiveDays,
+      'activeDates': activeDates,
     };
   }
 }

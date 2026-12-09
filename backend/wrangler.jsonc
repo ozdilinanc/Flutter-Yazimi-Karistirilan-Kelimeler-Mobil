@@ -1,0 +1,14 @@
+{
+  "name": "yazim-yarisma",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-19",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "yazim-yarisma",
+    "database_id": "20e1f9c9-39da-4fca-bbc0-e89d4e50edc6",
+    "migrations_dir": "migrations"
+  }]
+}

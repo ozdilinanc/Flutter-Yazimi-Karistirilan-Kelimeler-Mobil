@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../core/utils/turkish.dart';
 import '../data/models/word_model.dart';
 import '../data/repositories/stats_repository.dart';
 import '../data/repositories/word_repository.dart';
@@ -18,6 +19,7 @@ class DictionaryViewModel extends ChangeNotifier {
   List<WordModel> _allWords = [];
   List<WordModel> _filteredWords = [];
   List<WordModel> get filteredWords => _filteredWords;
+  List<WordModel> get allWords => _allWords;
 
   List<String> _categories = [];
   List<String> get categories => _categories;
@@ -37,7 +39,8 @@ class DictionaryViewModel extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    _allWords = await wordRepository.getAllWords();
+    _allWords = [...await wordRepository.getAllWords()]
+      ..sort((a, b) => compareTr(a.correct, b.correct));
     final cats = await wordRepository.getCategories();
     _categories = ['Tümü', ...cats];
 
@@ -70,13 +73,20 @@ class DictionaryViewModel extends ChangeNotifier {
     }
 
     if (_searchQuery.trim().isNotEmpty) {
-      final q = _searchQuery.trim().toLowerCase();
-      result = result.where((w) {
-        final inCorrect = w.correct.toLowerCase().contains(q);
-        final inWrong = w.wrongVariants.any((wv) => wv.toLowerCase().contains(q));
-        final inMeaning = w.meaning.toLowerCase().contains(q);
-        return inCorrect || inWrong || inMeaning;
-      }).toList();
+      final q = trFold(_searchQuery.trim());
+      // Spelling matches first (correct, then wrong variants), meaning last.
+      int rank(WordModel w) {
+        if (trFold(w.correct).startsWith(q)) return 0;
+        if (trFold(w.correct).contains(q)) return 1;
+        if (w.wrongVariants.any((wv) => trFold(wv).contains(q))) return 2;
+        if (trFold(w.meaning).contains(q)) return 3;
+        return 9;
+      }
+      final ranked = [for (final w in result) (w, rank(w))]
+          .where((e) => e.$2 < 9)
+          .toList()
+        ..sort((a, b) => a.$2.compareTo(b.$2));
+      result = ranked.map((e) => e.$1).toList();
     }
 
     _filteredWords = result;

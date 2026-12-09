@@ -1,0 +1,349 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../../core/sound/sound_service.dart';
+import 'package:provider/provider.dart';
+import '../../core/theme/palette.dart';
+import '../../core/theme/type.dart';
+import '../../data/models/practice.dart';
+import '../../data/repositories/curriculum_repository.dart';
+import '../../data/repositories/stats_repository.dart';
+import '../../viewmodels/practice_session_viewmodel.dart';
+import '../components/ui.dart';
+import 'question_view.dart';
+import 'session_result_view.dart';
+
+/// Builds the questions for a session. Called again on "Tekrar dene".
+typedef QuestionSource = Future<List<PracticeQuestion>> Function();
+
+/// Replaces the standard end-of-session screen (the friend quiz has its own).
+typedef ResultBuilder = Widget Function(
+    BuildContext context, SessionOutcome outcome, VoidCallback onDone);
+
+/// The one screen every kind of practice runs in.
+class PracticePage extends StatefulWidget {
+  final SessionKind kind;
+  final QuestionSource source;
+  final String? lessonId;
+  final String? title;
+  final ResultBuilder? resultBuilder;
+
+  const PracticePage({
+    super.key,
+    required this.kind,
+    required this.source,
+    this.lessonId,
+    this.title,
+    this.resultBuilder,
+  });
+
+  /// Pushes a session and returns its outcome (null if the user left early).
+  static Future<SessionOutcome?> open(
+    BuildContext context, {
+    required SessionKind kind,
+    required QuestionSource source,
+    String? lessonId,
+    String? title,
+    ResultBuilder? resultBuilder,
+  }) {
+    return Navigator.of(context).push<SessionOutcome>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => PracticePage(
+          kind: kind,
+          source: source,
+          lessonId: lessonId,
+          title: title,
+          resultBuilder: resultBuilder,
+        ),
+      ),
+    );
+  }
+
+  @override
+  State<PracticePage> createState() => _PracticePageState();
+}
+
+class _PracticePageState extends State<PracticePage> {
+  PracticeSessionViewModel? _vm;
+  bool _empty = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  Future<void> _start() async {
+    final questions = await widget.source();
+    if (!mounted) return;
+    setState(() {
+      _empty = questions.isEmpty;
+      _vm?.dispose();
+      _vm = PracticeSessionViewModel(
+        kind: widget.kind,
+        questions: questions,
+        stats: context.read<StatsRepository>(),
+        curriculum: context.read<CurriculumRepository>(),
+        lessonId: widget.lessonId,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _vm?.dispose();
+    super.dispose();
+  }
+
+  Future<bool> _confirmLeave() async {
+    final vm = _vm;
+    if (vm == null || vm.outcome != null || (vm.index == 0 && !vm.answered)) {
+      return true;
+    }
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Çıkmak istiyor musun?'),
+        content: const Text('Bu turdaki cevapların kaydedilmeyecek.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Devam et'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text('Çık', style: TextStyle(color: Palette.of(ctx).red)),
+          ),
+        ],
+      ),
+    );
+    return leave ?? false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = _vm;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final nav = Navigator.of(context);
+        if (await _confirmLeave()) nav.pop(_vm?.outcome);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: vm == null
+              ? const SizedBox.shrink()
+              : _empty
+                  ? _EmptySession(onClose: () => Navigator.pop(context))
+                  : ChangeNotifierProvider.value(
+                      value: vm,
+                      child: Consumer<PracticeSessionViewModel>(
+                        builder: (context, vm, _) => vm.outcome != null
+                            ? widget.resultBuilder != null
+                                ? widget.resultBuilder!(context, vm.outcome!,
+                                    () => Navigator.pop(context, vm.outcome))
+                                : SessionResultView(
+                                outcome: vm.outcome!,
+                                title: widget.title,
+                                onDone: () =>
+                                    Navigator.pop(context, vm.outcome),
+                                onRetry: _start,
+                              )
+                            : _SessionBody(
+                                vm: vm,
+                                onClose: () => Navigator.maybePop(context),
+                              ),
+                      ),
+                    ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SessionBody extends StatelessWidget {
+  final PracticeSessionViewModel vm;
+  final VoidCallback onClose;
+  const _SessionBody({required this.vm, required this.onClose});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final q = vm.current;
+    return Column(
+      children: [
+        // Top bar
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 8, 20, 0),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: onClose,
+                icon: const Icon(Icons.close_rounded),
+                tooltip: 'Kapat',
+              ),
+              const SizedBox(width: 4),
+              Expanded(child: ThinProgress(value: vm.progress)),
+              const SizedBox(width: 14),
+              Text(
+                '${vm.index + 1}/${vm.total}',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall!
+                    .copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 220),
+            transitionBuilder: (child, a) => FadeTransition(
+              opacity: a,
+              child: SlideTransition(
+                position: Tween(begin: const Offset(0.04, 0), end: Offset.zero)
+                    .animate(a),
+                child: child,
+              ),
+            ),
+            child: SingleChildScrollView(
+              key: ValueKey(vm.index),
+              padding: const EdgeInsets.fromLTRB(20, 40, 20, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  QuestionView(
+                    question: q,
+                    selected: vm.selected,
+                    onAnswer: _answer,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.bottomCenter,
+          child: vm.answered
+              ? _FeedbackPanel(vm: vm)
+              : SizedBox(width: double.infinity, height: 0, child: ColoredBox(color: p.paper)),
+        ),
+      ],
+    );
+  }
+
+  void _answer(int i) {
+    if (vm.answered) return;
+    final ok = i == vm.current.correctIndex;
+    ok ? HapticFeedback.selectionClick() : HapticFeedback.mediumImpact();
+    SoundService.instance.play(ok);
+    vm.answer(i);
+  }
+}
+
+/// Slides up after an answer: verdict, the right spelling and why.
+class _FeedbackPanel extends StatelessWidget {
+  final PracticeSessionViewModel vm;
+  const _FeedbackPanel({required this.vm});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    final q = vm.current;
+    final ok = vm.lastAnswerCorrect;
+    final w = q.word;
+
+    final children = <Widget>[
+      Row(
+        children: [
+          Icon(ok ? Icons.check_circle_rounded : Icons.cancel_rounded,
+              size: 20, color: ok ? p.green : p.red),
+          const SizedBox(width: 8),
+          Text(
+            ok ? 'Doğru' : 'Yanlış',
+            style: t.titleMedium!.copyWith(color: ok ? p.green : p.red),
+          ),
+        ],
+      ),
+      const SizedBox(height: 12),
+    ];
+
+    if (w != null) {
+      children.addAll([
+        Text(w.correct, style: AppType.serif(size: 24, color: p.ink)),
+        if (w.meaning.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(w.meaning, style: t.bodyMedium),
+        ],
+        if (w.tip.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text(w.tip, style: t.bodyMedium!.copyWith(color: p.ink)),
+        ],
+      ]);
+    } else {
+      children.addAll([
+        if (q.correction != null) ...[
+          Text(q.correction!,
+              style: AppType.serif(size: 19, color: p.ink, height: 1.4)),
+          const SizedBox(height: 10),
+        ],
+        if (q.explanation != null)
+          Text(q.explanation!, style: t.bodyMedium!.copyWith(color: p.ink)),
+      ]);
+    }
+
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border(top: BorderSide(color: p.hairline)),
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ...children,
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: vm.next,
+            child: Text(vm.isLast ? 'Sonucu gör' : 'Devam et'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmptySession extends StatelessWidget {
+  final VoidCallback onClose;
+  const _EmptySession({required this.onClose});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          const Spacer(),
+          const Illustration('empty_review', size: 180),
+          const SizedBox(height: 24),
+          Text('Tekrar edecek kelime yok', style: t.titleLarge),
+          const SizedBox(height: 8),
+          Text(
+            'Yanlış yaptığın kelimeler burada birikir. Şimdilik her şey yolunda.',
+            style: t.bodyMedium,
+            textAlign: TextAlign.center,
+          ),
+          const Spacer(),
+          FilledButton(onPressed: onClose, child: const Text('Tamam')),
+        ],
+      ),
+    );
+  }
+}

@@ -74,6 +74,14 @@ class StatsRepository {
     }
     newBestStreak = max(newBestStreak, newCurrentStreak);
 
+    final newActiveDates = [
+      ...current.activeDates.where((d) => d != todayStr),
+      todayStr,
+    ];
+    if (newActiveDates.length > 90) {
+      newActiveDates.removeRange(0, newActiveDates.length - 90);
+    }
+
     final updated = current.copyWith(
       totalSolved: newTotalSolved,
       totalCorrect: newTotalCorrect,
@@ -87,6 +95,7 @@ class StatsRepository {
       bestStreakDays: newBestStreak,
       lastActiveDate: todayStr,
       weeklyActiveDays: newWeeklyActiveDays,
+      activeDates: newActiveDates,
     );
 
     await _prefsDataSource.saveStats(updated);
