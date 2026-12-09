@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/palette.dart';
 import '../../core/theme/type.dart';
+import '../../data/models/practice.dart';
 import '../../data/models/spelling_rule_model.dart';
+import '../../data/repositories/practice_builder.dart';
 import '../../data/repositories/spelling_rules_repository.dart';
 import '../../viewmodels/dictionary_viewmodel.dart';
+import '../../viewmodels/stats_viewmodel.dart';
 import '../components/ui.dart';
 import '../learn/rule_page.dart';
+import '../practice/practice_page.dart';
 import 'word_detail_bottom_sheet.dart';
 
 /// "Sözlük": search every word, or read the rules.
@@ -249,58 +253,108 @@ class _SavedTab extends StatelessWidget {
   }
 }
 
+/// The quick-reference index: topics as headings, every rule on one line
+/// with its wrong -> right pair, no cards.
 class _RulesTab extends StatelessWidget {
   final Future<List<SpellingRuleModel>> rules;
   const _RulesTab({required this.rules});
 
+  void _open(BuildContext context, SpellingRuleModel r) {
+    final builder = context.read<PracticeBuilder>();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (ctx) => RulePage(
+          rule: r,
+          eyebrow: r.category,
+          startLabel: 'Bu kuralı çalış',
+          onStart: () async {
+            await PracticePage.open(
+              ctx,
+              kind: SessionKind.quickChoice,
+              title: r.shortTitle,
+              source: () async => builder.forRule(r),
+            );
+            if (ctx.mounted) ctx.read<StatsViewModel>().loadStats();
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final p = Palette.of(context);
     final t = Theme.of(context).textTheme;
     return FutureBuilder<List<SpellingRuleModel>>(
       future: rules,
       builder: (context, snap) {
         final list = snap.data ?? const <SpellingRuleModel>[];
-        // Rules arrive grouped by category; show a heading where it changes.
-        final items = <Object>[];
+        final children = <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+            child: Text('Bir şeyi unutunca bak. Pekiştirmek için kuralın içinden çalış.',
+                style: t.bodyMedium),
+          ),
+        ];
         String? current;
+        var n = 0;
         for (final r in list) {
           if (r.category != current) {
             current = r.category;
-            items.add(current);
+            children.add(Padding(
+              padding: const EdgeInsets.fromLTRB(20, 30, 20, 6),
+              child: Row(
+                children: [
+                  Eyebrow(current),
+                  const SizedBox(width: 12),
+                  Expanded(child: Divider(color: p.hairline, height: 1)),
+                ],
+              ),
+            ));
           }
-          items.add(r);
+          n++;
+          children.add(InkWell(
+            onTap: () => _open(context, r),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 16, 14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 34,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: Text(
+                        n.toString().padLeft(2, '0'),
+                        style: AppType.serif(size: 14, color: p.inkFaint, weight: FontWeight.w400),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(r.shortTitle, style: AppType.serif(size: 21, color: p.ink)),
+                        if (r.pairWrong != null && r.pairRight != null) ...[
+                          const SizedBox(height: 5),
+                          RulePair(wrong: r.pairWrong!, right: r.pairRight!, size: 16),
+                        ],
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Icon(Icons.chevron_right_rounded, size: 20, color: p.inkFaint),
+                  ),
+                ],
+              ),
+            ),
+          ));
         }
-        return ListView.builder(
+        return ListView(
           padding: const EdgeInsets.only(top: 4, bottom: 32),
-          itemCount: items.length,
-          itemBuilder: (context, i) {
-            final item = items[i];
-            if (item is String) {
-              return Padding(
-                padding: EdgeInsets.fromLTRB(20, i == 0 ? 8 : 28, 20, 4),
-                child: Eyebrow(item),
-              );
-            }
-            final r = item as SpellingRuleModel;
-            return InkWell(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => RulePage(rule: r)),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(r.shortTitle, style: t.titleMedium),
-                    const SizedBox(height: 4),
-                    Text(r.summary,
-                        maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodyMedium),
-                  ],
-                ),
-              ),
-            );
-          },
+          children: children,
         );
       },
     );

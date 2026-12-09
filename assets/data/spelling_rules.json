@@ -24,6 +24,10 @@
       }
     ],
     "short_title": "de / da",
+    "pair": {
+      "wrong": "Gitsede",
+      "right": "Gitse de"
+    },
     "exercises": [
       {
         "sentence": "Telefonumu yine arabada unutmuşum.",
@@ -100,6 +104,10 @@
       }
     ],
     "short_title": "ki",
+    "pair": {
+      "wrong": "Duydumki",
+      "right": "Duydum ki"
+    },
     "exercises": [
       {
         "sentence": "Duydumki haftaya yeni bir işe başlıyormuşsun.",
@@ -170,6 +178,10 @@
       }
     ],
     "short_title": "mi soru eki",
+    "pair": {
+      "wrong": "Gelirmisin",
+      "right": "Gelir misin"
+    },
     "exercises": [
       {
         "sentence": "Akşam yemeği için ekmek aldın mı?",
@@ -249,6 +261,10 @@
       }
     ],
     "short_title": "birkaç, her şey",
+    "pair": {
+      "wrong": "Herşey",
+      "right": "Her şey"
+    },
     "exercises": [
       {
         "sentence": "Bu akşam birkaç arkadaşla buluşacağız.",
@@ -336,6 +352,10 @@
       }
     ],
     "short_title": "Birleşik sözcükler",
+    "pair": {
+      "wrong": "kazan dibi",
+      "right": "kazandibi"
+    },
     "exercises": [
       {
         "sentence": "Anahtarımı evde unuttuğumu yolda farkettim.",
@@ -415,6 +435,10 @@
       }
     ],
     "short_title": "etmek, olmak",
+    "pair": {
+      "wrong": "kabulettim",
+      "right": "kabul ettim"
+    },
     "exercises": [
       {
         "sentence": "Kusura bakma, beni affet.",
@@ -506,6 +530,10 @@
       }
     ],
     "short_title": "dışı, içi, sıra, yolu",
+    "pair": {
+      "wrong": "yurtdışı",
+      "right": "yurt dışı"
+    },
     "exercises": [
       {
         "sentence": "Yazın yurtdışına çıkacağız.",
@@ -593,6 +621,10 @@
       }
     ],
     "short_title": "İkilemeler",
+    "pair": {
+      "wrong": "adımadım",
+      "right": "adım adım"
+    },
     "exercises": [
       {
         "sentence": "Akşam televizyon izlerken abur cubur yedik.",
@@ -672,6 +704,10 @@
       }
     ],
     "short_title": "masmavi, bembeyaz",
+    "pair": {
+      "wrong": "mas mavi",
+      "right": "masmavi"
+    },
     "exercises": [
       {
         "sentence": "Deniz bugün mas mavi.",
@@ -763,6 +799,10 @@
       }
     ],
     "short_title": "Büyük harf: özel adlar",
+    "pair": {
+      "wrong": "ingilizce",
+      "right": "İngilizce"
+    },
     "exercises": [
       {
         "sentence": "Yarın ingilizce sınavım var.",
@@ -854,6 +894,10 @@
       }
     ],
     "short_title": "Büyük harf: tarih, unvan",
+    "pair": {
+      "wrong": "15 mart",
+      "right": "15 Mart"
+    },
     "exercises": [
       {
         "sentence": "Toplantı 15 mart 2025 tarihinde yapılacak.",
@@ -945,6 +989,10 @@
       }
     ],
     "short_title": "Kesme işareti",
+    "pair": {
+      "wrong": "Antalyaya",
+      "right": "Antalya'ya"
+    },
     "exercises": [
       {
         "sentence": "Yarın Ali'yle sinemaya gidiyoruz.",
@@ -1036,6 +1084,10 @@
       }
     ],
     "short_title": "Sayılar ve saatler",
+    "pair": {
+      "wrong": "3'de",
+      "right": "3'te"
+    },
     "exercises": [
       {
         "sentence": "Toplantıya onbeş kişi katıldı.",
@@ -1123,6 +1175,10 @@
       }
     ],
     "short_title": "Kısaltmalar",
+    "pair": {
+      "wrong": "KYK'ye",
+      "right": "KYK'ya"
+    },
     "exercises": [
       {
         "sentence": "Yazım kuralını sormak için TDK'ye yazdım.",
@@ -1202,6 +1258,10 @@
       }
     ],
     "short_title": "hâlâ, kâr (şapka)",
+    "pair": {
+      "wrong": "hala",
+      "right": "hâlâ"
+    },
     "exercises": [
       {
         "sentence": "Toplantı hala bitmedi mi?",

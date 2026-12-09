@@ -41,6 +41,10 @@ class SpellingRuleModel {
   final String shortTitle;
   final List<RuleExample> exercises;
 
+  /// One memorable wrong -> right pair, shown on the rule index.
+  final String? pairWrong;
+  final String? pairRight;
+
   const SpellingRuleModel({
     required this.id,
     required this.title,
@@ -51,6 +55,8 @@ class SpellingRuleModel {
     required this.examples,
     String? shortTitle,
     this.exercises = const [],
+    this.pairWrong,
+    this.pairRight,
   }) : shortTitle = shortTitle ?? title;
 
   factory SpellingRuleModel.fromJson(Map<String, dynamic> json) {
@@ -70,6 +76,8 @@ class SpellingRuleModel {
               ?.map((e) => RuleExample.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      pairWrong: (json['pair'] as Map<String, dynamic>?)?['wrong'] as String?,
+      pairRight: (json['pair'] as Map<String, dynamic>?)?['right'] as String?,
     );
   }
 
@@ -84,6 +92,8 @@ class SpellingRuleModel {
       'examples': examples.map((e) => e.toJson()).toList(),
       'short_title': shortTitle,
       'exercises': exercises.map((e) => e.toJson()).toList(),
+      if (pairWrong != null && pairRight != null)
+        'pair': {'wrong': pairWrong, 'right': pairRight},
     };
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:math';
 import '../models/curriculum.dart';
 import '../models/practice.dart';
+import '../models/spelling_rule_model.dart';
 import '../models/word_model.dart';
 import 'curriculum_repository.dart';
 import 'stats_repository.dart';
@@ -22,19 +23,22 @@ class PracticeBuilder {
 
   static const int sessionLength = 10;
 
+  /// The rule's exercise sentences, shuffled.
+  List<PracticeQuestion> forRule(SpellingRuleModel rule) {
+    final items = [...rule.exercises]..shuffle(_rng);
+    return items
+        .map((e) => PracticeQuestion(
+              kind: QuestionKind.sentence,
+              shown: e.sentence,
+              correctIndex: e.isCorrect ? 0 : 1,
+              correction: e.correction,
+              explanation: e.explanation,
+            ))
+        .toList();
+  }
+
   List<PracticeQuestion> forLesson(Lesson lesson) {
-    if (lesson.kind == LessonKind.rule) {
-      final items = [...lesson.rule!.exercises]..shuffle(_rng);
-      return items
-          .map((e) => PracticeQuestion(
-                kind: QuestionKind.sentence,
-                shown: e.sentence,
-                correctIndex: e.isCorrect ? 0 : 1,
-                correction: e.correction,
-                explanation: e.explanation,
-              ))
-          .toList();
-    }
+    if (lesson.kind == LessonKind.rule) return forRule(lesson.rule!);
     // Every word once as a choice, then two of them again as a judge
     // question so the spelling has to be recalled, not just recognised.
     final ws = [...lesson.words]..shuffle(_rng);
