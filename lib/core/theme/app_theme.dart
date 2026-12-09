@@ -105,7 +105,7 @@ class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: p.paper,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: p.bold ? p.accent : p.sunken,
+        indicatorColor: p.bold ? p.tint(3) : p.sunken,
         elevation: 0,
         height: 64,
         labelTextStyle: WidgetStateProperty.resolveWith(

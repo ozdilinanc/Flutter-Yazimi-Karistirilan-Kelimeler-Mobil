@@ -208,6 +208,7 @@ class _LessonRow extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: isCurrent
                   ? PaperCard(
+                      color: p.bold ? p.tint(0) : null,
                       borderColor: p.ink,
                       padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
                       onTap: () => startLesson(context, lesson),

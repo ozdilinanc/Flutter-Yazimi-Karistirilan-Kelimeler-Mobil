@@ -20,6 +20,7 @@ class Palette extends ThemeExtension<Palette> {
   final Color greenSoft; // tinted background for correct
   final Color accent; // fill for primary actions in the bold theme
   final bool bold; // thick outlines and hard shadows (Sarı theme)
+  final List<Color> tints; // flat pastel fills, used by index in the bold theme
 
   const Palette({
     required this.paper,
@@ -36,6 +37,7 @@ class Palette extends ThemeExtension<Palette> {
     required this.greenSoft,
     this.accent = const Color(0xFF000000),
     this.bold = false,
+    this.tints = const [],
   });
 
   static const light = Palette(
@@ -84,7 +86,17 @@ class Palette extends ThemeExtension<Palette> {
     greenSoft: Color(0xFFC9EFD7),
     accent: Color(0xFFFBDD7A),
     bold: true,
+    tints: [
+      Color(0xFFFBDD7A), // yellow
+      Color(0xFF9ED8E8), // sky
+      Color(0xFFA9E3B8), // mint
+      Color(0xFFF7B6CD), // pink
+      Color(0xFFCDBBF2), // lilac
+    ],
   );
+
+  /// A pastel fill for decoration; quiet [sunken] outside the bold theme.
+  Color tint(int i) => bold && tints.isNotEmpty ? tints[i % tints.length] : sunken;
 
   static Palette of(BuildContext context) =>
       Theme.of(context).extension<Palette>()!;
@@ -111,6 +123,7 @@ class Palette extends ThemeExtension<Palette> {
       greenSoft: l(greenSoft, other.greenSoft),
       accent: l(accent, other.accent),
       bold: t < 0.5 ? bold : other.bold,
+      tints: t < 0.5 ? tints : other.tints,
     );
   }
 }

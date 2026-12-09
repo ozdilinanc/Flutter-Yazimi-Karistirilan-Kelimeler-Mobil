@@ -104,13 +104,13 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 10),
           RowGroup(children: [
             RowTile(
-              leading: const _RowIcon(Icons.replay_rounded),
+              leading: const _RowIcon(Icons.replay_rounded, 1),
               title: 'Günlük tekrar',
               subtitle: '10 soru, öğrendiklerinden karışık',
               onTap: () => _run(SessionKind.daily, builder.daily, 'Günlük tekrar'),
             ),
             RowTile(
-              leading: const _RowIcon(Icons.edit_note_rounded),
+              leading: const _RowIcon(Icons.edit_note_rounded, 3),
               title: 'Hata listem',
               subtitle: mistakes == 0
                   ? 'Yanlış yaptığın kelimeler burada birikir'
@@ -119,21 +119,21 @@ class _HomePageState extends State<HomePage> {
               onTap: () => _run(SessionKind.review, builder.review, 'Hata listem'),
             ),
             RowTile(
-              leading: const _RowIcon(Icons.compare_arrows_rounded),
+              leading: const _RowIcon(Icons.compare_arrows_rounded, 2),
               title: 'Hangisi doğru?',
               subtitle: 'İki yazımdan doğrusunu seç',
               onTap: () => _run(SessionKind.quickChoice,
                   () => builder.quick(QuestionKind.choice), 'Hangisi doğru?'),
             ),
             RowTile(
-              leading: const _RowIcon(Icons.rule_rounded),
+              leading: const _RowIcon(Icons.rule_rounded, 4),
               title: 'Doğru mu, yanlış mı?',
               subtitle: 'Tek yazıma karar ver',
               onTap: () => _run(SessionKind.quickJudge,
                   () => builder.quick(QuestionKind.judge), 'Doğru mu, yanlış mı?'),
             ),
             RowTile(
-              leading: const _RowIcon(Icons.timer_outlined),
+              leading: const _RowIcon(Icons.timer_outlined, 0),
               title: '60 saniye',
               subtitle: 'Süre bitmeden kaç tane bilirsin?',
               onTap: () async {
@@ -175,6 +175,7 @@ class _ContinueCard extends StatelessWidget {
     final done = learn.doneInUnit(unit);
     final started = learn.doneCount > 0;
     return PaperCard(
+      color: Palette.of(context).bold ? Palette.of(context).tint(0) : null,
       onTap: () => startLesson(context, next),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -212,6 +213,7 @@ class _WordOfDayCard extends StatelessWidget {
     final p = Palette.of(context);
     final t = Theme.of(context).textTheme;
     return PaperCard(
+      color: p.bold ? p.tint(1) : null,
       onTap: () => WordDetailBottomSheet.show(context, word),
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       child: Column(
@@ -242,7 +244,8 @@ class _WordOfDayCard extends StatelessWidget {
 
 class _RowIcon extends StatelessWidget {
   final IconData icon;
-  const _RowIcon(this.icon);
+  final int tint;
+  const _RowIcon(this.icon, this.tint);
 
   @override
   Widget build(BuildContext context) {
@@ -251,8 +254,9 @@ class _RowIcon extends StatelessWidget {
       width: 36,
       height: 36,
       decoration: BoxDecoration(
-        color: p.sunken,
+        color: p.tint(tint),
         borderRadius: BorderRadius.circular(AppTheme.radius - 4),
+        border: p.bold ? Border.all(color: p.ink, width: 1.6) : null,
       ),
       child: Icon(icon, size: 20, color: p.ink),
     );
