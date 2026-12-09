@@ -43,6 +43,14 @@ void main() {
       expect(onPath.toSet().length, all.length);
     });
 
+    test('teaches every rule exactly once', () async {
+      final all = await SpellingRulesRepository().getAllRules();
+      final lessons = await curriculum.getAllLessons();
+      final onPath = lessons.where((l) => l.rule != null).map((l) => l.rule!.id).toList();
+      expect(onPath.toSet(), all.map((r) => r.id).toSet());
+      expect(onPath.length, all.length);
+    });
+
     test('lesson ids are unique and the path is the same every time', () async {
       final a = await curriculum.getAllLessons();
       final b = await newCurriculum().getAllLessons();

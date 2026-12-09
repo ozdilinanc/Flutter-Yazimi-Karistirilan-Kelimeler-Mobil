@@ -80,8 +80,31 @@ class CurriculumRepository {
     'rule_de_da',
     'rule_ki',
     'rule_mi',
-    'rule_kisaltmalar',
+    'rule_bitisik_kaliplar',
+    'rule_duzeltme',
   ];
+
+  /// Rule-only units, slotted in after every [_ruleUnitEvery] word units on
+  /// the first pass, so rules are spread along the path instead of piled up.
+  static const List<({String title, String description, List<String> rules})>
+      _ruleUnits = [
+    (
+      title: 'Büyük harf ve kesme işareti',
+      description: 'Adları, tarihleri ve eklerini doğru yazmak.',
+      rules: ['rule_buyuk_harf', 'rule_buyuk_harf_tarih', 'rule_kesme'],
+    ),
+    (
+      title: 'Bitişik mi, ayrı mı?',
+      description: 'Boşluk bırakıp bırakmamak çoğu hatanın kaynağı.',
+      rules: ['rule_birlesik_fiil', 'rule_dis_ic_sira', 'rule_pekistirme'],
+    ),
+    (
+      title: 'Sayılar ve kısaltmalar',
+      description: 'Rakamlara, saatlere ve kısaltmalara gelen ekler.',
+      rules: ['rule_sayilar', 'rule_kisaltmalar'],
+    ),
+  ];
+  static const int _ruleUnitEvery = 2;
 
   List<Unit>? _cache;
 
@@ -104,7 +127,7 @@ class CurriculumRepository {
         id: 'u1',
         number: 1,
         title: 'Temel kurallar',
-        description: 'Mesajlaşırken en çok yapılan dört hata.',
+        description: 'Mesajlaşırken en sık yapılan hatalar.',
         lessons: basics,
       ));
     }
@@ -121,6 +144,8 @@ class CurriculumRepository {
     final rounds = byCategory.values
         .map((c) => c.length)
         .fold<int>(0, (a, b) => a > b ? a : b);
+    var wordUnits = 0;
+    var nextRuleUnit = 0;
     for (var round = 0; round < rounds; round++) {
       for (final cat in categoryOrder) {
         final chunks = byCategory[cat]!;
@@ -151,7 +176,15 @@ class CurriculumRepository {
           description: _descriptions[cat] ?? '',
           lessons: lessons,
         ));
+        wordUnits++;
+        if (wordUnits % _ruleUnitEvery == 0 && nextRuleUnit < _ruleUnits.length) {
+          _addRuleUnit(units, _ruleUnits[nextRuleUnit++], rules);
+        }
       }
+    }
+    // Data too small to reach every slot: append what is left.
+    while (nextRuleUnit < _ruleUnits.length) {
+      _addRuleUnit(units, _ruleUnits[nextRuleUnit++], rules);
     }
 
     _cache = units;
@@ -171,6 +204,28 @@ class CurriculumRepository {
     final updated = PathProgress(completed: map);
     await prefs.savePathProgress(updated);
     return updated;
+  }
+
+  void _addRuleUnit(
+    List<Unit> units,
+    ({String title, String description, List<String> rules}) spec,
+    Map<String, SpellingRuleModel> rules,
+  ) {
+    final unitId = 'u${units.length + 1}';
+    final lessons = <Lesson>[];
+    for (final id in spec.rules) {
+      final r = rules[id];
+      if (r == null || r.exercises.isEmpty) continue;
+      lessons.add(_ruleLesson(unitId, lessons.length, r));
+    }
+    if (lessons.isEmpty) return;
+    units.add(Unit(
+      id: unitId,
+      number: units.length + 1,
+      title: spec.title,
+      description: spec.description,
+      lessons: lessons,
+    ));
   }
 
   Lesson _ruleLesson(String unitId, int index, SpellingRuleModel r) => Lesson(

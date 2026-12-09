@@ -70,7 +70,7 @@ class _HomePageState extends State<HomePage> {
           // Header
           Row(
             children: [
-              Expanded(child: Eyebrow(_dateLabel(DateTime.now()))),
+              Expanded(child: Text('Bugün', style: t.headlineMedium)),
               IconButton(
                 tooltip: 'İlerleme',
                 icon: const Icon(Icons.bar_chart_rounded),
@@ -85,10 +85,7 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
-          Text(_greeting(DateTime.now()), style: t.headlineMedium),
-          const SizedBox(height: 6),
-          Text(_streakLine(stats.effectiveStreak, stats.lastActiveDate), style: t.bodyMedium),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
 
           // Where you left off
           if (learn.loaded) _ContinueCard(learn: learn),
@@ -149,36 +146,6 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
     );
-  }
-
-  static const _months = [
-    'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
-    'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık',
-  ];
-  static const _days = [
-    'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar',
-  ];
-
-  static String _dateLabel(DateTime d) =>
-      '${_days[d.weekday - 1]}, ${d.day} ${_months[d.month - 1]}';
-
-  static String _greeting(DateTime d) {
-    final h = d.hour;
-    if (h < 5) return 'İyi geceler';
-    if (h < 12) return 'Günaydın';
-    if (h < 18) return 'İyi günler';
-    return 'İyi akşamlar';
-  }
-
-  static String _streakLine(int streak, String? lastActive) {
-    final now = DateTime.now();
-    final today =
-        '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-    final doneToday = lastActive == today;
-    if (streak >= 2 && doneToday) return '$streak gündür her gün çalışıyorsun.';
-    if (streak >= 2) return '$streak günlük serin var. Bugün de birkaç dakika ayır.';
-    if (doneToday) return 'Bugünlük çalışmanı yaptın.';
-    return 'Bugün birkaç dakika ayırmaya ne dersin?';
   }
 }
 

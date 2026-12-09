@@ -2,7 +2,7 @@
   {
     "id": "rule_de_da",
     "title": "“de / da” Bağlacı ve Ekinin Yazımı",
-    "category": "Ekler ve Bağlaçlar",
+    "category": "Ekler ve bağlaçlar",
     "summary": "Bağlaç olan “de/da” ayrı yazılır ve asla “te/ta” olmaz. Bulunma hal eki olan “-de/-da” ise bitişik yazılır ve sertleşebilir.",
     "formula": "Cümleden çıkarıldığında anlam tamamen bozulmuyorsa AYRI (bağlaç), anlam bozulup saçma oluyorsa BİTİŞİK (ek).",
     "examples": [
@@ -78,7 +78,7 @@
   {
     "id": "rule_ki",
     "title": "“ki” Bağlacı ve Ekinin Yazımı",
-    "category": "Ekler ve Bağlaçlar",
+    "category": "Ekler ve bağlaçlar",
     "summary": "Bağlaç olan “ki” ayrı yazılır. Sıfat yapan ve zamir olan “-ki” bitişik yazılır.",
     "formula": "Kelimenin sonuna “-ler” çoğul ekini getirin: Anlamlı oluyorsa BİTİŞİK, anlamsız oluyorsa AYRI yazılır.",
     "tip": "İstisna: 'SOMBAHÇEMİ' (Sanki, Oysaki, Mademki, Belki, Halbuki, Çünkü, Meğerki, İllaki) bağlaç olmasına rağmen kalıplaştığı için bitişik yazılır!",
@@ -154,7 +154,7 @@
   {
     "id": "rule_mi",
     "title": "Soru Eki “mı / mi / mu / mü”nün Yazımı",
-    "category": "Ekler ve Bağlaçlar",
+    "category": "Ekler ve bağlaçlar",
     "summary": "Soru eki her zaman kendinden önceki sözcükten ayrı yazılır, kendisine gelen ekler ise bitişik yazılır.",
     "formula": "Sözcükten AYRI yazılır, sonrasına ek gelirse (misin, miydi) ona BİTİŞİK yazılır.",
     "examples": [
@@ -222,9 +222,100 @@
     ]
   },
   {
+    "id": "rule_bitisik_kaliplar",
+    "title": "“Birkaç” ve “Her Şey” Gibi Kalıplar",
+    "category": "Bitişik mi, ayrı mı?",
+    "summary": "“Biraz, birçok, birkaç, birtakım, herhangi, hiçbir” gelenekleşerek bitişik yazılır. “Her şey, bir şey, her zaman, hiç kimse” ise ayrı yazılır.",
+    "formula": "“şey” her zaman ayrı yazılır: her şey, bir şey, hiçbir şey. “bir” ve “hiç” ile kurulan miktar sözleri bitişiktir: birkaç, birçok, hiçbir.",
+    "tip": "Bu kalıplarda tek istisna “herkes”tir; o da bitişik yazılır.",
+    "examples": [
+      {
+        "sentence": "Birkaç gün sonra görüşelim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Birkaç” gelenekleşmiş bir kalıptır, bitişik yazılır."
+      },
+      {
+        "sentence": "Her şey hazır, sadece seni bekliyoruz.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“şey” sözcüğü her zaman ayrı yazılır."
+      },
+      {
+        "sentence": "Hiç bir şey söylemedi.",
+        "is_correct": false,
+        "correction": "Hiçbir şey söylemedi.",
+        "explanation": "“Hiçbir” bitişik, “şey” ise ayrı yazılır."
+      }
+    ],
+    "short_title": "birkaç, her şey",
+    "exercises": [
+      {
+        "sentence": "Bu akşam birkaç arkadaşla buluşacağız.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Birkaç” bitişik yazılır."
+      },
+      {
+        "sentence": "Herşey yolunda, merak etme.",
+        "is_correct": false,
+        "correction": "Her şey yolunda, merak etme.",
+        "explanation": "“Her şey” ayrı yazılır."
+      },
+      {
+        "sentence": "Sana söylemem gereken birşey var.",
+        "is_correct": false,
+        "correction": "Sana söylemem gereken bir şey var.",
+        "explanation": "“Bir şey” ayrı yazılır."
+      },
+      {
+        "sentence": "Hiç bir şey anlamadım.",
+        "is_correct": false,
+        "correction": "Hiçbir şey anlamadım.",
+        "explanation": "“Hiçbir” bitişik yazılır."
+      },
+      {
+        "sentence": "Bu konuda birçok kişi aynı fikirde.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Birçok” bitişik yazılır."
+      },
+      {
+        "sentence": "Herhangi bir sorun olursa beni ara.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Herhangi” bitişik yazılır."
+      },
+      {
+        "sentence": "Bir kaç dakika sonra çıkıyorum.",
+        "is_correct": false,
+        "correction": "Birkaç dakika sonra çıkıyorum.",
+        "explanation": "“Birkaç” bitişik yazılır."
+      },
+      {
+        "sentence": "Her şeyi sen düşünmüşsün.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Her şey” ayrı yazılır, ek alsa da değişmez."
+      },
+      {
+        "sentence": "Bir çok yere başvurdum ama dönen olmadı.",
+        "is_correct": false,
+        "correction": "Birçok yere başvurdum ama dönen olmadı.",
+        "explanation": "“Birçok” bitişik yazılır."
+      },
+      {
+        "sentence": "Hiçbiri bu kadar geç kalmadı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Hiçbiri” bitişik yazılır."
+      }
+    ]
+  },
+  {
     "id": "rule_birlesik_sozcukler",
     "title": "Birleşik Sözcüklerin Yazımı",
-    "category": "Kelime Türetimi",
+    "category": "Bitişik mi, ayrı mı?",
     "summary": "Kelimenin her iki ögesi veya ikincisi birleşme sırasında anlamını kaybederse bitişik yazılır.",
     "formula": "Ses düşmesi varsa, anlam kayması varsa veya '-hane, -zade, -evi' gibi eklerle kurulmuşsa BİTİŞİK yazılır.",
     "examples": [
@@ -297,9 +388,191 @@
     ]
   },
   {
+    "id": "rule_birlesik_fiil",
+    "title": "“Etmek” ve “Olmak”la Kurulan Fiiller",
+    "category": "Bitişik mi, ayrı mı?",
+    "summary": "“Etmek, olmak” ile kurulan fiillerde birleşme sırasında bir ses düşüyor, ikizleşiyor ya da değişiyorsa bitişik yazılır. Sözcük olduğu gibi kalıyorsa ayrı yazılır.",
+    "formula": "İlk sözcüğü tek başına yaz, sonra fiile bak: “his + etmek” → hissetmek (s ikizleşti, bitişik). “yardım + etmek” → yardım etmek (değişiklik yok, ayrı).",
+    "tip": "Sık karışanlar: affetmek, reddetmek, sabretmek, kaybetmek, kaybolmak bitişik; kabul etmek, teşekkür etmek, yardım etmek, memnun olmak ayrı.",
+    "examples": [
+      {
+        "sentence": "Bugün kendimi çok yorgun hissediyorum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“his + etmek” birleşirken s ikizleşir, bitişik yazılır."
+      },
+      {
+        "sentence": "Teklifinizi kabul ediyorum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“kabul” sözcüğünde değişiklik olmaz, ayrı yazılır."
+      },
+      {
+        "sentence": "Biraz daha sabır et.",
+        "is_correct": false,
+        "correction": "Biraz daha sabret.",
+        "explanation": "“sabır + etmek” birleşirken ı düşer, bitişik yazılır."
+      }
+    ],
+    "short_title": "etmek, olmak",
+    "exercises": [
+      {
+        "sentence": "Kusura bakma, beni affet.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“af + etmek” birleşirken f ikizleşir, bitişik yazılır."
+      },
+      {
+        "sentence": "Yardımettiğin için çok teşekkürler.",
+        "is_correct": false,
+        "correction": "Yardım ettiğin için çok teşekkürler.",
+        "explanation": "“yardım” sözcüğünde değişiklik olmaz, ayrı yazılır."
+      },
+      {
+        "sentence": "Anahtarlarım yine kayboldu.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“kayıp + olmak” birleşirken ı düşer, bitişik yazılır."
+      },
+      {
+        "sentence": "Bu teklifi kabulettim.",
+        "is_correct": false,
+        "correction": "Bu teklifi kabul ettim.",
+        "explanation": "“kabul” sözcüğünde değişiklik olmaz, ayrı yazılır."
+      },
+      {
+        "sentence": "Biraz daha sabır et, az kaldı.",
+        "is_correct": false,
+        "correction": "Biraz daha sabret, az kaldı.",
+        "explanation": "“sabır + etmek” birleşirken ı düşer, bitişik yazılır."
+      },
+      {
+        "sentence": "Teşekkür ederim, çok naziksiniz.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“teşekkür” sözcüğünde değişiklik olmaz, ayrı yazılır."
+      },
+      {
+        "sentence": "Telefonu kaybettiğimi sanmıştım.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“kayıp + etmek” birleşirken ı düşer, bitişik yazılır."
+      },
+      {
+        "sentence": "İsteğimi ret etti.",
+        "is_correct": false,
+        "correction": "İsteğimi reddetti.",
+        "explanation": "“ret + etmek” birleşirken d ikizleşir, bitişik yazılır."
+      },
+      {
+        "sentence": "Sizinle tanıştığıma memnun oldum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“memnun” sözcüğünde değişiklik olmaz, ayrı yazılır."
+      },
+      {
+        "sentence": "Sesimi duyunca kendimi his ettim.",
+        "is_correct": false,
+        "correction": "Sesimi duyunca kendimi hissettim.",
+        "explanation": "“his + etmek” birleşirken s ikizleşir, bitişik yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_dis_ic_sira",
+    "title": "“Dışı, İçi, Sıra, Yolu” ile Kurulanlar",
+    "category": "Bitişik mi, ayrı mı?",
+    "summary": "“Dış, iç, sıra” ve “yol” ile kurulan sözler ayrı yazılır: yurt dışı, hafta içi, sıra dışı, yanı sıra, kara yolu.",
+    "formula": "Bu dört sözcükten biri sonda duruyorsa boşluk bırak: yurt dışı, olağan dışı, peşi sıra, hava yolu.",
+    "tip": "Tek istisna “otoyol”dur; bitişik yazılır.",
+    "examples": [
+      {
+        "sentence": "Hafta içi çok yoğunum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“İç” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Yazın yurtdışına çıkacağız.",
+        "is_correct": false,
+        "correction": "Yazın yurt dışına çıkacağız.",
+        "explanation": "“Dış” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Otoyolda trafik yoktu.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Otoyol” istisnadır, bitişik yazılır."
+      }
+    ],
+    "short_title": "dışı, içi, sıra, yolu",
+    "exercises": [
+      {
+        "sentence": "Yazın yurtdışına çıkacağız.",
+        "is_correct": false,
+        "correction": "Yazın yurt dışına çıkacağız.",
+        "explanation": "“Dış” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Hafta içi çok yoğunum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“İç” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Bu gerçekten sıradışı bir fikir.",
+        "is_correct": false,
+        "correction": "Bu gerçekten sıra dışı bir fikir.",
+        "explanation": "“Dış” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Okulun yanısıra spor da yapıyor.",
+        "is_correct": false,
+        "correction": "Okulun yanı sıra spor da yapıyor.",
+        "explanation": "“Sıra” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Otoyolda trafik yoktu.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Otoyol” istisnadır, bitişik yazılır."
+      },
+      {
+        "sentence": "Karayolu ile gitmek daha ucuz.",
+        "is_correct": false,
+        "correction": "Kara yolu ile gitmek daha ucuz.",
+        "explanation": "“Yol” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Yaptığı şey tamamen yasa dışı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Dış” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Ara sıra bize uğra.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Sıra” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Havayolu şirketi uçuşu iptal etti.",
+        "is_correct": false,
+        "correction": "Hava yolu şirketi uçuşu iptal etti.",
+        "explanation": "“Yol” ile kurulan söz ayrı yazılır."
+      },
+      {
+        "sentence": "Yurt içi kargo iki günde geliyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“İç” ile kurulan söz ayrı yazılır."
+      }
+    ]
+  },
+  {
     "id": "rule_ikilemeler",
     "title": "İkilemelerin Yazımı",
-    "category": "Söz Öbekleri",
+    "category": "Bitişik mi, ayrı mı?",
     "summary": "İkilemeler daima ayrı yazılır ve aralarına hiçbir noktalama işareti girmez.",
     "formula": "AYRI yazılır, arasına virgül vb. KONMAZ.",
     "examples": [
@@ -372,9 +645,464 @@
     ]
   },
   {
+    "id": "rule_pekistirme",
+    "title": "Pekiştirmelerin Yazımı",
+    "category": "Bitişik mi, ayrı mı?",
+    "summary": "Bir sözcüğün ilk hecesine m, p, r ya da s eklenerek yapılan pekiştirmeler bitişik yazılır: masmavi, kapkara, tertemiz, sapasağlam.",
+    "formula": "Pekiştirilmiş sözcük tek parça okunur, tek parça yazılır. Araya boşluk koyma.",
+    "tip": "“Güzel mi güzel” gibi “mi” ile kurulan pekiştirmeler ayrı yazılır.",
+    "examples": [
+      {
+        "sentence": "Deniz bugün masmavi.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "m ile yapılan pekiştirme bitişik yazılır."
+      },
+      {
+        "sentence": "Gömleğin bem beyaz olmuş.",
+        "is_correct": false,
+        "correction": "Gömleğin bembeyaz olmuş.",
+        "explanation": "Pekiştirme sıfatı bitişik yazılır."
+      },
+      {
+        "sentence": "Kırmızı mı kırmızı bir elbise almış.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“mi” ile yapılan pekiştirme ayrı yazılır."
+      }
+    ],
+    "short_title": "masmavi, bembeyaz",
+    "exercises": [
+      {
+        "sentence": "Deniz bugün mas mavi.",
+        "is_correct": false,
+        "correction": "Deniz bugün masmavi.",
+        "explanation": "Pekiştirme sıfatı bitişik yazılır."
+      },
+      {
+        "sentence": "Bahçe yemyeşil olmuş.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "m ile yapılan pekiştirme bitişik yazılır."
+      },
+      {
+        "sentence": "Kazadan sapasağlam çıktı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "p ile yapılan pekiştirme bitişik yazılır."
+      },
+      {
+        "sentence": "Gece kap kara bir bulut geldi.",
+        "is_correct": false,
+        "correction": "Gece kapkara bir bulut geldi.",
+        "explanation": "Pekiştirme sıfatı bitişik yazılır."
+      },
+      {
+        "sentence": "Durum apaçık ortada.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "p ile yapılan pekiştirme bitişik yazılır."
+      },
+      {
+        "sentence": "Yıllar sonra büs bütün değişmiş.",
+        "is_correct": false,
+        "correction": "Yıllar sonra büsbütün değişmiş.",
+        "explanation": "“Büsbütün” bitişik yazılır."
+      },
+      {
+        "sentence": "Çay sımsıcak, dikkat et.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "m ile yapılan pekiştirme bitişik yazılır."
+      },
+      {
+        "sentence": "Ter temiz bir oda tuttuk.",
+        "is_correct": false,
+        "correction": "Tertemiz bir oda tuttuk.",
+        "explanation": "Pekiştirme sıfatı bitişik yazılır."
+      },
+      {
+        "sentence": "Kırmızı mı kırmızı bir elbise almış.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“mi” ile yapılan pekiştirme ayrı yazılır."
+      },
+      {
+        "sentence": "Saçları bembeyaz olmuş.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "m ile yapılan pekiştirme bitişik yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_buyuk_harf",
+    "title": "Özel Adlarda Büyük Harf",
+    "category": "Büyük harf ve kesme işareti",
+    "summary": "Kişi, hayvan, ülke, şehir, dil ve millet adları büyük harfle başlar. Para birimleri ve yer adından sonra gelen “il, ilçe, köy” gibi sözler küçük yazılır.",
+    "formula": "Tek bir varlığın adıysa büyük harf: Ankara, Türkçe, Van Gölü. Genel bir sözse küçük: lira, ilçe, dünya.",
+    "tip": "“Dünya, güneş, ay” gezegen olarak anılmıyorsa küçük yazılır: “Dünyam başıma yıkıldı.”",
+    "examples": [
+      {
+        "sentence": "Yarın Türkçe sınavım var.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Dil adları büyük harfle başlar."
+      },
+      {
+        "sentence": "Bu ceket 900 Lira.",
+        "is_correct": false,
+        "correction": "Bu ceket 900 lira.",
+        "explanation": "Para birimleri küçük harfle yazılır."
+      },
+      {
+        "sentence": "Kadıköy ilçesinde oturuyoruz.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Yer adından sonra gelen “ilçe” küçük yazılır."
+      }
+    ],
+    "short_title": "Büyük harf: özel adlar",
+    "exercises": [
+      {
+        "sentence": "Yarın ingilizce sınavım var.",
+        "is_correct": false,
+        "correction": "Yarın İngilizce sınavım var.",
+        "explanation": "Dil adları büyük harfle başlar."
+      },
+      {
+        "sentence": "Hafta sonu Van Gölü kıyısında kamp yaptık.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Göl, dağ, deniz adları özel adla birlikte büyük harfle yazılır."
+      },
+      {
+        "sentence": "Kardeşim ankara'da okuyor.",
+        "is_correct": false,
+        "correction": "Kardeşim Ankara'da okuyor.",
+        "explanation": "Şehir adları büyük harfle başlar."
+      },
+      {
+        "sentence": "Bu ayakkabı 900 Lira.",
+        "is_correct": false,
+        "correction": "Bu ayakkabı 900 lira.",
+        "explanation": "Para birimleri küçük harfle yazılır."
+      },
+      {
+        "sentence": "Bu haberi duyunca dünyam başıma yıkıldı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Gezegen anlamında olmayan “dünya” küçük yazılır."
+      },
+      {
+        "sentence": "Pendik İlçesinde oturuyoruz.",
+        "is_correct": false,
+        "correction": "Pendik ilçesinde oturuyoruz.",
+        "explanation": "Yer adından sonra gelen “ilçe” küçük yazılır."
+      },
+      {
+        "sentence": "Annem türk kahvesini çok sever.",
+        "is_correct": false,
+        "correction": "Annem Türk kahvesini çok sever.",
+        "explanation": "Millet adı olan “Türk” büyük harfle başlar."
+      },
+      {
+        "sentence": "Ağrı Dağı'na tırmanmak istiyorum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Dağ adı özel adın parçasıdır, büyük harfle yazılır."
+      },
+      {
+        "sentence": "Kedimizin adı Pamuk.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Hayvanlara verilen adlar büyük harfle başlar."
+      },
+      {
+        "sentence": "Yazın almanya'daki akrabalarımıza gideceğiz.",
+        "is_correct": false,
+        "correction": "Yazın Almanya'daki akrabalarımıza gideceğiz.",
+        "explanation": "Ülke adları büyük harfle başlar."
+      }
+    ]
+  },
+  {
+    "id": "rule_buyuk_harf_tarih",
+    "title": "Tarih, Unvan ve Akrabalıkta Büyük Harf",
+    "category": "Büyük harf ve kesme işareti",
+    "summary": "Belirli bir tarih bildiren ay ve gün adları büyük, genel olarak anılanlar küçük yazılır. “Bey, Hanım” gibi saygı sözleri büyük; “teyze, amca” gibi akrabalık sözleri küçük yazılır.",
+    "formula": "Takvimde tek bir günü gösteriyorsa büyük (15 Mart 2025), her hafta ya da her yıl tekrarlanıyorsa küçük (her pazartesi, eylülde).",
+    "tip": "İki noktadan sonra tam bir cümle geliyorsa büyük, sadece bir liste geliyorsa küçük harfle başlanır.",
+    "examples": [
+      {
+        "sentence": "Toplantı 15 Mart 2025 Cumartesi günü yapılacak.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Belirli bir tarih bildiren ay ve gün adları büyük harfle başlar."
+      },
+      {
+        "sentence": "Her Pazartesi spora gidiyorum.",
+        "is_correct": false,
+        "correction": "Her pazartesi spora gidiyorum.",
+        "explanation": "Belirli bir tarih bildirmeyen gün adı küçük yazılır."
+      },
+      {
+        "sentence": "Ayşe teyze bize börek getirdi.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Akrabalık bildiren sözler küçük yazılır."
+      }
+    ],
+    "short_title": "Büyük harf: tarih, unvan",
+    "exercises": [
+      {
+        "sentence": "Toplantı 15 mart 2025 tarihinde yapılacak.",
+        "is_correct": false,
+        "correction": "Toplantı 15 Mart 2025 tarihinde yapılacak.",
+        "explanation": "Belirli bir tarih bildiren ay adı büyük harfle başlar."
+      },
+      {
+        "sentence": "Okullar eylülde açılıyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Belirli bir tarih bildirmeyen ay adı küçük yazılır."
+      },
+      {
+        "sentence": "Her Cuma annemleri arıyorum.",
+        "is_correct": false,
+        "correction": "Her cuma annemleri arıyorum.",
+        "explanation": "Her hafta tekrarlanan gün adı küçük yazılır."
+      },
+      {
+        "sentence": "Ayşe Teyze bize börek getirdi.",
+        "is_correct": false,
+        "correction": "Ayşe teyze bize börek getirdi.",
+        "explanation": "Akrabalık bildiren “teyze” küçük yazılır."
+      },
+      {
+        "sentence": "Doğum günüm 3 Haziran'da.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Belirli bir günü gösteren ay adı büyük harfle başlar."
+      },
+      {
+        "sentence": "Alışveriş listem şu: Süt, ekmek, peynir.",
+        "is_correct": false,
+        "correction": "Alışveriş listem şu: süt, ekmek, peynir.",
+        "explanation": "İki noktadan sonra liste geldiği için küçük harfle başlanır."
+      },
+      {
+        "sentence": "Hoca şunu söyledi: Yarın sınav yok.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "İki noktadan sonra tam bir cümle geldiği için büyük harfle başlanır."
+      },
+      {
+        "sentence": "Mehmet bey sizi arayacak.",
+        "is_correct": false,
+        "correction": "Mehmet Bey sizi arayacak.",
+        "explanation": "Kişi adından sonra gelen saygı sözü büyük harfle başlar."
+      },
+      {
+        "sentence": "Zeynep Hanım bugün izinli.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Saygı sözü “Hanım” büyük harfle başlar."
+      },
+      {
+        "sentence": "Ahmet amcam bahçede çay demledi.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Akrabalık bildiren “amca” küçük yazılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_kesme",
+    "title": "Kesme İşareti",
+    "category": "Büyük harf ve kesme işareti",
+    "summary": "Özel adlara gelen ekler kesme işaretiyle ayrılır: Ali'ye, Ankara'da. Kurum adlarına, sıradan sözcüklere ve “-li, -ler, -ce” gibi eklere kesme konmaz.",
+    "formula": "Ekten önce büyük harfle başlayan bir ad varsa kesme koy: İzmir'e. Ad bir okul, şirket gibi bir kurumun adıysa ya da ek yeni bir sözcük türetiyorsa koyma: İzmirli, Pendik Lisesine.",
+    "tip": "Sayılara ve büyük harfli kısaltmalara gelen ekler de kesmeyle ayrılır: 1998'de, TDK'ye.",
+    "examples": [
+      {
+        "sentence": "Yazın Antalya'ya gittik.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Şehir adına gelen ek kesmeyle ayrılır."
+      },
+      {
+        "sentence": "Ankara'lı bir arkadaşım var.",
+        "is_correct": false,
+        "correction": "Ankaralı bir arkadaşım var.",
+        "explanation": "“-lı” yeni bir sözcük türetir, kesme konmaz."
+      },
+      {
+        "sentence": "Kızım Atatürk Ortaokuluna başladı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Kurum adlarına gelen ekler kesmeyle ayrılmaz."
+      }
+    ],
+    "short_title": "Kesme işareti",
+    "exercises": [
+      {
+        "sentence": "Yarın Ali'yle sinemaya gidiyoruz.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Kişi adına gelen ek kesmeyle ayrılır."
+      },
+      {
+        "sentence": "Yazın Antalyaya gittik.",
+        "is_correct": false,
+        "correction": "Yazın Antalya'ya gittik.",
+        "explanation": "Şehir adına gelen ek kesmeyle ayrılır."
+      },
+      {
+        "sentence": "Ankara'lı bir arkadaşım var.",
+        "is_correct": false,
+        "correction": "Ankaralı bir arkadaşım var.",
+        "explanation": "“-lı” yeni bir sözcük türetir, kesme konmaz."
+      },
+      {
+        "sentence": "Kızım Atatürk Ortaokulu'na başladı.",
+        "is_correct": false,
+        "correction": "Kızım Atatürk Ortaokuluna başladı.",
+        "explanation": "Kurum adlarına gelen ekler kesmeyle ayrılmaz."
+      },
+      {
+        "sentence": "Telefonu masa'nın üstünde unutmuşum.",
+        "is_correct": false,
+        "correction": "Telefonu masanın üstünde unutmuşum.",
+        "explanation": "Özel ad olmayan sözcüklere kesme konmaz."
+      },
+      {
+        "sentence": "Türkler çayı çok sever.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Çokluk eki “-ler” kesmeyle ayrılmaz."
+      },
+      {
+        "sentence": "Bu ev 1998'de yapılmış.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Rakamla yazılan sayılara gelen ek kesmeyle ayrılır."
+      },
+      {
+        "sentence": "Ayşe'nin doğum günü cumartesi.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Kişi adına gelen ek kesmeyle ayrılır."
+      },
+      {
+        "sentence": "İzmir'liler maçı büyük ekranda izledi.",
+        "is_correct": false,
+        "correction": "İzmirliler maçı büyük ekranda izledi.",
+        "explanation": "“-li” ve “-ler” ekleri kesmeyle ayrılmaz."
+      },
+      {
+        "sentence": "Türkiye'nin en kalabalık şehri İstanbul'dur.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Ülke ve şehir adlarına gelen ekler kesmeyle ayrılır."
+      }
+    ]
+  },
+  {
+    "id": "rule_sayilar",
+    "title": "Sayıların ve Saatlerin Yazımı",
+    "category": "Sayılar ve kısaltmalar",
+    "summary": "Birden çok sözcükten oluşan sayılar ayrı yazılır: on beş, iki yüz. “İkişer” gibi sayılar yazıyla yazılır. Rakama gelen ek, sayının okunuşuna göre seçilir: 3'te, 6'da.",
+    "formula": "Eki seçerken rakamı sesli oku: “üç” → 3'te, “altı” → 6'da, “dördüncü” → 4'üncü.",
+    "tip": "Ondalık kısım virgülle (1,5), binler noktayla (2.000) ayrılır. Saat ile dakika arasına nokta konur: 21.45.",
+    "examples": [
+      {
+        "sentence": "Toplantıya on beş kişi katıldı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Birden çok sözcükten oluşan sayılar ayrı yazılır."
+      },
+      {
+        "sentence": "Ders 3'de bitiyor.",
+        "is_correct": false,
+        "correction": "Ders 3'te bitiyor.",
+        "explanation": "“Üç” sert ünsüzle bittiği için ek “-te” olur."
+      },
+      {
+        "sentence": "Herkese 2'şer kalem dağıtıldı.",
+        "is_correct": false,
+        "correction": "Herkese ikişer kalem dağıtıldı.",
+        "explanation": "“-er, -şer” alan sayılar yazıyla yazılır."
+      }
+    ],
+    "short_title": "Sayılar ve saatler",
+    "exercises": [
+      {
+        "sentence": "Toplantıya onbeş kişi katıldı.",
+        "is_correct": false,
+        "correction": "Toplantıya on beş kişi katıldı.",
+        "explanation": "Birden çok sözcükten oluşan sayılar ayrı yazılır."
+      },
+      {
+        "sentence": "Herkese 2'şer kalem dağıtıldı.",
+        "is_correct": false,
+        "correction": "Herkese ikişer kalem dağıtıldı.",
+        "explanation": "“-er, -şer” alan sayılar yazıyla yazılır."
+      },
+      {
+        "sentence": "Yarışmada 3. oldu.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Sıra sayısı rakamdan sonra nokta konarak yazılabilir."
+      },
+      {
+        "sentence": "Yarışmada 3.'üncü oldu.",
+        "is_correct": false,
+        "correction": "Yarışmada 3'üncü oldu.",
+        "explanation": "Ek alan sıra sayısına ayrıca nokta konmaz."
+      },
+      {
+        "sentence": "Otobüs saat 6'da kalkıyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Altı” ünlüyle bittiği için ek “-da” olur."
+      },
+      {
+        "sentence": "Dolabın boyu 1.5 metre.",
+        "is_correct": false,
+        "correction": "Dolabın boyu 1,5 metre.",
+        "explanation": "Ondalık kısım virgülle ayrılır."
+      },
+      {
+        "sentence": "Maaşına 2.000 lira zam gelmiş.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Binler basamağı noktayla ayrılır."
+      },
+      {
+        "sentence": "Saat 5'de buluşalım.",
+        "is_correct": false,
+        "correction": "Saat 5'te buluşalım.",
+        "explanation": "“Beş” sert ünsüzle bittiği için ek “-te” olur."
+      },
+      {
+        "sentence": "İki yüz elli sayfalık kitabı bir haftada bitirdim.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Sayıyı oluşturan sözcükler ayrı yazılır."
+      },
+      {
+        "sentence": "Kitabın 4'cü bölümü çok sıkıcı.",
+        "is_correct": false,
+        "correction": "Kitabın 4'üncü bölümü çok sıkıcı.",
+        "explanation": "“Dördüncü” diye okunduğu için ek “-üncü” olur."
+      }
+    ]
+  },
+  {
     "id": "rule_kisaltmalar",
     "title": "Kısaltmaların ve Eklerinin Yazımı",
-    "category": "İmla Kuralları",
+    "category": "Sayılar ve kısaltmalar",
     "summary": "Büyük harfle yapılan kısaltmalara gelen ekler son harfin okunuşuna göre, küçük harfli olanlar kelimenin açılışına göre ek alır.",
     "formula": "TDK'de büyük harf kısaltmalarında 'K' harfi 'ka' değil 'ke' diye okunur: TDK'nin (TDK'nın YANLIŞ).",
     "examples": [
@@ -443,6 +1171,97 @@
         "is_correct": false,
         "correction": "Başvuru belgelerimi ÖSYM'ye gönderdim.",
         "explanation": "ÖSYM \"ö-se-ye-me\" diye okunur; ek son hece \"me\"ye uyar: ÖSYM'ye."
+      }
+    ]
+  },
+  {
+    "id": "rule_duzeltme",
+    "title": "Düzeltme İşareti (Şapka)",
+    "category": "Düzeltme işareti",
+    "summary": "Yazılışı aynı, anlamı ve okunuşu farklı sözcükleri ayırmak için uzun okunan ünlünün üstüne şapka konur. “k, g, l” sesini ince okutmak için de kullanılır.",
+    "formula": "Şapkayı kaldırınca başka bir sözcük çıkıyorsa şapka şarttır: hâlâ (henüz) ↔ hala (babanın kız kardeşi), kâr (kazanç) ↔ kar (yağış).",
+    "tip": "“kâğıt, rüzgâr, dükkân” gibi sözcüklerde ince okunan k ve g'den sonra; “millî, resmî, askerî” gibi sözcüklerin sonundaki î'de de şapka kullanılır.",
+    "examples": [
+      {
+        "sentence": "Hâlâ seni bekliyorum.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Henüz” anlamındaki “hâlâ” şapkayla yazılır."
+      },
+      {
+        "sentence": "Halam hafta sonu bize gelecek.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Babanın kız kardeşi anlamındaki “hala” şapkasız yazılır."
+      },
+      {
+        "sentence": "Bu satıştan iyi kar ettik.",
+        "is_correct": false,
+        "correction": "Bu satıştan iyi kâr ettik.",
+        "explanation": "Kazanç anlamındaki “kâr” şapkayla yazılır; “kar” yağan kardır."
+      }
+    ],
+    "short_title": "hâlâ, kâr (şapka)",
+    "exercises": [
+      {
+        "sentence": "Toplantı hala bitmedi mi?",
+        "is_correct": false,
+        "correction": "Toplantı hâlâ bitmedi mi?",
+        "explanation": "“Henüz” anlamında “hâlâ” yazılır."
+      },
+      {
+        "sentence": "Halamın evi okulun hemen yanında.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Akrabalık bildiren “hala” şapkasız yazılır."
+      },
+      {
+        "sentence": "Bu işten hiç kar etmedik.",
+        "is_correct": false,
+        "correction": "Bu işten hiç kâr etmedik.",
+        "explanation": "Kazanç anlamındaki “kâr” şapkayla yazılır."
+      },
+      {
+        "sentence": "Dağlara kar yağmış.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "Yağış anlamındaki “kar” şapkasız yazılır."
+      },
+      {
+        "sentence": "Yazıcıda kağıt kalmamış.",
+        "is_correct": false,
+        "correction": "Yazıcıda kâğıt kalmamış.",
+        "explanation": "“Kâğıt” sözcüğünde ince okunan k'den sonra şapka gelir."
+      },
+      {
+        "sentence": "Bugün rüzgâr çok sert esiyor.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Rüzgâr” şapkayla yazılır."
+      },
+      {
+        "sentence": "Resmi tatilde bütün daireler kapalı.",
+        "is_correct": false,
+        "correction": "Resmî tatilde bütün daireler kapalı.",
+        "explanation": "“Resmî” sözcüğünün sonundaki î şapkalıdır."
+      },
+      {
+        "sentence": "Köşedeki dükkân erkenden açıldı.",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Dükkân” şapkayla yazılır."
+      },
+      {
+        "sentence": "Hâlâ aynı yerde mi oturuyorsun?",
+        "is_correct": true,
+        "correction": null,
+        "explanation": "“Henüz” anlamında “hâlâ” yazılır."
+      },
+      {
+        "sentence": "Milli maçı birlikte izledik.",
+        "is_correct": false,
+        "correction": "Millî maçı birlikte izledik.",
+        "explanation": "“Millî” sözcüğünün sonundaki î şapkalıdır."
       }
     ]
   }

@@ -53,12 +53,13 @@ class _DictionaryPageState extends State<DictionaryPage> {
           Padding(
             padding: pagePadding,
             child: SegmentedButton<int>(
+              expandedInsets: EdgeInsets.zero,
               showSelectedIcon: false,
               style: _segmentStyle(context),
               segments: const [
-                ButtonSegment(value: 0, label: Text('Kelimeler')),
-                ButtonSegment(value: 1, label: Text('Kurallar')),
-                ButtonSegment(value: 2, label: Text('Kaydedilenler')),
+                ButtonSegment(value: 0, label: Text('Kelimeler', maxLines: 1, softWrap: false)),
+                ButtonSegment(value: 1, label: Text('Kurallar', maxLines: 1, softWrap: false)),
+                ButtonSegment(value: 2, label: Text('Kayıtlı', maxLines: 1, softWrap: false)),
               ],
               selected: {_tab},
               onSelectionChanged: (s) => setState(() => _tab = s.first),
@@ -258,20 +259,36 @@ class _RulesTab extends StatelessWidget {
     return FutureBuilder<List<SpellingRuleModel>>(
       future: rules,
       builder: (context, snap) {
-        final list = snap.data ?? const [];
-        return ListView.separated(
+        final list = snap.data ?? const <SpellingRuleModel>[];
+        // Rules arrive grouped by category; show a heading where it changes.
+        final items = <Object>[];
+        String? current;
+        for (final r in list) {
+          if (r.category != current) {
+            current = r.category;
+            items.add(current);
+          }
+          items.add(r);
+        }
+        return ListView.builder(
           padding: const EdgeInsets.only(top: 4, bottom: 32),
-          itemCount: list.length,
-          separatorBuilder: (_, _) => const Divider(indent: 20, endIndent: 20),
+          itemCount: items.length,
           itemBuilder: (context, i) {
-            final r = list[i];
+            final item = items[i];
+            if (item is String) {
+              return Padding(
+                padding: EdgeInsets.fromLTRB(20, i == 0 ? 8 : 28, 20, 4),
+                child: Eyebrow(item),
+              );
+            }
+            final r = item as SpellingRuleModel;
             return InkWell(
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => RulePage(rule: r)),
               ),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
