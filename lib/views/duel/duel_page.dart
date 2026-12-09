@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import '../../core/theme/palette.dart';
 import '../../core/theme/type.dart';
 import '../../data/models/duel.dart';
-import '../../data/models/practice.dart';
 import '../../data/repositories/curriculum_repository.dart';
 import '../../data/repositories/duel_repository.dart';
 import '../../data/repositories/practice_builder.dart';
@@ -13,7 +12,7 @@ import '../../data/repositories/stats_repository.dart';
 import '../../data/repositories/word_repository.dart';
 import '../../viewmodels/stats_viewmodel.dart';
 import '../components/ui.dart';
-import '../practice/practice_page.dart';
+import 'duel_race_page.dart';
 import 'duel_result_page.dart';
 
 /// Friend quiz: everyone with the same room code answers the same ten
@@ -114,28 +113,41 @@ class _DuelPageState extends State<DuelPage> {
       curriculum: context.read<CurriculumRepository>(),
       random: Random(DuelCode.seedOf(code)),
     );
-    final clock = Stopwatch()..start();
+    final questions = await builder.forDuel();
+    if (questions.isEmpty || !mounted) return;
+    // Whoever scored best so far is the ghost to race, if their answers are
+    // on the server. Not being able to load them only means no ghost.
+    DuelPlayer? ghost;
+    try {
+      final before = await repo.others(code);
+      for (final o in before) {
+        if (o.answers.isNotEmpty && (ghost == null || o.points > ghost.points)) ghost = o;
+      }
+    } on DuelUnavailable {
+      ghost = null;
+    }
+    if (!mounted) return;
     _rematch = false;
-    await PracticePage.open(
-      context,
-      kind: SessionKind.duel,
-      title: 'Yarışma · $code',
-      source: builder.forDuel,
-      resultBuilder: (ctx, outcome, done) {
-        clock.stop();
-        return DuelResultPage(
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => DuelRacePage(
           code: code,
-          name: name,
-          outcome: outcome,
-          elapsed: clock.elapsed,
-          repository: repo,
-          onRematch: () {
-            _rematch = true;
-            done();
-          },
-          onDone: done,
-        );
-      },
+          questions: questions,
+          ghost: ghost,
+          resultBuilder: (ctx, run, done) => DuelResultPage(
+            code: code,
+            name: name,
+            run: run,
+            repository: repo,
+            onRematch: () {
+              _rematch = true;
+              done();
+            },
+            onDone: done,
+          ),
+        ),
+      ),
     );
     if (!mounted) return;
     context.read<StatsViewModel>().loadStats();
@@ -158,8 +170,9 @@ class _DuelPageState extends State<DuelPage> {
               style: AppType.serif(size: 32, color: p.ink, height: 1.2)),
           const SizedBox(height: 16),
           Text(
-            'Bir yarışma kur, kodu arkadaşına gönder. İkiniz de aynı soruları '
-            'kendi zamanınızda çözersiniz. Bitince sonuçlar yan yana görünür.',
+            'Bir yarışma kur, kodu arkadaşına gönder. Her soru 10 saniye: doğru ve '
+            'hızlı bilen puan alır. Arkadaşın sonra çözse bile cevaplarını '
+            'görürsün, o da seninkileri.',
             style: t.bodyLarge!.copyWith(fontSize: 16, height: 1.55),
           ),
           if (demo) ...[

@@ -63,12 +63,14 @@ class DemoDuelRepository implements DuelRepository {
   Future<List<DuelPlayer>> others(String code, {int total = 10}) async {
     final rng = Random(DuelCode.seedOf(code) ^ 0x5bd1e995);
     final correct = (total * 0.5).round() + rng.nextInt((total * 0.5).round() + 1);
+    final right = correct.clamp(0, total);
     return [
       DuelPlayer(
         name: _opponents[rng.nextInt(_opponents.length)],
-        correct: correct.clamp(0, total),
+        correct: right,
         total: total,
         time: Duration(seconds: 35 + rng.nextInt(50)),
+        points: right * 140,
       ),
     ];
   }
@@ -141,6 +143,10 @@ class HttpDuelRepository implements DuelRepository {
             correct: r['correct'] as int,
             total: r['total'] as int,
             time: Duration(milliseconds: r['millis'] as int),
+            points: r['points'] as int,
+            answers: [
+              for (final a in (r['answers'] as List).cast<List>()) DuelAnswer.fromJson(a),
+            ],
           ),
     ];
   }
@@ -157,6 +163,8 @@ class HttpDuelRepository implements DuelRepository {
             'correct': me.correct,
             'total': me.total,
             'millis': me.time.inMilliseconds.clamp(1000, 3600000),
+            'points': me.points,
+            'answers': [for (final a in me.answers) a.toJson()],
           }),
         ));
     if (res.statusCode == 409) throw const DuelUnavailable('Bu yarışma dolu (en fazla 8 kişi).');

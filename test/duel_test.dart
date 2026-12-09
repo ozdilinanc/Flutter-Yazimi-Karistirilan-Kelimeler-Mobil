@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:yazimi_karistirilan_kelimeler/data/datasources/preferences_data_source.dart';
 import 'package:yazimi_karistirilan_kelimeler/data/models/duel.dart';
+import 'package:yazimi_karistirilan_kelimeler/data/models/practice.dart';
 import 'package:yazimi_karistirilan_kelimeler/data/repositories/curriculum_repository.dart';
 import 'package:yazimi_karistirilan_kelimeler/data/repositories/duel_repository.dart';
 import 'package:yazimi_karistirilan_kelimeler/data/repositories/practice_builder.dart';
@@ -10,11 +11,18 @@ import 'package:yazimi_karistirilan_kelimeler/data/repositories/spelling_rules_r
 import 'package:yazimi_karistirilan_kelimeler/data/repositories/stats_repository.dart';
 import 'package:yazimi_karistirilan_kelimeler/data/repositories/word_repository.dart';
 
-DuelPlayer player(int correct, int seconds) => DuelPlayer(
+DuelPlayer player(int points) => DuelPlayer(
       name: 'x',
-      correct: correct,
+      correct: points ~/ 100,
       total: 10,
-      time: Duration(seconds: seconds),
+      time: const Duration(seconds: 40),
+      points: points,
+    );
+
+PracticeQuestion question(int correctIndex) => PracticeQuestion(
+      kind: QuestionKind.choice,
+      options: const ['a', 'b'],
+      correctIndex: correctIndex,
     );
 
 void main() {
@@ -36,16 +44,51 @@ void main() {
     });
   });
 
-  group('verdict', () {
-    test('more correct answers wins regardless of time', () {
-      expect(player(8, 90).against(player(7, 10)), DuelVerdict.won);
-      expect(player(6, 10).against(player(7, 90)), DuelVerdict.lost);
+  group('points', () {
+    test('wrong or late answers earn nothing', () {
+      expect(DuelScoring.points(correct: false, ms: 500), 0);
+      expect(DuelScoring.points(correct: false, ms: 10000), 0);
     });
 
-    test('equal answers: faster wins, a tiny gap is a draw', () {
-      expect(player(7, 40).against(player(7, 60)), DuelVerdict.won);
-      expect(player(7, 60).against(player(7, 40)), DuelVerdict.lost);
-      expect(player(7, 40).against(player(7, 41)), DuelVerdict.draw);
+    test('a right answer is 100 plus up to 100 for speed', () {
+      expect(DuelScoring.points(correct: true, ms: 0), 200);
+      expect(DuelScoring.points(correct: true, ms: 5000), 150);
+      expect(DuelScoring.points(correct: true, ms: 10000), 100);
+      expect(DuelScoring.points(correct: true, ms: 99999), 100); // never below the base
+      expect(DuelScoring.maxPerQuestion, 200);
+    });
+
+    test('a run is scored question by question', () {
+      final run = DuelRun(
+        questions: [question(0), question(1), question(0)],
+        answers: const [
+          DuelAnswer(0, 2000), // right, 180
+          DuelAnswer(0, 3000), // wrong
+          DuelAnswer(DuelAnswer.timedOut, 10000), // time ran out
+        ],
+        missedWords: const [],
+      );
+      final me = DuelPlayer.fromRun('Deniz', run);
+      expect(me.correct, 1);
+      expect(me.total, 3);
+      expect(me.points, 180);
+      expect(me.time, const Duration(milliseconds: 15000));
+      expect(me.pointsAt(0, run.questions), 180);
+      expect(me.pointsAt(1, run.questions), 0);
+      expect(me.pointsAt(5, run.questions), isNull);
+    });
+  });
+
+  group('verdict', () {
+    test('more points wins', () {
+      expect(player(1400).against(player(1000)), DuelVerdict.won);
+      expect(player(900).against(player(1000)), DuelVerdict.lost);
+    });
+
+    test('a gap under 25 points is a draw', () {
+      expect(player(1000).against(player(1010)), DuelVerdict.draw);
+      expect(player(1000).against(player(1024)), DuelVerdict.draw);
+      expect(player(1000).against(player(1025)), DuelVerdict.lost);
     });
   });
 
@@ -89,7 +132,7 @@ void main() {
     test('demo opponent is stable for a code and within range', () async {
       final repo = DemoDuelRepository();
       SharedPreferences.setMockInitialValues({});
-      final me = player(5, 50);
+      final me = player(700);
       final r1 = (await repo.submit('K7MQ2X', me)).single;
       final r2 = (await repo.submit('K7MQ2X', me)).single;
       expect(r1.correct, r2.correct);

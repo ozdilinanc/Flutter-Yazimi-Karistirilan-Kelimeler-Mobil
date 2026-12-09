@@ -5,7 +5,6 @@ import '../../core/theme/palette.dart';
 import '../../core/theme/type.dart';
 import '../../core/utils/turkish.dart';
 import '../../data/models/duel.dart';
-import '../../data/models/practice.dart';
 import '../../data/repositories/duel_repository.dart';
 import '../components/ui.dart';
 
@@ -13,8 +12,7 @@ import '../components/ui.dart';
 class DuelResultPage extends StatefulWidget {
   final String code;
   final String name;
-  final SessionOutcome outcome;
-  final Duration elapsed;
+  final DuelRun run;
   final DuelRepository repository;
   final VoidCallback onRematch;
   final VoidCallback onDone;
@@ -23,8 +21,7 @@ class DuelResultPage extends StatefulWidget {
     super.key,
     required this.code,
     required this.name,
-    required this.outcome,
-    required this.elapsed,
+    required this.run,
     required this.repository,
     required this.onRematch,
     required this.onDone,
@@ -35,12 +32,7 @@ class DuelResultPage extends StatefulWidget {
 }
 
 class _DuelResultPageState extends State<DuelResultPage> {
-  late final DuelPlayer _me = DuelPlayer(
-    name: widget.name,
-    correct: widget.outcome.correct,
-    total: widget.outcome.total,
-    time: widget.elapsed,
-  );
+  late final DuelPlayer _me = DuelPlayer.fromRun(widget.name, widget.run);
   late Future<List<DuelPlayer>> _others = widget.repository.submit(widget.code, _me);
   bool _played = false;
 
@@ -77,7 +69,7 @@ class _DuelResultPageState extends State<DuelResultPage> {
         }
         if (!snap.hasData) return const Center(child: CircularProgressIndicator());
         final everyone = [...snap.data!]..sort((a, b) {
-            final byScore = b.correct.compareTo(a.correct);
+            final byScore = b.points.compareTo(a.points);
             return byScore != 0 ? byScore : a.time.compareTo(b.time);
           });
         final rival = everyone.isEmpty ? null : everyone.first;
@@ -97,7 +89,7 @@ class _DuelResultPageState extends State<DuelResultPage> {
             ),
           DuelVerdict.draw => (
               'Berabere.',
-              '${rival!.name} ile aynı doğru, aynı hızda. Kıl payı.',
+              '${rival!.name} ile puanlar neredeyse aynı. Kıl payı.',
               p.ink,
             ),
           null => (
@@ -144,7 +136,7 @@ class _DuelResultPageState extends State<DuelResultPage> {
                     const SizedBox(height: 10),
                     _Ranking(me: _me, others: everyone, clock: _clock),
                   ],
-                  if (widget.outcome.missedWords.isNotEmpty) ...[
+                  if (widget.run.missedWords.isNotEmpty) ...[
                     const SizedBox(height: 36),
                     const Eyebrow('Yanıldıkların'),
                     const SizedBox(height: 10),
@@ -152,18 +144,18 @@ class _DuelResultPageState extends State<DuelResultPage> {
                       padding: EdgeInsets.zero,
                       child: Column(
                         children: [
-                          for (var i = 0; i < widget.outcome.missedWords.length; i++) ...[
+                          for (var i = 0; i < widget.run.missedWords.length; i++) ...[
                             if (i > 0) const Divider(indent: 20),
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                               child: Row(
                                 children: [
                                   Expanded(
-                                    child: Text(widget.outcome.missedWords[i].correct,
+                                    child: Text(widget.run.missedWords[i].correct,
                                         style: AppType.serif(size: 20, color: p.ink)),
                                   ),
                                   Text(
-                                    widget.outcome.missedWords[i].primaryWrong,
+                                    widget.run.missedWords[i].primaryWrong,
                                     style: t.bodyMedium!.copyWith(
                                       color: p.inkFaint,
                                       decoration: TextDecoration.lineThrough,
@@ -217,9 +209,8 @@ class _DuelResultPageState extends State<DuelResultPage> {
   }
 
   String _winLine(DuelPlayer rival) {
-    final gap = _me.correct - rival.correct;
-    if (gap > 0) return '${dativeOf(rival.name)} $gap doğru farkla karşı çıktın.';
-    return '${rival.name} ile aynı doğruda, ama daha hızlı bitirdin.';
+    final gap = _me.points - rival.points;
+    return '${dativeOf(rival.name)} $gap puan farkla karşı çıktın.';
   }
 }
 
@@ -315,16 +306,13 @@ class _Score extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text.rich(TextSpan(children: [
                   TextSpan(
-                    text: '${player.correct}',
+                    text: '${player.points}',
                     style: AppType.serif(size: 46, color: p.ink, weight: FontWeight.w500),
-                  ),
-                  TextSpan(
-                    text: ' / ${player.total}',
-                    style: AppType.serif(size: 22, color: p.inkFaint),
                   ),
                 ])),
                 const SizedBox(height: 4),
-                Text(clock(player.time), style: t.bodySmall),
+                Text('puan · ${player.correct}/${player.total} doğru',
+                    style: t.bodySmall),
               ],
             ),
           ),
@@ -351,7 +339,7 @@ class _Ranking extends StatelessWidget {
       (me, true),
       for (final o in others) (o, false),
     ]..sort((a, b) {
-        final byScore = b.$1.correct.compareTo(a.$1.correct);
+        final byScore = b.$1.points.compareTo(a.$1.points);
         return byScore != 0 ? byScore : a.$1.time.compareTo(b.$1.time);
       });
     return PaperCard(
@@ -378,7 +366,7 @@ class _Ranking extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Text('${rows[i].$1.correct}/${rows[i].$1.total} · ${clock(rows[i].$1.time)}',
+                  Text('${rows[i].$1.points} puan · ${rows[i].$1.correct}/${rows[i].$1.total}',
                       style: t.bodySmall),
                 ],
               ),

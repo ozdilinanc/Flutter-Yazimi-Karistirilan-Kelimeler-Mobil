@@ -1,13 +1,15 @@
 // Runs the Worker locally on Node (node:sqlite stands in for D1), for trying
 // the app without deploying:  node dev-server.mjs [port]
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
 import worker from './src/index.mjs';
 
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec('PRAGMA foreign_keys = ON');
-sqlite.exec(readFileSync(new URL('./migrations/0001_rooms.sql', import.meta.url), 'utf8'));
+for (const f of readdirSync(new URL('./migrations/', import.meta.url)).sort()) {
+  sqlite.exec(readFileSync(new URL(`./migrations/${f}`, import.meta.url), 'utf8'));
+}
 const DB = {
   prepare(sql) {
     return {

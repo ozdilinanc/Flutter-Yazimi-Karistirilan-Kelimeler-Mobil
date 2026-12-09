@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/sound/sound_service.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/theme/palette.dart';
 import '../../core/theme/type.dart';
 import '../../data/models/practice.dart';
@@ -10,6 +9,7 @@ import '../../data/repositories/curriculum_repository.dart';
 import '../../data/repositories/stats_repository.dart';
 import '../../viewmodels/practice_session_viewmodel.dart';
 import '../components/ui.dart';
+import 'question_view.dart';
 import 'session_result_view.dart';
 
 /// Builds the questions for a session. Called again on "Tekrar dene".
@@ -213,12 +213,11 @@ class _SessionBody extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Eyebrow(q.prompt),
-                  const SizedBox(height: 20),
-                  if (q.kind == QuestionKind.choice)
-                    ..._choiceOptions(context, q)
-                  else
-                    ..._judgeBody(context, q),
+                  QuestionView(
+                    question: q,
+                    selected: vm.selected,
+                    onAnswer: _answer,
+                  ),
                 ],
               ),
             ),
@@ -242,153 +241,6 @@ class _SessionBody extends StatelessWidget {
     ok ? HapticFeedback.selectionClick() : HapticFeedback.mediumImpact();
     SoundService.instance.play(ok);
     vm.answer(i);
-  }
-
-  List<Widget> _choiceOptions(BuildContext context, PracticeQuestion q) => [
-        for (var i = 0; i < q.options.length; i++) ...[
-          if (i > 0) const SizedBox(height: 12),
-          _OptionCard(
-            text: q.options[i],
-            serifSize: 28,
-            state: _stateFor(i, q),
-            onTap: () => _answer(i),
-          ),
-        ],
-      ];
-
-  List<Widget> _judgeBody(BuildContext context, PracticeQuestion q) {
-    final p = Palette.of(context);
-    final isSentence = q.kind == QuestionKind.sentence;
-    final wrongShown = vm.answered && q.correctIndex == 1;
-    return [
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 28),
-        child: Text(
-          q.shown!,
-          textAlign: isSentence ? TextAlign.start : TextAlign.center,
-          style: AppType.serif(
-            size: isSentence ? 24 : 38,
-            weight: FontWeight.w500,
-            color: p.ink,
-            height: isSentence ? 1.4 : 1.15,
-            decoration: wrongShown ? TextDecoration.lineThrough : null,
-            decorationColor: p.red,
-          ),
-        ),
-      ),
-      const SizedBox(height: 12),
-      Row(
-        children: [
-          Expanded(
-            child: _OptionCard(
-              text: 'Doğru',
-              state: _stateFor(0, q),
-              onTap: () => _answer(0),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: _OptionCard(
-              text: 'Yanlış',
-              state: _stateFor(1, q),
-              onTap: () => _answer(1),
-            ),
-          ),
-        ],
-      ),
-    ];
-  }
-
-  _OptionState _stateFor(int i, PracticeQuestion q) {
-    if (!vm.answered) return _OptionState.idle;
-    if (i == q.correctIndex) {
-      return vm.selected == i ? _OptionState.correct : _OptionState.reveal;
-    }
-    return vm.selected == i ? _OptionState.wrong : _OptionState.dimmed;
-  }
-}
-
-enum _OptionState { idle, correct, wrong, reveal, dimmed }
-
-class _OptionCard extends StatelessWidget {
-  final String text;
-  final _OptionState state;
-  final VoidCallback onTap;
-
-  /// When set, the label is shown in the serif at this size (a spelling).
-  final double? serifSize;
-
-  const _OptionCard({
-    required this.text,
-    required this.state,
-    required this.onTap,
-    this.serifSize,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final p = Palette.of(context);
-    final (bg, border, fg, icon) = switch (state) {
-      _OptionState.idle => (p.surface, p.hairline, p.ink, null),
-      _OptionState.correct => (p.greenSoft, p.green, p.ink, Icons.check_rounded),
-      _OptionState.reveal => (p.surface, p.green, p.ink, Icons.check_rounded),
-      _OptionState.wrong => (p.redSoft, p.red, p.ink, Icons.close_rounded),
-      _OptionState.dimmed => (p.surface, p.hairline, p.inkFaint, null),
-    };
-    final style = serifSize != null
-        ? AppType.serif(
-            size: serifSize!,
-            color: fg,
-            decoration:
-                state == _OptionState.wrong ? TextDecoration.lineThrough : null,
-            decorationColor: p.red,
-          )
-        : Theme.of(context).textTheme.titleMedium!.copyWith(color: fg);
-
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(AppTheme.radius),
-        border: Border.all(
-          color: border,
-          width: (state == _OptionState.idle || state == _OptionState.dimmed ? 1 : 1.6) *
-              (p.bold ? 1.6 : 1),
-        ),
-        boxShadow: p.bold && state != _OptionState.dimmed
-            ? [BoxShadow(color: p.ink, offset: const Offset(3, 4))]
-            : null,
-      ),
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppTheme.radius),
-          onTap: state == _OptionState.idle ? onTap : null,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: serifSize != null ? 22 : 18,
-            ),
-            child: Row(
-              mainAxisAlignment: serifSize != null
-                  ? MainAxisAlignment.start
-                  : MainAxisAlignment.center,
-              children: [
-                Flexible(child: Text(text, style: style)),
-                if (icon != null) ...[
-                  if (serifSize != null) const Spacer() else const SizedBox(width: 8),
-                  Icon(
-                    icon,
-                    size: 22,
-                    color: state == _OptionState.wrong ? p.red : p.green,
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
   }
 }
 

@@ -12,7 +12,9 @@ const CODE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
 const PLAYER = /^[A-Za-z0-9-]{8,64}$/;
 const ROOM_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const MAX_PLAYERS = 8;
-const MAX_BODY = 1024;
+const MAX_BODY = 2048;
+const MAX_POINTS_PER_QUESTION = 200;
+const QUESTION_MS = 10_000;
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -34,16 +36,33 @@ export function cleanName(value) {
   return value.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
 }
 
+/** One answer per question: [choice, ms]. choice -1 means time ran out. */
+function validAnswers(answers, total) {
+  if (!Array.isArray(answers) || answers.length !== total) return null;
+  const out = [];
+  for (const a of answers) {
+    if (!Array.isArray(a) || a.length !== 2) return null;
+    const [choice, ms] = a;
+    if (!Number.isInteger(choice) || choice < -1 || choice > 1) return null;
+    if (!Number.isInteger(ms) || ms < 0 || ms > QUESTION_MS) return null;
+    out.push([choice, ms]);
+  }
+  return out;
+}
+
 export function validResult(body) {
   if (!body || typeof body !== 'object') return null;
   const name = cleanName(body.name);
-  const {player, correct, total, millis} = body;
+  const {player, correct, total, millis, points} = body;
   if (!PLAYER.test(player ?? '')) return null;
   if (!name) return null;
-  if (![correct, total, millis].every(Number.isInteger)) return null;
+  if (![correct, total, millis, points].every(Number.isInteger)) return null;
   if (total < 1 || total > 50 || correct < 0 || correct > total) return null;
   if (millis < 1000 || millis > 3_600_000) return null;
-  return {player, name, correct, total, millis};
+  if (points < 0 || points > total * MAX_POINTS_PER_QUESTION) return null;
+  const answers = validAnswers(body.answers, total);
+  if (!answers) return null;
+  return {player, name, correct, total, millis, points, answers};
 }
 
 async function readJson(request) {
@@ -58,7 +77,9 @@ async function readJson(request) {
 
 async function roomResults(db, code, viewer) {
   const {results} = await db
-    .prepare('SELECT player, name, correct, total, millis FROM results WHERE code = ? ORDER BY created_at')
+    .prepare(
+      'SELECT player, name, correct, total, millis, points, answers FROM results WHERE code = ? ORDER BY created_at',
+    )
     .bind(code)
     .all();
   return results.map((r) => ({
@@ -66,6 +87,8 @@ async function roomResults(db, code, viewer) {
     correct: r.correct,
     total: r.total,
     millis: r.millis,
+    points: r.points,
+    answers: JSON.parse(r.answers),
     mine: viewer !== null && r.player === viewer,
   }));
 }
@@ -111,9 +134,19 @@ export default {
         if (count.n >= MAX_PLAYERS) return fail(409, 'room_full');
         await db
           .prepare(
-            'INSERT INTO results (code, player, name, correct, total, millis, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            'INSERT INTO results (code, player, name, correct, total, millis, points, answers, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
           )
-          .bind(code, result.player, result.name, result.correct, result.total, result.millis, now)
+          .bind(
+            code,
+            result.player,
+            result.name,
+            result.correct,
+            result.total,
+            result.millis,
+            result.points,
+            JSON.stringify(result.answers),
+            now,
+          )
           .run();
       }
       return json(200, {code, results: await roomResults(db, code, result.player)});

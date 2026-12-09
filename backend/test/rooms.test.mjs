@@ -7,7 +7,9 @@ import worker, {cleanName, validResult} from '../src/index.mjs';
 function fixture() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec('PRAGMA foreign_keys = ON');
-  sqlite.exec(readFileSync(new URL('../migrations/0001_rooms.sql', import.meta.url), 'utf8'));
+  for (const f of ['0001_rooms.sql', '0002_answers.sql']) {
+    sqlite.exec(readFileSync(new URL('../migrations/' + f, import.meta.url), 'utf8'));
+  }
   const DB = {
     prepare(sql) {
       return {
@@ -46,7 +48,17 @@ function fixture() {
 
 const P1 = 'player-one-0001';
 const P2 = 'player-two-0002';
-const result = (player, name, correct = 7, millis = 50000) => ({player, name, correct, total: 10, millis});
+// Ten answers: the first `correct` of them chosen 0, 4 s each.
+const answersFor = (correct) => Array.from({length: 10}, (_, i) => [i < correct ? 0 : 1, 4000]);
+const result = (player, name, correct = 7, millis = 50000) => ({
+  player,
+  name,
+  correct,
+  total: 10,
+  millis,
+  points: correct * 160,
+  answers: answersFor(correct),
+});
 
 test('a room is created once and can be fetched', async () => {
   const {call} = fixture();
@@ -117,12 +129,29 @@ test('invalid results are refused', async () => {
     result('x', 'Deniz'), // short player id
     result(P1, '   '), // empty name
     {...result(P1, 'Deniz'), total: 0},
+    {...result(P1, 'Deniz'), points: 2001}, // more than 200 a question
+    {...result(P1, 'Deniz'), points: -5},
+    {...result(P1, 'Deniz'), answers: answersFor(7).slice(1)}, // 9 answers for 10 questions
+    {...result(P1, 'Deniz'), answers: undefined},
+    {...result(P1, 'Deniz'), answers: Array.from({length: 10}, () => [0, 99999])}, // over the 10 s limit
+    {...result(P1, 'Deniz'), answers: Array.from({length: 10}, () => [3, 100])}, // not a valid choice
     {...result(P1, 'Deniz'), correct: 'dokuz'},
   ];
   for (const body of bad) {
     assert.equal((await call('POST', '/v1/rooms/JR65MZ/results', body)).status, 400, JSON.stringify(body));
   }
   assert.equal((await call('POST', '/v1/rooms/JR65MZ/results', 'garbage')).status, 400);
+});
+
+test('answers and points come back so a later player can race the first', async () => {
+  const {call} = fixture();
+  await call('PUT', '/v1/rooms/JR65MZ');
+  const body = {...result(P1, 'Deniz', 6, 41000), answers: [[0, 2500], [1, 9000], [-1, 10000], ...answersFor(7).slice(3)]};
+  await call('POST', '/v1/rooms/JR65MZ/results', body);
+  const seen = await call('GET', '/v1/rooms/JR65MZ', undefined, {'X-Player': P2});
+  assert.equal(seen.value.results[0].points, 960);
+  assert.deepEqual(seen.value.results[0].answers.slice(0, 3), [[0, 2500], [1, 9000], [-1, 10000]]);
+  assert.equal(seen.value.results[0].mine, false);
 });
 
 test('old rooms and their results are removed', async () => {
@@ -139,7 +168,7 @@ test('names are cleaned', () => {
   assert.equal(cleanName('  Deniz\u0000   Can  '), 'Deniz Can');
   assert.equal(cleanName('x'.repeat(40)).length, 16);
   assert.equal(cleanName(42), '');
-  assert.equal(validResult({player: P1, name: 'Ece\n', correct: 3, total: 10, millis: 20000}).name, 'Ece');
+  assert.equal(validResult(result(P1, 'Ece\n', 3, 20000)).name, 'Ece');
 });
 
 test('health and CORS preflight', async () => {

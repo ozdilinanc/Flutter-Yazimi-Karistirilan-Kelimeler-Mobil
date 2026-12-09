@@ -36,11 +36,16 @@ class _FakeRepo implements DuelRepository {
   Future<List<DuelPlayer>> others(String code) async => rivals;
 }
 
-Widget host(int myCorrect, int mySeconds, List<DuelPlayer> others, {bool fail = false}) {
-  final outcome = SessionOutcome(
-    kind: SessionKind.duel,
-    total: 10,
-    correct: myCorrect,
+/// Ten questions, the first [correct] answered right after 4 s (160 points
+/// each), the rest wrong.
+DuelRun runOf(int correct) {
+  final questions = [
+    for (var i = 0; i < 10; i++)
+      const PracticeQuestion(kind: QuestionKind.choice, options: ['a', 'b'], correctIndex: 0),
+  ];
+  return DuelRun(
+    questions: questions,
+    answers: [for (var i = 0; i < 10; i++) DuelAnswer(i < correct ? 0 : 1, 4000)],
     missedWords: const [
       WordModel(
         id: 'w1',
@@ -52,17 +57,17 @@ Widget host(int myCorrect, int mySeconds, List<DuelPlayer> others, {bool fail = 
         tip: '',
       ),
     ],
-    missedSentences: const [],
-    passed: true,
   );
+}
+
+Widget host(int myCorrect, List<DuelPlayer> others, {bool fail = false}) {
   return MaterialApp(
     theme: AppTheme.sariTheme,
     home: Scaffold(
       body: DuelResultPage(
         code: 'JR65MZ',
         name: 'Deniz',
-        outcome: outcome,
-        elapsed: Duration(seconds: mySeconds),
+        run: runOf(myCorrect),
         repository: _FakeRepo(others, fail: fail),
         onRematch: () {},
         onDone: () {},
@@ -71,11 +76,12 @@ Widget host(int myCorrect, int mySeconds, List<DuelPlayer> others, {bool fail = 
   );
 }
 
-DuelPlayer rival(int correct, int seconds) => DuelPlayer(
-      name: 'Ece',
-      correct: correct,
+DuelPlayer rival(int points, {String name = 'Ece'}) => DuelPlayer(
+      name: name,
+      correct: points ~/ 160,
       total: 10,
-      time: Duration(seconds: seconds),
+      time: const Duration(seconds: 60),
+      points: points,
     );
 
 void main() {
@@ -112,29 +118,29 @@ void main() {
   }
 
   testWidgets('won: headline, both scores, missed word', (t) async {
-    await show(t, host(9, 50, [rival(6, 70)]));
+    await show(t, host(9, [rival(960)]));
     expect(find.text('Kazandın.'), findsOneWidget);
     expect(find.text('SEN'), findsOneWidget);
     expect(find.text('ECE'), findsOneWidget); // Eyebrow uppercases
-    expect(find.textContaining('9', findRichText: true), findsWidgets);
+    expect(find.textContaining('1440', findRichText: true), findsWidgets);
     expect(find.text('herkes'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
   testWidgets('lost', (t) async {
-    await show(t, host(5, 50, [rival(8, 70)]));
+    await show(t, host(5, [rival(1280)]));
     expect(find.text('Kaybettin.'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
   testWidgets('draw', (t) async {
-    await show(t, host(7, 50, [rival(7, 51)]));
+    await show(t, host(7, [rival(1130)]));
     expect(find.text('Berabere.'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
   testWidgets('several players: ranking lists everyone, I lose to the best', (t) async {
-    await show(t, host(6, 50, [rival(9, 60), DuelPlayer(name: 'Mert', correct: 7, total: 10, time: const Duration(seconds: 40))]));
+    await show(t, host(6, [rival(1440), rival(1120, name: 'Mert')]));
     expect(find.text('Kaybettin.'), findsOneWidget);
     expect(find.text('SIRALAMA'), findsOneWidget);
     expect(find.text('Deniz (sen)'), findsOneWidget);
@@ -143,14 +149,14 @@ void main() {
   });
 
   testWidgets('a failed submit offers to try again', (t) async {
-    await show(t, host(6, 50, const [], fail: true));
+    await show(t, host(6, const [], fail: true));
     expect(find.text('Sonucun kaydedilemedi.'), findsOneWidget);
     expect(find.text('Tekrar dene'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
   testWidgets('no rival yet shows the waiting message and a refresh button', (t) async {
-    await show(t, host(7, 50, const []));
+    await show(t, host(7, const []));
     expect(find.text('Sonucun kaydedildi.'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
