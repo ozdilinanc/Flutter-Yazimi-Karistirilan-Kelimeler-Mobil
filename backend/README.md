@@ -40,7 +40,8 @@ npx wrangler deploy
 
 Yükleme bitince çıkan `https://yazim-yarisma.<hesap>.workers.dev` adresini
 uygulamaya `--dart-define=DUEL_SERVER=<adres>` ile ver (APK için de aynı).
-`DUEL_SERVER` boşsa uygulama deneme rakibini kullanır.
+`DUEL_SERVER` boş verilirse (`--dart-define=DUEL_SERVER=`) uygulama deneme
+rakibini kullanır. Canlı adres `lib/core/config/app_config.dart` içinde varsayılan.
 
 Not: Bazı operatörlerde `workers.dev` adreslerine bağlanılamadığı görüldü
 (Focus projesinin notlarına bakın). Bağlanılamazsa uygulama "Sunucuya

@@ -20,9 +20,12 @@ class AppConfig {
   static String get signalRHubUrl =>
       _signalRHubUrl.isNotEmpty ? _signalRHubUrl : '$apiBaseUrl/gameHub';
 
-  /// Friend-quiz server (Cloudflare Worker, see backend/). Empty means the
-  /// demo opponent is used instead.
-  static const String duelServer = String.fromEnvironment('DUEL_SERVER');
+  /// Friend-quiz server (Cloudflare Worker, see backend/). Pass an empty
+  /// `--dart-define=DUEL_SERVER=` to get the demo opponent instead.
+  static const String duelServer = String.fromEnvironment(
+    'DUEL_SERVER',
+    defaultValue: 'https://yazim-yarisma.focus-worlds-inanc.workers.dev',
+  );
 
   /// Environment mode: 'development', 'staging', or 'production'
   static const String environment =

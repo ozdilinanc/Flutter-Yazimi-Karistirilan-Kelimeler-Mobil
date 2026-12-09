@@ -8,8 +8,7 @@
   "d1_databases": [{
     "binding": "DB",
     "database_name": "yazim-yarisma",
-    // Filled in by `wrangler d1 create yazim-yarisma` (see README.md).
-    "database_id": "00000000-0000-0000-0000-000000000000",
+    "database_id": "20e1f9c9-39da-4fca-bbc0-e89d4e50edc6",
     "migrations_dir": "migrations"
   }]
 }
