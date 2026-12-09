@@ -164,12 +164,13 @@ class _DuelLobbyPageState extends State<DuelLobbyPage> {
               ],
             ),
             const SizedBox(height: 8),
-            Text(
-              lobby == null || lobby.isHost
-                  ? 'Bu kodu arkadaşına gönder. O girince yarışı sen başlatırsın.'
-                  : 'Oda sahibi başlatınca hepiniz aynı anda başlarsınız.',
-              style: t.bodyLarge!.copyWith(fontSize: 16, height: 1.5),
-            ),
+            if (lobby != null)
+              Text(
+                lobby.isHost
+                    ? 'Bu kodu arkadaşına gönder. O girince yarışı sen başlatırsın.'
+                    : 'Oda sahibi başlatınca hepiniz aynı anda başlarsınız.',
+                style: t.bodyLarge!.copyWith(fontSize: 16, height: 1.5),
+              ),
             const SizedBox(height: 32),
             Eyebrow('Odadakiler${lobby == null ? '' : ' · ${lobby.players.length}'}'),
             const SizedBox(height: 10),
