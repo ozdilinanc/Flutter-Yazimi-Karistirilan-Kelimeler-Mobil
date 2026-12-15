@@ -12,8 +12,8 @@ import android.text.style.StrikethroughSpan
 import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONArray
-import java.time.LocalDate
-import java.time.temporal.ChronoUnit
+import java.util.Calendar
+import java.util.TimeZone
 
 /**
  * "Günün kelimesi" home-screen widget. It picks the word with the same rule
@@ -62,6 +62,23 @@ class WordWidgetProvider : AppWidgetProvider() {
         manager.updateAppWidget(id, views)
     }
 
+    /**
+     * Whole calendar days from 1 January 2026 to today, in local time. Uses
+     * Calendar rather than java.time, which only exists from API 26 (minSdk is 24).
+     */
+    private fun daysSince2026(): Long {
+        val local = Calendar.getInstance()
+        val utc = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(local.get(Calendar.YEAR), local.get(Calendar.MONTH), local.get(Calendar.DAY_OF_MONTH))
+        }
+        val start = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(2026, Calendar.JANUARY, 1)
+        }
+        return (utc.timeInMillis - start.timeInMillis) / 86_400_000L
+    }
+
     private class Entry(val correct: String, val wrong: String, val tip: String)
 
     private fun todaysWord(context: Context): Entry? {
@@ -79,9 +96,8 @@ class WordWidgetProvider : AppWidgetProvider() {
                 candidates.add(Entry(w.getString("correct"), wrong, tip))
             }
             if (candidates.isEmpty()) return null
-            val day = ChronoUnit.DAYS.between(LocalDate.of(2026, 1, 1), LocalDate.now())
-            candidates[(Math.abs(day * 7919) % candidates.size).toInt()]
-        } catch (e: Exception) {
+            candidates[(Math.abs(daysSince2026() * 7919) % candidates.size).toInt()]
+        } catch (e: Throwable) {
             null
         }
     }
