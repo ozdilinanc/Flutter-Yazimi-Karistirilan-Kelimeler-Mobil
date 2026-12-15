@@ -144,11 +144,19 @@ class HttpDuelRepository implements DuelRepository {
   Uri _uri(String path) => Uri.parse('${baseUrl.replaceAll(RegExp(r'/+$'), '')}$path');
 
   Future<http.Response> _send(Future<http.Response> Function() request) async {
+    final http.Response res;
     try {
-      return await request().timeout(_timeout);
+      res = await request().timeout(_timeout);
     } on Exception {
       throw const DuelUnavailable();
     }
+    if (res.statusCode == 429) {
+      throw const DuelUnavailable('Çok sık deneme yapıldı. Bir dakika bekleyip tekrar dene.');
+    }
+    if (res.statusCode == 400 && res.body.contains('"bad_name"')) {
+      throw const DuelUnavailable('Bu takma ad kullanılamaz. Başka bir ad dene.');
+    }
+    return res;
   }
 
   @override

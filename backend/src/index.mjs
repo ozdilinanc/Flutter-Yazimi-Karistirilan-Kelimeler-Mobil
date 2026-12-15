@@ -40,6 +40,49 @@ export function cleanName(value) {
   return value.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
 }
 
+// Nicknames are shown to everyone in the room. Short roots must be a whole
+// word ("Işık" folds to "isik" and must stay allowed); long roots may hide
+// inside a longer word. Keep in step with lib/core/utils/name_filter.dart.
+const BLOCKED_WORDS = new Set([
+  'amk', 'aq', 'amq', 'oc', 'sik', 'sikik', 'got', 'ibne', 'pic', 'yarak', 'mal',
+]);
+const BLOCKED_ROOTS = [
+  'orospu', 'yarrak', 'amcik', 'amina', 'sikerim', 'siktir', 'sikis', 'pezevenk',
+  'kahpe', 'yavsak', 'gavat', 'kaltak', 'serefsiz', 'gotveren', 'ananiskim',
+];
+
+/** Lowercase the Turkish way, drop accents and turn look-alike digits into letters. */
+function fold(value) {
+  return value
+    .replace(/İ/g, 'i')
+    .replace(/I/g, 'ı')
+    .toLowerCase()
+    .replace(/[ıİ]/g, 'i')
+    .replace(/ş/g, 's')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/[âà]/g, 'a')
+    .replace(/[îì]/g, 'i')
+    .replace(/[ûù]/g, 'u')
+    .replace(/0/g, 'o')
+    .replace(/1/g, 'i')
+    .replace(/3/g, 'e')
+    .replace(/4/g, 'a')
+    .replace(/5/g, 's')
+    .replace(/7/g, 't');
+}
+
+/** True if a nickname contains a swear word. */
+export function isOffensive(name) {
+  const folded = fold(String(name ?? ''));
+  const words = folded.split(/[^a-z]+/).filter(Boolean);
+  if (words.some((w) => BLOCKED_WORDS.has(w))) return true;
+  const joined = words.join('');
+  return BLOCKED_ROOTS.some((root) => joined.includes(root));
+}
+
 /** One answer per question: [choice, ms]. choice -1 means time ran out. */
 function validAnswers(answers, total) {
   if (!Array.isArray(answers) || answers.length !== total) return null;
@@ -59,7 +102,7 @@ export function validResult(body) {
   const name = cleanName(body.name);
   const {player, correct, total, millis, points} = body;
   if (!PLAYER.test(player ?? '')) return null;
-  if (!name) return null;
+  if (!name || isOffensive(name)) return null;
   if (![correct, total, millis, points].every(Number.isInteger)) return null;
   if (total < 1 || total > 50 || correct < 0 || correct > total) return null;
   if (millis < 1000 || millis > 3_600_000) return null;
@@ -125,6 +168,13 @@ export default {
     if (!CODE.test(code)) return fail(400, 'bad_code');
     const db = env.DB;
 
+    // Optional per-IP limit on writes (wrangler.jsonc "ratelimits"); polling GETs stay free.
+    if (request.method !== 'GET' && env.WRITE_LIMIT) {
+      const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+      const {success} = await env.WRITE_LIMIT.limit({key: ip});
+      if (!success) return fail(429, 'slow_down');
+    }
+
     const header = request.headers.get('X-Player');
     const viewer = PLAYER.test(header ?? '') ? header : null;
 
@@ -148,6 +198,7 @@ export default {
       const body = await readJson(request);
       const name = cleanName(body?.name);
       if (!PLAYER.test(body?.player ?? '') || !name) return fail(400, 'bad_join');
+      if (isOffensive(name)) return fail(400, 'bad_name');
       const known = await db
         .prepare('SELECT 1 AS x FROM members WHERE code = ? AND player = ?')
         .bind(code, body.player)

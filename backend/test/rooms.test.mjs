@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {test} from 'node:test';
-import worker, {cleanName, validResult} from '../src/index.mjs';
+import worker, {cleanName, isOffensive, validResult} from '../src/index.mjs';
 
-function fixture() {
+function fixture(extraEnv = {}) {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec('PRAGMA foreign_keys = ON');
   for (const f of ['0001_rooms.sql', '0002_answers.sql', '0003_lobby.sql']) {
@@ -37,7 +37,7 @@ function fixture() {
         headers: {'Content-Type': 'application/json', ...headers},
         body: body === undefined ? undefined : JSON.stringify(body),
       }),
-      {DB},
+      {DB, ...extraEnv},
       {},
       clock,
     );
@@ -266,4 +266,31 @@ test('members are removed with their room', async () => {
   advance(15 * 24 * 60 * 60 * 1000);
   await call('PUT', '/v1/rooms/K7MQ2X');
   assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM members').get().n, 0);
+});
+
+test('swear words are refused as nicknames, ordinary names pass', async () => {
+  for (const bad of ['amk', 'Orospu çocuğu', 'S1KT1R', 'ya rrak', 'mal oğlu', 'PİÇ']) {
+    assert.equal(isOffensive(bad), true, bad);
+  }
+  for (const ok of ['Işık', 'Deniz', 'Gökay', 'Maltepeli', 'Pıçak', 'Sıkı Kerem', 'Ayşe 2']) {
+    assert.equal(isOffensive(ok), false, ok);
+  }
+  const {call} = fixture();
+  await call('PUT', '/v1/rooms/JR65MZ');
+  const refused = await join(call, 'JR65MZ', P1, 'siktir git');
+  assert.equal(refused.status, 400);
+  assert.equal(refused.value.error, 'bad_name');
+  assert.equal((await call('POST', '/v1/rooms/JR65MZ/results', result(P1, 'amk'))).status, 400);
+});
+
+test('writes over the per-IP limit get 429, reads are never limited', async () => {
+  let left = 2;
+  const WRITE_LIMIT = {limit: async () => ({success: left-- > 0})};
+  const {call} = fixture({WRITE_LIMIT});
+  assert.equal((await call('PUT', '/v1/rooms/JR65MZ')).status, 200);
+  assert.equal((await join(call, 'JR65MZ', P1, 'Deniz')).status, 200);
+  const third = await join(call, 'JR65MZ', P2, 'Ece');
+  assert.equal(third.status, 429);
+  assert.equal(third.value.error, 'slow_down');
+  assert.equal((await call('GET', '/v1/rooms/JR65MZ')).status, 200);
 });

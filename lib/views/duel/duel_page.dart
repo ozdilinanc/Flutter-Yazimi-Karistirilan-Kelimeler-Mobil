@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/utils/name_filter.dart';
 import '../../core/theme/palette.dart';
 import '../../core/theme/type.dart';
 import '../../data/models/duel.dart';
@@ -45,10 +46,16 @@ class _DuelPageState extends State<DuelPage> {
   String _newCode() => DuelCode.generate(Random.secure().nextInt(1 << 30));
 
   bool _needName() {
-    if (_name.text.trim().isNotEmpty) return false;
+    final name = _name.text.trim();
+    final problem = name.isEmpty
+        ? 'Önce bir takma ad yaz.'
+        : NameFilter.isOffensive(name)
+            ? 'Bu takma ad kullanılamaz. Başka bir ad dene.'
+            : null;
+    if (problem == null) return false;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('Önce bir takma ad yaz.')));
+      ..showSnackBar(SnackBar(content: Text(problem)));
     return true;
   }
 
