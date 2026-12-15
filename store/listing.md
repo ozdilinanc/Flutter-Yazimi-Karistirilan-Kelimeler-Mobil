@@ -33,12 +33,15 @@ Yanlış yaptığın kelimeler tekrar listene girer. Doğru bildiğinde listeden
 KISA PRATİKLER
 Günlük tekrar, "Hangisi doğru?", "Doğru mu, yanlış mı?" ve 60 saniyelik hızlı tur.
 
+ARKADAŞLARINLA YARIŞ
+Bir oda kur, kodu arkadaşlarına gönder, aynı anda başlayın. En fazla 8 kişi aynı soruları çözer, sonunda kimin hangi soruda ne cevap verdiğini görürsünüz.
+
 SÖZLÜK VE KURALLAR
 1000'den fazla kelimenin doğru yazılışı, anlamı ve örnek cümlesi; de/da, ki, mi, ikilemeler, birleşik kelimeler ve kısaltmalar için sade kural sayfaları.
 
-Hesap istemez, reklam yoktur. İlerlemen yalnızca telefonunda saklanır.
+Hesap istemez, reklam yoktur. İlerlemen yalnızca telefonunda saklanır; arkadaşla yarışta yalnızca takma adın ve yarış sonucun sunucuya gider.
 
-Kelimeler ve kurallar TDK Güncel Türkçe Sözlük ve Yazım Kılavuzu esas alınarak hazırlanmıştır.
+Kelimeler ve kurallar TDK Güncel Türkçe Sözlük ve Yazım Kılavuzu esas alınarak hazırlanmıştır. Yazım Ustası bağımsız bir uygulamadır; Türk Dil Kurumu ile bir bağlantısı yoktur.
 ```
 
 ## Anahtar kelimeler (ASO notu)
@@ -51,4 +54,4 @@ yazım kuralları, imla, doğru yazım, tdk, yazımı karıştırılan kelimeler
 
 - Özellik grafiği: `store/feature_graphic.png` (1024×500)
 - Uygulama ikonu: `assets/branding/app_icon.png` (Play için 512×512'ye küçültülebilir)
-- Ekran görüntüleri: telefonda açık temada Bugün, Öğren, bir ders sorusu, cevap açıklaması ve Sözlük ekranlarından alınması önerilir.
+- Ekran görüntüleri: telefonda açık temada Bugün, Öğren, bir ders sorusu, cevap açıklaması, Sözlük ve Arkadaşla yarış sonuç ekranlarından alınması önerilir.

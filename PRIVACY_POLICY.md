@@ -1,32 +1,52 @@
-# Gizlilik Politikası — Yazım Ustası (Yazımı Karıştırılan Kelimeler)
+# Gizlilik Politikası — Yazım Ustası
 
-Son güncelleme: 9 Aralık 2026
+Son güncelleme: 16 Aralık 2026
 
-Bu politika, Google Play'de yayımlanan "Yazımı Karıştırılan Kelimeler" uygulamasının (paket adı `com.asimptot.yazimi_karistirilan_kelimeler`) verilerinizi nasıl ele aldığını açıklar.
+Bu politika, Google Play'de yayımlanan "Yazım Ustası" uygulamasının (paket adı `com.asimptot.yazimi_karistirilan_kelimeler`) verilerinizi nasıl ele aldığını açıklar.
 
-## Topladığımız veriler
+## Kısaca
 
-Uygulama **hiçbir kişisel veri toplamaz, saklamaz veya üçüncü taraflarla paylaşmaz.**
+- Hesap, giriş, reklam, analiz (analytics) veya çökme raporlama aracı yoktur.
+- Dersler, pratikler, sözlük ve ilerlemeniz yalnızca cihazınızda saklanır.
+- Yalnızca **Arkadaşla yarış** özelliğini kullandığınızda, yarışın çalışması için gereken birkaç bilgi sunucumuza gönderilir ve 14 gün sonra silinir.
 
-- Hesap oluşturma, giriş yapma veya ad/e-posta girme yoktur.
-- Test sonuçlarınız, puanınız, günlük seriniz, hata defteriniz ve tema tercihiniz **yalnızca cihazınızda** saklanır. Bu veriler bize gönderilmez.
-- Uygulamada reklam, analiz (analytics) veya çökme raporlama aracı yoktur.
+## Cihazınızda kalan veriler
 
-## İnternet bağlantısı
+Ders ilerlemeniz, puanınız, günlük seriniz, hata listeniz, kaydettiğiniz kelimeler ve tema/ses tercihleriniz yalnızca cihazınızda saklanır. Bu veriler bize gönderilmez.
 
-Uygulama, arayüzde kullanılan yazı tipini (Outfit) ilk açılışta Google Fonts sunucularından indirir. Bu sırada Google, standart bir web isteğinde olduğu gibi IP adresinizi görebilir. Bu istekle kişisel bir bilgi gönderilmez. Ayrıntılar için Google'ın gizlilik politikasına bakabilirsiniz: https://policies.google.com/privacy
+## Arkadaşla yarış özelliğinde gönderilen veriler
+
+Bir yarışma odası kurduğunuzda veya bir odaya katıldığınızda şu bilgiler sunucumuza gönderilir:
+
+| Veri | Neden |
+|---|---|
+| Seçtiğiniz takma ad (en fazla 16 karakter) | Odadaki diğer oyunculara kimin yarıştığını göstermek için |
+| Oyuncu kimliği (uygulamanın bir kez ürettiği rastgele bir sayı) | Aynı oyuncuyu odada tanımak ve oda sahibini belirlemek için |
+| Oda kodu | Oyuncuları aynı yarışmada buluşturmak için |
+| Yarış sonucu: doğru sayısı, süre, puan, her soruya verilen cevap ve cevap süresi | Sonuçları odadaki oyuncularla karşılaştırmak için |
+
+- Takma adınız ve sonucunuz yalnızca aynı oda kodunu bilen oyunculara gösterilir. Oyuncu kimliğiniz kimseye gösterilmez.
+- Gerçek adınızı takma ad olarak yazmak zorunda değilsiniz.
+- Bu bilgiler herhangi bir kişi veya cihaz bilgisiyle eşleştirilmez, reklam ya da profil çıkarma için kullanılmaz, satılmaz ve üçüncü taraflarla paylaşılmaz.
+- Bağlantı HTTPS ile şifrelenir.
+- Odalar ve içindeki tüm bilgiler **14 gün sonra kendiliğinden silinir.**
+
+Sunucu Cloudflare altyapısında çalışır. Her internet isteğinde olduğu gibi Cloudflare, isteği iletebilmek için IP adresinizi görür; biz IP adresinizi saklamayız. Ayrıntılar: https://www.cloudflare.com/privacypolicy/
+
+Bu özelliği hiç kullanmazsanız uygulama internete bağlanmaz.
 
 ## İzinler
 
-Uygulama yalnızca internet erişimi izni ister (yazı tipini indirmek için). Konum, kamera, mikrofon, rehber veya depolama izni istemez.
+Uygulama yalnızca internet erişimi izni ister (Arkadaşla yarış için). Konum, kamera, mikrofon, rehber veya depolama izni istemez.
 
 ## Verilerinizi silme
 
-Tüm veriler cihazınızda durduğundan, uygulamayı kaldırmanız ya da Ayarlar > Uygulamalar üzerinden uygulama verilerini temizlemeniz her şeyi kalıcı olarak siler.
+- Cihazınızdaki veriler: Ayarlar > İlerlemeyi sıfırla, uygulamayı kaldırmak veya Android ayarlarından uygulama verilerini temizlemek hepsini kalıcı olarak siler.
+- Yarış verileri: 14 gün içinde kendiliğinden silinir. Daha önce silinmesini isterseniz oda kodunu aşağıdaki adrese yazmanız yeterlidir.
 
 ## Çocukların gizliliği
 
-Uygulama hiçbir kullanıcıdan, 13 yaş altı çocuklar dahil, kişisel veri toplamaz.
+Uygulama 13 yaş altı çocuklara yönelik değildir ve bilerek 13 yaş altı çocuklardan veri toplamaz.
 
 ## Değişiklikler
 
@@ -34,4 +54,4 @@ Bu politika değişirse güncel hali bu sayfada yayımlanır ve yukarıdaki tari
 
 ## İletişim
 
-Sorularınız için: [iletişim e-posta adresinizi buraya yazın]
+Sorularınız ve silme talepleriniz için: ehadinancozdil@gmail.com

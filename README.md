@@ -9,8 +9,10 @@ Türkçede en sık yanlış yazılan kelimeleri kısa, adım adım ilerleyen der
 - **Öğren:** Bölümlere ayrılmış bir ders yolu. İlk bölüm en sık yapılan dört hata (de/da, ki, mi, kısaltmalar); sonra günlük hayattan başlayıp yabancı kökenli kelimelere, birleşik ve ayrı yazılanlara uzanır. Bir ders %75 doğruyla geçilir ve sıradakini açar.
 - **Bugün:** Kaldığın ders, günün kelimesi ve kısa pratikler (günlük tekrar, hata listesi, "Hangisi doğru?", "Doğru mu, yanlış mı?", 60 saniye).
 - **Sözlük:** 1000'den fazla kelime, kural sayfaları ve kaydedilenler. Türkçe harf sırasıyla sıralama ve aksan duyarsız arama.
+- **Arkadaşla yarış:** Oda kodu paylaşılır, en fazla 8 kişi aynı anda aynı soruları çözer. Sunucu `backend/` içindeki küçük Cloudflare Worker'dır.
+- **Ana ekran widget'ı:** Günün kelimesi (küçük ve geniş boy).
 - Her cevaptan sonra anlam ve kısa bir ipucu. Yanlış yapılan kelimeler tekrar listesine girer, doğru bilinince çıkar.
-- Açık ve koyu tema. Hesap, reklam ve sunucu yok; ilerleme cihazda saklanır.
+- Açık, koyu ve sarı tema. Hesap ve reklam yok; ilerleme cihazda saklanır, yalnızca yarış sonuçları sunucuya gider.
 
 Mağaza metinleri: [store/listing.md](store/listing.md)
 
@@ -30,19 +32,17 @@ lib/
 │   ├── models/      # WordModel, SpellingRuleModel, UserStats, curriculum, practice
 │   └── repositories/# kelimeler, kurallar, istatistik, ders yolu, soru üretici
 ├── viewmodels/      # learn, practice_session, stats, dictionary, time_attack, theme, onboarding
-└── views/           # home, learn, practice, dictionary, progress, settings, onboarding, quiz
+└── views/           # home, learn, practice, dictionary, duel, progress, settings, onboarding, quiz
 ```
-
-Online kapışma ve liderlik tablosu kodu (`views/online`, `*leaderboard*`, `*online*`) ilk sürümde arayüze bağlı değildir.
 
 ## 🔐 Yapılandırma
 
-Backend adresleri derleme anında `--dart-define` ile verilir; APK içine hiçbir ayar dosyası gömülmez. İlk sürüm backend kullanmadığı için varsayılanlar yeterlidir.
+Yarış sunucusunun adresi derleme anında `--dart-define` ile verilebilir; verilmezse `lib/core/config/app_config.dart` içindeki varsayılan kullanılır. Boş verilirse uygulama deneme rakibiyle çalışır.
 
 ```bash
 flutter build appbundle --release --dart-define=APP_ENV=production
-# İleride backend bağlandığında:
-#   --dart-define=API_BASE_URL=https://... --dart-define=SIGNALR_HUB_URL=https://.../gameHub
+# Başka bir sunucuya bağlamak için:
+#   --dart-define=DUEL_SERVER=https://...
 ```
 
 ---
@@ -78,7 +78,7 @@ flutter run
 
 ## 🔒 Gizlilik
 
-Uygulama kişisel veri toplamaz; tüm ilerleme cihazda saklanır. Tam metin: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
+Hesap, reklam ve analiz yok; ilerleme cihazda saklanır. Arkadaşla yarışta takma ad, rastgele oyuncu kimliği ve yarış sonucu sunucuya gider ve 14 günde silinir. Tam metin: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 
 ---
 

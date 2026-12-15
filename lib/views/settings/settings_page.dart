@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/palette.dart';
 import '../../core/sound/sound_service.dart';
@@ -50,8 +51,6 @@ class _SoundToggleState extends State<_SoundToggle> {
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
-
-  static const appVersion = '1.0.0';
 
   @override
   Widget build(BuildContext context) {
@@ -107,10 +106,17 @@ class SettingsPage extends StatelessWidget {
           RowGroup(children: [
             RowTile(
               title: 'Gizlilik',
-              subtitle: 'Hiçbir kişisel veri toplanmaz',
+              subtitle: 'Hesap yok, reklam yok, ilerlemen cihazında',
               onTap: () => _showPrivacy(context),
             ),
-            const RowTile(title: 'Sürüm', trailing: appVersion, showChevron: false),
+            FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (_, snap) => RowTile(
+                title: 'Sürüm',
+                trailing: snap.data?.version ?? '',
+                showChevron: false,
+              ),
+            ),
           ]),
           const SizedBox(height: 20),
           Text(
@@ -165,9 +171,12 @@ class SettingsPage extends StatelessWidget {
             Text('Gizlilik', style: t.titleLarge),
             const SizedBox(height: 12),
             Text(
-              'Hesap yok, reklam yok, analiz aracı yok. İlerlemen yalnızca bu cihazda saklanır ve '
-              'hiçbir yere gönderilmez. Uygulama sadece yazı tiplerini indirmek için internete bağlanır. '
-              'Uygulamayı silmek tüm verileri de siler.',
+              'Hesap yok, reklam yok, analiz aracı yok. Derslerin, istatistiklerin ve hata listen '
+              'yalnızca bu cihazda saklanır.\n\n'
+              'Arkadaşla yarışta takma adın, rastgele bir oyuncu kimliği ve yarış sonucun sunucuya '
+              'gönderilir; takma adını ve sonucunu yalnızca oda kodunu bilenler görür. Odalar 14 gün '
+              'sonra kendiliğinden silinir. Bu özelliği kullanmazsan uygulama internete bağlanmaz.\n\n'
+              'Uygulamayı silmek cihazdaki tüm verileri de siler.',
               style: t.bodyLarge,
             ),
           ],
