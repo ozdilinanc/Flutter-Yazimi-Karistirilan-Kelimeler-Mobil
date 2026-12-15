@@ -39,13 +39,13 @@ Her yeni yüklemede `pubspec.yaml` içindeki `version: 1.0.0+1` satırının `+`
 
 | Alan | Ne girilecek |
 |---|---|
-| Uygulama adı (30 karakter) | Yazımı Karıştırılan Kelimeler |
-| Kısa açıklama | README'deki "Kısa Açıklama" |
-| Tam açıklama | README'deki "Tam Açıklama" |
-| Uygulama ikonu 512x512 | `assets/branding/app_icon.png` dosyasını 512x512'ye küçült |
+| Uygulama adı (30 karakter) | Yazım Ustası: Doğru Yazım |
+| Kısa açıklama | `store/listing.md` içindeki "Kısa açıklama" |
+| Tam açıklama | `store/listing.md` içindeki "Tam açıklama" |
+| Uygulama ikonu 512x512 | `store/app_icon_512.png` |
 | Öne çıkan görsel 1024x500 | `store/feature_graphic.png` |
-| Telefon ekran görüntüleri | En az 2 adet (9:16). Telefonda/emülatörde çekilecek. |
-| Gizlilik politikası URL'si | `PRIVACY_POLICY.md` herkese açık bir adreste yayımlanmalı (ör. GitHub Pages) |
+| Telefon ekran görüntüleri | `store/screenshots/` (6 adet, 9:16) |
+| Gizlilik politikası URL'si | https://ozdilinanc.github.io/Flutter-Yazimi-Karistirilan-Kelimeler-Mobil/ |
 | Kategori | Eğitim |
 | İçerik derecelendirmesi | Anketi doldur. Şiddet veya kumar yok. "Kullanıcılar etkileşim kurabilir mi?" sorusuna **Evet** de: Arkadaşla yarışta oyuncular birbirinin takma adını görür. |
 | Veri güvenliği | Aşağıdaki "Veri güvenliği formu" bölümüne göre doldur |
