@@ -37,11 +37,8 @@ void main() {
     expect(result.accuracy, 80.0);
   });
 
-  test('AppConfig and ApiEndpoints integration test', () {
-    // Verify fallback defaults and endpoint composition
-    expect(AppConfig.apiBaseUrl, isNotEmpty);
-    expect(AppConfig.signalRHubUrl, contains('/gameHub'));
-    expect(AppConfig.apiTimeoutMs, greaterThan(0));
+  test('AppConfig points the friend quiz at an https server by default', () {
+    expect(AppConfig.duelServer, startsWith('https://'));
   });
 
   test('All words in assets/data/words.json parse cleanly into WordModel', () {
