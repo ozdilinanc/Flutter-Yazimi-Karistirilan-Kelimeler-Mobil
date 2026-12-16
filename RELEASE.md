@@ -44,7 +44,7 @@ Her yeni yüklemede `pubspec.yaml` içindeki `version: 1.0.0+1` satırının `+`
 | Tam açıklama | `store/listing.md` içindeki "Tam açıklama" |
 | Uygulama ikonu 512x512 | `store/app_icon_512.png` |
 | Öne çıkan görsel 1024x500 | `store/feature_graphic.png` |
-| Telefon ekran görüntüleri | `store/screenshots/` (6 adet, 9:16) |
+| Telefon ekran görüntüleri | `store/screenshots/` (8 adet, 9:16) |
 | Gizlilik politikası URL'si | https://ozdilinanc.github.io/Flutter-Yazimi-Karistirilan-Kelimeler-Mobil/ |
 | Kategori | Eğitim |
 | İçerik derecelendirmesi | Anketi doldur. Şiddet veya kumar yok. "Kullanıcılar etkileşim kurabilir mi?" sorusuna **Evet** de: Arkadaşla yarışta oyuncular birbirinin takma adını görür. |
