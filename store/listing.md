@@ -17,31 +17,32 @@ Yalnız mı, yanlız mı? Türkçede en sık karıştırılan kelimeleri adım a
 ## Tam açıklama
 
 ```text
-"Yalnız" mı, "yanlız" mı? "Herkes" mi, "herkez" mi? "de" ayrı mı yazılır, bitişik mi?
+"Yalnız" mı, "yanlız" mı? "Herkes" mi, "herkez" mi? "Hiçbir şey" ayrı mı yazılır, bitişik mi? "de" ve "ki" eklerini yazarken hâlâ tereddüt mü ediyorsun?
 
-Doğru Yazım, günlük hayatta en sık yanlış yazılan Türkçe kelimeleri kısa derslerle öğretir. Mesajlaşırken, e-posta yazarken ya da bir sınava hazırlanırken aklına takılan yazımları burada netleştirirsin.
+Doğru Yazım, Türkçede en sık karıştırılan kelimeleri ve yazım kurallarını sıkıcı listeler yerine kısa, akıcı ve kalıcı derslerle öğretir. İster günlük mesajlarında ve e-postalarında hatasız yazmak iste, ister TYT, AYT, KPSS veya LGS Türkçe sorularında yazım kurallarından tek puan bile kaçırmak isteme — günde birkaç dakikan yeter.
 
-ADIM ADIM İLERLEYEN DERSLER
-Önce en çok yapılan dört hatayı (de/da, ki, mi, kısaltmalar) öğrenirsin, sonra günlük hayattan başlayıp yabancı kökenli kelimelere, birleşik sözcüklere ve ayrı yazılanlara uzanan bir yolda ilerlersin. Her ders birkaç dakika sürer.
+• ADIM ADIM ÖĞRENME YOLU
+Önce en çok hata yapılan temel kurallarla (de/da, ki, mi soru eki, şapka/düzeltme işareti, birkaç/her şey) başlarsın; ardından günlük yaşamdan yabancı kökenli sözcüklere, birleşik ve ayrı yazılan kelimelere uzanan düzenli bir yolda ilerlersin.
 
-HER CEVAPTA NEDENİ
-Yanlış yaptığında yalnızca doğru cevabı değil, kelimenin anlamını ve aklında kalacak kısa bir ipucunu görürsün.
+• EZBER DEĞİL, MANTIĞIYLA ÖĞREN
+Her cevaptan sonra yalnızca doğru yazılışı görmekle kalmazsın; kelimenin anlamını ve bir daha unutmaman için kısa, akılda kalıcı ipucunu da okursun.
 
-HATALARIN SENİ BEKLER
-Yanlış yaptığın kelimeler tekrar listene girer. Doğru bildiğinde listeden çıkar.
+• HATALARIN SENİ TAKİP EDER
+Yanlış yaptığın kelimeler otomatik olarak "Hata listem" bölümünde birikir. O kelimeleri tekrar edip doğru bildiğinde listeden çıkar; zayıf noktaların kendiliğinden güçlenir.
 
-KISA PRATİKLER
-Günlük tekrar, "Hangisi doğru?", "Doğru mu, yanlış mı?" ve 60 saniyelik hızlı tur.
+• HIZLI PRATİKLER VE 60 SANİYE MODU
+Vaktin az mı? Günlük tekrar, "Hangisi doğru?", "Doğru mu, yanlış mı?" ve zamana karşı 60 saniyelik hız turuyla reflekslerini test et.
 
-ARKADAŞLARINLA YARIŞ
-Bir oda kur, kodu arkadaşlarına gönder, aynı anda başlayın. En fazla 8 kişi aynı soruları çözer, sonunda kimin hangi soruda ne cevap verdiğini görürsünüz.
+• ARKADAŞLARINLA YARIŞ (EN FAZLA 8 KİŞİ)
+Tek dokunuşla oda kur, 6 karakterlik kodu arkadaşlarına gönder ve aynı anda başla. Herkes aynı 10 soruyu çözer; sonunda sıralamayı ve kimin hangi soruda ne cevap verdiğini birlikte görürsünüz.
 
-SÖZLÜK VE KURALLAR
-1000'den fazla kelimenin doğru yazılışı, anlamı ve örnek cümlesi; de/da, ki, mi, ikilemeler, birleşik kelimeler ve kısaltmalar için sade kural sayfaları.
+• 1000+ KELİMELİK CEP SÖZLÜĞÜ, 22 KURAL VE WİDGET
+1000'den fazla yazımı karıştırılan kelimenin doğru/yanlış hali, anlamı ve örnek cümlesi her an elinin altında. Ayrıca "Günün kelimesi" ana ekran widget'ı ile uygulamayı açmadan bile her gün yeni bir doğru yazılış görürsün.
 
-Hesap istemez, reklam yoktur. İlerlemen yalnızca telefonunda saklanır; arkadaşla yarışta yalnızca takma adın ve yarış sonucun sunucuya gider.
+• REKLAMSIZ, HESAPSIZ, ÇEVRİMDIŞI
+Üyelik yok, dikkat dağıtan reklamlar yok. Açık, koyu ve sarı tema seçenekleriyle tamamen okumaya ve öğrenmeye odaklı. Derslerin, sözlük ve ilerlemen telefonunda saklanır ve internet olmadan çalışır (yalnızca Arkadaşla yarış internet kullanır).
 
-Kelimeler ve kurallar TDK Güncel Türkçe Sözlük ve Yazım Kılavuzu esas alınarak hazırlanmıştır. Doğru Yazım bağımsız bir uygulamadır; Türk Dil Kurumu ile bir bağlantısı yoktur.
+Kelimeler ve kurallar TDK Güncel Türkçe Sözlük ile Yazım Kılavuzu esas alınarak hazırlanmıştır. Doğru Yazım bağımsız bir uygulamadır; Türk Dil Kurumu ile herhangi bir bağlantısı yoktur.
 ```
 
 ## Anahtar kelimeler (ASO notu)
@@ -53,5 +54,5 @@ yazım kuralları, imla, doğru yazım, tdk, yazımı karıştırılan kelimeler
 ## Görseller
 
 - Özellik grafiği: `store/feature_graphic.png` (1024×500)
-- Uygulama ikonu: `assets/branding/app_icon.png` (Play için 512×512'ye küçültülebilir)
-- Ekran görüntüleri: telefonda açık temada Bugün, Öğren, bir ders sorusu, cevap açıklaması, Sözlük ve Arkadaşla yarış sonuç ekranlarından alınması önerilir.
+- Uygulama ikonu: `store/app_icon_512.png` (512×512)
+- Ekran görüntüleri ve vitrin görselleri: `store/screenshots/` (1080×1920, 9:16; 10 görsel, Play Console için önerilen en iyi 8'li: `01_bugun`, `02_ogren`, `09_kurallar`, `04_aciklama`, `05_sozluk`, `06_yarisma`, `07_tuzaklar`, `08_ozellikler`)
