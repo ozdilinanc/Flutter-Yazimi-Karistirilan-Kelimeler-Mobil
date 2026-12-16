@@ -2,7 +2,7 @@
     <!-- Arkadaşla yarış talks to the friend-quiz server (backend/). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="Yazım Ustası"
+        android:label="Doğru Yazım"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

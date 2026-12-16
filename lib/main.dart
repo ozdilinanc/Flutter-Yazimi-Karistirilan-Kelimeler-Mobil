@@ -117,7 +117,7 @@ class YazimiKaristirilanKelimelerApp extends StatelessWidget {
     final themeVm = context.watch<ThemeViewModel>();
 
     return MaterialApp(
-      title: 'Yazım Ustası',
+      title: 'Doğru Yazım',
       debugShowCheckedModeBanner: false,
       theme: themeVm.isSari ? AppTheme.sariTheme : AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,

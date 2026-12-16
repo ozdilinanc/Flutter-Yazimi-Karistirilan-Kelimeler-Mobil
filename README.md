@@ -1,4 +1,4 @@
-# Yazım Ustası
+# Doğru Yazım
 
 Türkçede en sık yanlış yazılan kelimeleri kısa, adım adım ilerleyen derslerle öğreten bir Flutter uygulaması. Öncelik günlük hayattaki yazım; sınava hazırlananlar için de işe yarar.
 

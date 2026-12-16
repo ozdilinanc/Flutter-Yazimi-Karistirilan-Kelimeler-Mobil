@@ -39,7 +39,7 @@ Her yeni yüklemede `pubspec.yaml` içindeki `version: 1.0.0+1` satırının `+`
 
 | Alan | Ne girilecek |
 |---|---|
-| Uygulama adı (30 karakter) | Yazım Ustası: Doğru Yazım |
+| Uygulama adı (30 karakter) | Doğru Yazım: Yazım Kuralları |
 | Kısa açıklama | `store/listing.md` içindeki "Kısa açıklama" |
 | Tam açıklama | `store/listing.md` içindeki "Tam açıklama" |
 | Uygulama ikonu 512x512 | `store/app_icon_512.png` |

@@ -1,8 +1,8 @@
-# Gizlilik Politikası — Yazım Ustası
+# Gizlilik Politikası — Doğru Yazım
 
 Son güncelleme: 16 Aralık 2026
 
-Bu politika, Google Play'de yayımlanan "Yazım Ustası" uygulamasının (paket adı `com.asimptot.yazimi_karistirilan_kelimeler`) verilerinizi nasıl ele aldığını açıklar.
+Bu politika, Google Play'de yayımlanan "Doğru Yazım" uygulamasının (paket adı `com.asimptot.yazimi_karistirilan_kelimeler`) verilerinizi nasıl ele aldığını açıklar.
 
 ## Kısaca
 

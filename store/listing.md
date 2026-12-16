@@ -5,7 +5,7 @@ Play Console'a doğrudan kopyalanabilir.
 ## Uygulama adı (en fazla 30 karakter)
 
 ```text
-Yazım Ustası: Doğru Yazım
+Doğru Yazım: Yazım Kuralları
 ```
 
 ## Kısa açıklama (en fazla 80 karakter)
@@ -19,7 +19,7 @@ Yalnız mı, yanlız mı? Türkçede en sık karıştırılan kelimeleri adım a
 ```text
 "Yalnız" mı, "yanlız" mı? "Herkes" mi, "herkez" mi? "de" ayrı mı yazılır, bitişik mi?
 
-Yazım Ustası, günlük hayatta en sık yanlış yazılan Türkçe kelimeleri kısa derslerle öğretir. Mesajlaşırken, e-posta yazarken ya da bir sınava hazırlanırken aklına takılan yazımları burada netleştirirsin.
+Doğru Yazım, günlük hayatta en sık yanlış yazılan Türkçe kelimeleri kısa derslerle öğretir. Mesajlaşırken, e-posta yazarken ya da bir sınava hazırlanırken aklına takılan yazımları burada netleştirirsin.
 
 ADIM ADIM İLERLEYEN DERSLER
 Önce en çok yapılan dört hatayı (de/da, ki, mi, kısaltmalar) öğrenirsin, sonra günlük hayattan başlayıp yabancı kökenli kelimelere, birleşik sözcüklere ve ayrı yazılanlara uzanan bir yolda ilerlersin. Her ders birkaç dakika sürer.
@@ -41,7 +41,7 @@ SÖZLÜK VE KURALLAR
 
 Hesap istemez, reklam yoktur. İlerlemen yalnızca telefonunda saklanır; arkadaşla yarışta yalnızca takma adın ve yarış sonucun sunucuya gider.
 
-Kelimeler ve kurallar TDK Güncel Türkçe Sözlük ve Yazım Kılavuzu esas alınarak hazırlanmıştır. Yazım Ustası bağımsız bir uygulamadır; Türk Dil Kurumu ile bir bağlantısı yoktur.
+Kelimeler ve kurallar TDK Güncel Türkçe Sözlük ve Yazım Kılavuzu esas alınarak hazırlanmıştır. Doğru Yazım bağımsız bir uygulamadır; Türk Dil Kurumu ile bir bağlantısı yoktur.
 ```
 
 ## Anahtar kelimeler (ASO notu)
