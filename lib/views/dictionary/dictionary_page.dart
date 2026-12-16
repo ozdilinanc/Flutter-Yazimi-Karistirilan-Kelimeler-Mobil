@@ -146,7 +146,7 @@ class _WordsTab extends StatelessWidget {
                 label: Text(c),
                 selected: selected,
                 labelStyle: t.bodySmall!.copyWith(
-                  color: selected ? p.onInk : p.ink,
+                  color: selected && !p.bold ? p.onInk : p.ink,
                   fontWeight: FontWeight.w500,
                 ),
                 onSelected: (_) => vm.setCategory(c),
@@ -272,7 +272,7 @@ class _MyListsTabState extends State<_MyListsTab> {
           label: Text(label),
           selected: selected,
           labelStyle: t.bodySmall!.copyWith(
-            color: selected ? p.onInk : p.ink,
+            color: selected && !p.bold ? p.onInk : p.ink,
             fontWeight: FontWeight.w500,
           ),
           onSelected: (_) => onTap(),

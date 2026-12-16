@@ -26,6 +26,7 @@ class StatsRepository {
     int highClassic = current.highClassicScore;
     int highTrueFalse = current.highTrueFalseScore;
     int highTimeAttack = current.highTimeAttackScore;
+    int bestTimeAttackCorrect = current.bestTimeAttackCorrect;
 
     switch (result.mode) {
       case QuizGameMode.classic:
@@ -37,6 +38,7 @@ class StatsRepository {
         break;
       case QuizGameMode.timeAttack:
         highTimeAttack = max(highTimeAttack, result.score);
+        bestTimeAttackCorrect = max(bestTimeAttackCorrect, result.correctCount);
         break;
     }
 
@@ -89,6 +91,7 @@ class StatsRepository {
       highClassicScore: highClassic,
       highTrueFalseScore: highTrueFalse,
       highTimeAttackScore: highTimeAttack,
+      bestTimeAttackCorrect: bestTimeAttackCorrect,
       maxCombo: newMaxCombo,
       mistakeCounts: newMistakes,
       currentStreakDays: newCurrentStreak,

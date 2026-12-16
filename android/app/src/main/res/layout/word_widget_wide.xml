@@ -28,7 +28,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Yazım Ustası"
+            android:text="Doğru Yazım"
             android:textColor="#4B4A45"
             android:textSize="11sp" />
     </LinearLayout>

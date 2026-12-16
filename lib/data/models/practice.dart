@@ -4,6 +4,9 @@ enum QuestionKind {
   /// Two spellings, pick the right one.
   choice,
 
+  /// Four spellings (three right, one wrong), pick the misspelled one.
+  findWrong,
+
   /// One spelling shown, judge it right or wrong.
   judge,
 
@@ -39,12 +42,13 @@ class PracticeQuestion {
 
   String get prompt => switch (kind) {
         QuestionKind.choice => 'Hangisi doğru yazılmış?',
+        QuestionKind.findWrong => 'Hangisinin yazımı yanlış?',
         QuestionKind.judge => 'Bu yazım doğru mu?',
         QuestionKind.sentence => 'Bu cümlenin yazımı doğru mu?',
       };
 }
 
-enum SessionKind { lesson, daily, review, quickChoice, quickJudge, duel }
+enum SessionKind { lesson, daily, review, quickChoice, quickFindWrong, quickJudge, duel }
 
 class SessionOutcome {
   final SessionKind kind;

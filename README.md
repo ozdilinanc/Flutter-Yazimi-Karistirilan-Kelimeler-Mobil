@@ -8,7 +8,7 @@ Türkçede en sık yanlış yazılan kelimeleri kısa, adım adım ilerleyen der
 
 - **Öğren:** Bölümlere ayrılmış bir ders yolu. İlk bölüm en sık yapılan dört hata (de/da, ki, mi, kısaltmalar); sonra günlük hayattan başlayıp yabancı kökenli kelimelere, birleşik ve ayrı yazılanlara uzanır. Bir ders %75 doğruyla geçilir ve sıradakini açar.
 - **Bugün:** Kaldığın ders, günün kelimesi ve kısa pratikler (günlük tekrar, hata listesi, "Hangisi doğru?", "Doğru mu, yanlış mı?", 60 saniye).
-- **Sözlük:** 1000'den fazla kelime, kural sayfaları ve kaydedilenler. Türkçe harf sırasıyla sıralama ve aksan duyarsız arama.
+- **Sözlük:** 1500'den fazla kelime, kural sayfaları ve kaydedilenler. Türkçe harf sırasıyla sıralama ve aksan duyarsız arama.
 - **Arkadaşla yarış:** Oda kodu paylaşılır, en fazla 8 kişi aynı anda aynı soruları çözer. Sunucu `backend/` içindeki küçük Cloudflare Worker'dır.
 - **Ana ekran widget'ı:** Günün kelimesi (küçük ve geniş boy).
 - Her cevaptan sonra anlam ve kısa bir ipucu. Yanlış yapılan kelimeler tekrar listesine girer, doğru bilinince çıkar.

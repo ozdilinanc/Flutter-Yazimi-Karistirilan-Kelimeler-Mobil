@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -52,7 +53,7 @@ void main() {
     await t.pump(d);
   }
 
-  Future<ValueNotifier<bool?>> open(WidgetTester t, _LobbyRepo repo) async {
+  Future<ValueNotifier<bool?>> open(WidgetTester t, _LobbyRepo repo, {DuelSeries? series}) async {
     final result = ValueNotifier<bool?>(null);
     t.view.physicalSize = const Size(1125, 2436);
     t.view.devicePixelRatio = 3;
@@ -63,7 +64,13 @@ void main() {
         builder: (context) => TextButton(
           onPressed: () async => result.value = await Navigator.of(context).push<bool>(
             MaterialPageRoute(
-              builder: (_) => DuelLobbyPage(code: 'JR65MZ', name: 'Deniz', repository: repo, now: () => clock),
+              builder: (_) => DuelLobbyPage(
+                code: 'JR65MZ',
+                name: 'Deniz',
+                repository: repo,
+                series: series,
+                now: () => clock,
+              ),
             ),
           ),
           child: const Text('aç'),
@@ -138,5 +145,53 @@ void main() {
     await t.pageBack();
     await t.pumpAndSettle();
     expect(result.value, isNull);
+  });
+
+  testWidgets('copy button copies only the 6-character code', (t) async {
+    String? copied;
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      },
+    );
+    addTearDown(() => t.binding.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, null));
+
+    await open(t, _LobbyRepo(['Deniz']));
+    await t.tap(find.text('Kodu kopyala'));
+    await t.pump();
+    expect(copied, 'JR65MZ');
+  });
+
+  testWidgets('rematch lobby shows series score and waiting rival until they join', (t) async {
+    const series = DuelSeries(
+      roundsPlayed: 1,
+      standings: [
+        DuelSeriesEntry(name: 'Deniz', isMe: true, wins: 1, totalPoints: 1400, totalCorrect: 8, totalQuestions: 10),
+        DuelSeriesEntry(name: 'Ece', isMe: false, wins: 0, totalPoints: 1000, totalCorrect: 6, totalQuestions: 10),
+      ],
+    );
+    final repo = _LobbyRepo(['Deniz']);
+    await open(t, repo, series: series);
+
+    expect(find.text('RÖVANŞ · 2. TUR'), findsOneWidget);
+    expect(find.text('Öndesin.'), findsOneWidget);
+    expect(find.text('1400 puan'), findsOneWidget);
+    expect(find.text('1000 puan'), findsOneWidget);
+    expect(find.text('bekleniyor…'), findsOneWidget);
+    expect(find.text('Rakibin rövanşa katılması bekleniyor…'), findsOneWidget);
+
+    repo.players = ['Deniz', 'Ece'];
+    await advance(t, const Duration(seconds: 2));
+    await t.pump();
+
+    expect(find.text('bekleniyor…'), findsNothing);
+    expect(find.text('hazır'), findsOneWidget);
+    expect(find.text('2. Turu başlat'), findsOneWidget);
+    expect(t.takeException(), isNull);
   });
 }

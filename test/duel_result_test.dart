@@ -72,15 +72,23 @@ DuelRun runOf(int correct) {
   );
 }
 
-Widget host(int myCorrect, List<DuelPlayer> others, {bool fail = false, _FakeRepo? repo}) {
+Widget host(
+  int myCorrect,
+  List<DuelPlayer> others, {
+  bool fail = false,
+  _FakeRepo? repo,
+  DuelSeries? series,
+}) {
   return MaterialApp(
     theme: AppTheme.sariTheme,
     home: Scaffold(
       body: DuelResultPage(
+        key: UniqueKey(),
         code: 'JR65MZ',
         name: 'Deniz',
         run: runOf(myCorrect),
         repository: repo ?? _FakeRepo(others, fail: fail),
+        series: series,
         onRematch: () {},
         onDone: () {},
       ),
@@ -198,5 +206,42 @@ void main() {
     await t.pump();
     expect(find.text('Rövanşa katıl'), findsOneWidget);
     expect(find.textContaining('rövanş odası açtı'), findsOneWidget);
+  });
+
+  testWidgets('shows cumulative series card when series has prior rounds', (t) async {
+    const prior = DuelSeries(
+      roundsPlayed: 1,
+      standings: [
+        DuelSeriesEntry(name: 'Deniz', isMe: true, wins: 1, totalPoints: 1400, totalCorrect: 8, totalQuestions: 10),
+        DuelSeriesEntry(name: 'Ece', isMe: false, wins: 0, totalPoints: 1000, totalCorrect: 6, totalQuestions: 10),
+      ],
+    );
+    await show(t, host(9, [rival(960)], series: prior));
+    expect(find.text('SERI DURUMU · 2 TUR'), findsOneWidget);
+    expect(find.text('Sen 2 — 0 Ece'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('shows minimalist Sorular comparison only when rival answers exist', (t) async {
+    await show(t, host(9, [rival(960)]));
+    expect(find.text('SORULAR'), findsNothing);
+
+    final withAnswers = DuelPlayer(
+      name: 'Ece',
+      correct: 6,
+      total: 10,
+      time: const Duration(seconds: 50),
+      points: 960,
+      answers: [for (var i = 0; i < 10; i++) DuelAnswer(i < 6 ? 0 : 1, 3000)],
+    );
+    await show(t, host(9, [withAnswers]));
+    await t.scrollUntilVisible(
+      find.text('SORULAR'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('SORULAR'), findsOneWidget);
+    expect(find.text('10 soru'), findsOneWidget);
+    expect(t.takeException(), isNull);
   });
 }

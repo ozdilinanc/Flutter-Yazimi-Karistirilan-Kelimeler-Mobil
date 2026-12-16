@@ -1,4 +1,4 @@
-/// Central environment configuration for Yazım Ustası.
+/// Central environment configuration for Doğru Yazım.
 ///
 /// Values are injected at build time with `--dart-define`, e.g.
 /// `flutter build appbundle --dart-define=APP_ENV=production`.

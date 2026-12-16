@@ -15,6 +15,7 @@ class DuelLobbyPage extends StatefulWidget {
   final String code;
   final String name;
   final DuelRepository repository;
+  final DuelSeries? series;
 
   /// The clock the countdown reads; tests swap it.
   final DateTime Function() now;
@@ -24,6 +25,7 @@ class DuelLobbyPage extends StatefulWidget {
     required this.code,
     required this.name,
     required this.repository,
+    this.series,
     this.now = DateTime.now,
   });
 
@@ -111,6 +113,21 @@ class _DuelLobbyPageState extends State<DuelLobbyPage> {
     }
   }
 
+  void _copyCode() {
+    Clipboard.setData(ClipboardData(text: widget.code));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(const SnackBar(content: Text('Oda kodu kopyalandı.')));
+  }
+
+  void _copyInvite() {
+    Clipboard.setData(ClipboardData(
+        text: 'Doğru Yazım\'da yarışalım! Oda kodu: ${widget.code}'));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(const SnackBar(content: Text('Davet mesajı kopyalandı.')));
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
@@ -121,13 +138,19 @@ class _DuelLobbyPageState extends State<DuelLobbyPage> {
         ? (_startAt!.difference(widget.now()).inMilliseconds / 1000).ceil().clamp(0, 99)
         : 0;
     final canStart = lobby != null && lobby.isHost && lobby.players.length >= 2 && !counting;
+    final series = widget.series;
+    final isRematch = series != null && series.hasRounds;
 
     return Scaffold(
       appBar: AppBar(),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
         children: [
-          Eyebrow(counting ? 'Başlıyor' : 'Oda'),
+          Eyebrow(counting
+              ? 'Başlıyor'
+              : isRematch
+                  ? 'Rövanş · ${series.nextRoundNumber}. Tur'
+                  : 'Oda'),
           const SizedBox(height: 14),
           if (counting) ...[
             const SizedBox(height: 40),
@@ -141,27 +164,112 @@ class _DuelLobbyPageState extends State<DuelLobbyPage> {
             Center(
               child: Text('10 soru, her biri 10 saniye.', style: t.bodyLarge),
             ),
+          ] else if (isRematch) ...[
+            Text(_rematchHeadline(series),
+                style: AppType.serif(size: 32, color: p.ink, height: 1.2)),
+            const SizedBox(height: 16),
+            _SeriesScoreboard(series: series),
+            const SizedBox(height: 28),
+            Eyebrow('Rövanşa hazır${lobby == null ? '' : ' · ${lobby.players.length}'}'),
+            const SizedBox(height: 10),
+            if (lobby == null && _error == null)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (lobby != null)
+              _RematchPlayersCard(
+                lobby: lobby,
+                myName: widget.name,
+                series: series,
+              ),
+            const SizedBox(height: 16),
+            PaperCard(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: InkWell(
+                      onTap: _copyCode,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Text(
+                          'Oda kodu · ${widget.code}',
+                          style: t.bodyMedium!.copyWith(
+                            color: p.ink,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _copyCode,
+                    child: const Text('Kodu kopyala'),
+                  ),
+                ],
+              ),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 14),
+              Text(_error!, style: t.bodyMedium!.copyWith(color: p.red)),
+            ] else if (_failures >= 2) ...[
+              const SizedBox(height: 14),
+              Text('Bağlantı koptu, tekrar deniyorum…', style: t.bodyMedium),
+            ],
+            const SizedBox(height: 28),
+            if (lobby != null && lobby.isHost)
+              FilledButton(
+                onPressed: canStart && !_starting ? _start : null,
+                child: _starting
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2.4),
+                      )
+                    : Text(canStart
+                        ? '${series.nextRoundNumber}. Turu başlat'
+                        : 'Rakibin rövanşa katılması bekleniyor…'),
+              )
+            else if (lobby != null)
+              Center(
+                child: Text(
+                  'Oda sahibi ${series.nextRoundNumber}. turu başlatınca başlayacak…',
+                  style: t.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+              ),
           ] else ...[
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    widget.code,
-                    style: AppType.serif(size: 48, color: p.ink, weight: FontWeight.w600)
-                        .copyWith(letterSpacing: 6),
+                  child: GestureDetector(
+                    onTap: _copyCode,
+                    child: Text(
+                      widget.code,
+                      style: AppType.serif(size: 48, color: p.ink, weight: FontWeight.w600)
+                          .copyWith(letterSpacing: 6),
+                    ),
                   ),
                 ),
                 TextButton(
-                  onPressed: () {
-                    Clipboard.setData(ClipboardData(
-                        text: 'Yazım Ustası\'nda yarışalım! Kodum: ${widget.code}'));
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(const SnackBar(content: Text('Kopyalandı.')));
-                  },
-                  child: const Text('Kopyala'),
+                  onPressed: _copyCode,
+                  child: const Text('Kodu kopyala'),
                 ),
               ],
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: _copyInvite,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                icon: const Icon(Icons.share_outlined, size: 16),
+                label: const Text('Davet mesajı kopyala'),
+              ),
             ),
             const SizedBox(height: 8),
             if (lobby != null)
@@ -224,6 +332,183 @@ class _DuelLobbyPageState extends State<DuelLobbyPage> {
               )
             else if (lobby != null)
               Center(child: Text('Oda sahibi bekleniyor…', style: t.bodyMedium)),
+          ],
+        ],
+      ),
+    );
+  }
+
+  String _rematchHeadline(DuelSeries series) {
+    if (!series.isHeadToHead) return 'Seri devam ediyor.';
+    final me = series.me;
+    final rival = series.topRival;
+    if (me == null || rival == null) return 'Seri devam ediyor.';
+    if (me.wins > rival.wins) return 'Öndesin.';
+    if (me.wins < rival.wins) return 'Geridesin.';
+    return 'Skor eşit.';
+  }
+}
+
+class _SeriesScoreboard extends StatelessWidget {
+  final DuelSeries series;
+  const _SeriesScoreboard({required this.series});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    if (series.isHeadToHead && series.me != null && series.topRival != null) {
+      final me = series.me!;
+      final rival = series.topRival!;
+      final meColor = me.wins > rival.wins
+          ? p.green
+          : me.wins < rival.wins
+              ? p.red
+              : p.ink;
+      return PaperCard(
+        color: p.bold ? p.tint(0) : null,
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Eyebrow('Sen'),
+                      const SizedBox(height: 6),
+                      Text('${me.wins}',
+                          style: AppType.serif(size: 52, color: meColor, weight: FontWeight.w600)),
+                      Text('${me.totalPoints} puan', style: t.bodySmall),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Text('—', style: AppType.serif(size: 32, color: p.inkFaint)),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Eyebrow(rival.name),
+                      const SizedBox(height: 6),
+                      Text('${rival.wins}',
+                          style: AppType.serif(size: 52, color: p.ink, weight: FontWeight.w600)),
+                      Text('${rival.totalPoints} puan', style: t.bodySmall),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Divider(color: p.hairline),
+            const SizedBox(height: 10),
+            Text('${series.roundsPlayed} tur oynandı', style: t.bodySmall),
+          ],
+        ),
+      );
+    }
+
+    return PaperCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          for (var i = 0; i < series.standings.length; i++) ...[
+            if (i > 0) const Divider(indent: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 28,
+                    child: Text('${i + 1}', style: AppType.serif(size: 20, color: p.inkFaint)),
+                  ),
+                  Expanded(
+                    child: Text(
+                      series.standings[i].isMe
+                          ? '${series.standings[i].name} (sen)'
+                          : series.standings[i].name,
+                      style: AppType.serif(
+                        size: 18,
+                        color: p.ink,
+                        weight: series.standings[i].isMe ? FontWeight.w600 : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '${series.standings[i].wins} galibiyet · ${series.standings[i].totalPoints} puan',
+                    style: t.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _RematchPlayersCard extends StatelessWidget {
+  final DuelLobby lobby;
+  final String myName;
+  final DuelSeries series;
+  const _RematchPlayersCard({
+    required this.lobby,
+    required this.myName,
+    required this.series,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final t = Theme.of(context).textTheme;
+    final joinedLower = {for (final n in lobby.players) n.toLowerCase()};
+    final waiting = [
+      for (final s in series.standings)
+        if (!s.isMe && !joinedLower.contains(s.name.toLowerCase())) s.name,
+    ];
+
+    return PaperCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          for (var i = 0; i < lobby.players.length; i++) ...[
+            if (i > 0) const Divider(indent: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              child: Row(
+                children: [
+                  Icon(Icons.check_circle_rounded, size: 18, color: p.green),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(lobby.players[i], style: AppType.serif(size: 20, color: p.ink)),
+                  ),
+                  Text(
+                    lobby.players[i] == myName ? 'sen · hazır' : 'hazır',
+                    style: t.bodySmall!.copyWith(color: p.green),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          for (final name in waiting) ...[
+            if (lobby.players.isNotEmpty || waiting.indexOf(name) > 0) const Divider(indent: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              child: Row(
+                children: [
+                  Icon(Icons.hourglass_top_rounded, size: 18, color: p.inkFaint),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(name, style: AppType.serif(size: 20, color: p.inkFaint)),
+                  ),
+                  Text('bekleniyor…', style: t.bodySmall!.copyWith(color: p.inkFaint)),
+                ],
+              ),
+            ),
           ],
         ],
       ),

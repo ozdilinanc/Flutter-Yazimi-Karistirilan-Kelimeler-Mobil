@@ -24,6 +24,12 @@ class _TimeAttackPageState extends State<TimeAttackPage> {
   bool _started = false;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _vm.loadBest());
+  }
+
+  @override
   void dispose() {
     // Covers the system back gesture too: never leave the clock running.
     if (!_vm.isGameOver) _vm.abandonGame(notify: false);
@@ -43,11 +49,20 @@ class _TimeAttackPageState extends State<TimeAttackPage> {
 
     Widget body;
     if (!_started) {
-      body = _Intro(onStart: _start, onClose: () => Navigator.pop(context));
+      body = _Intro(
+        bestCorrect: vm.bestCorrect,
+        onStart: _start,
+        onClose: () => Navigator.pop(context),
+      );
     } else if (vm.isGameOver && vm.lastResult != null) {
       final r = vm.lastResult!;
+      final highlight = vm.isNewRecord
+          ? 'Yeni rekor · ${r.correctCount} doğru'
+          : (vm.bestCorrect > 0 ? 'Rekorun: ${vm.bestCorrect} doğru' : null);
       body = SessionResultView(
         title: '60 saniye',
+        highlight: highlight,
+        showRetry: true,
         outcome: SessionOutcome(
           kind: SessionKind.quickChoice,
           total: r.totalQuestions,
@@ -126,14 +141,31 @@ class _TimeAttackPageState extends State<TimeAttackPage> {
                         ],
                         const Spacer(),
                         Center(
-                          child: Text.rich(
-                            TextSpan(children: [
-                              TextSpan(
-                                text: '${vm.correctCount}',
-                                style: AppType.serif(size: 40, color: p.ink),
+                          child: Column(
+                            children: [
+                              Text.rich(
+                                TextSpan(children: [
+                                  TextSpan(
+                                    text: '${vm.correctCount}',
+                                    style: AppType.serif(size: 40, color: p.ink),
+                                  ),
+                                  TextSpan(text: '  doğru', style: t.bodyMedium),
+                                ]),
                               ),
-                              TextSpan(text: '  doğru', style: t.bodyMedium),
-                            ]),
+                              if (vm.isNewRecord)
+                                Text(
+                                  'Yeni rekor!',
+                                  style: t.bodySmall!.copyWith(
+                                    color: p.green,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                )
+                              else if (vm.previousBest > 0)
+                                Text(
+                                  'Rekor: ${vm.previousBest}',
+                                  style: t.bodySmall!.copyWith(color: p.inkMuted),
+                                ),
+                            ],
                           ),
                         ),
                       ],
@@ -187,9 +219,14 @@ class _FastOption extends StatelessWidget {
 }
 
 class _Intro extends StatelessWidget {
+  final int bestCorrect;
   final VoidCallback onStart;
   final VoidCallback onClose;
-  const _Intro({required this.onStart, required this.onClose});
+  const _Intro({
+    required this.bestCorrect,
+    required this.onStart,
+    required this.onClose,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -215,6 +252,13 @@ class _Intro extends StatelessWidget {
                       style: t.bodyLarge),
                   const SizedBox(height: 8),
                   Text('Her yanlış cevap iki saniye götürür.', style: t.bodyMedium),
+                  if (bestCorrect > 0) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      'Rekorun: $bestCorrect doğru',
+                      style: t.titleMedium!.copyWith(color: p.ink),
+                    ),
+                  ],
                 ],
               ),
             ),

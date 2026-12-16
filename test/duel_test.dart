@@ -42,6 +42,65 @@ void main() {
       expect(DuelCode.normalize('K7MQ2'), isNull);
       expect(DuelCode.normalize('K7MQ2O'), isNull); // O is not in the alphabet
     });
+
+    test('extract finds codes inside invite messages without false positives', () {
+      expect(DuelCode.extract('K7MQ2X'), 'K7MQ2X');
+      expect(DuelCode.extract(' k7mq2x '), 'K7MQ2X');
+      expect(
+        DuelCode.extract('Doğru Yazım\'da yarışalım! Oda kodu: K7MQ2X'),
+        'K7MQ2X',
+      );
+      expect(
+        DuelCode.extract('Yazım Ustası\'nda yarışalım! Kodum: H3PA9C'),
+        'H3PA9C',
+      );
+      expect(
+        DuelCode.extract('Herkes burada mı? Kod: ABCEFG'),
+        'ABCEFG',
+      );
+      expect(DuelCode.extract('Herkes geliyor'), isNull);
+      expect(DuelCode.extract('merhaba dünya'), isNull);
+    });
+  });
+
+  group('series tracking', () {
+    test('records wins, losses, draws, and group standings across rounds', () {
+      const empty = DuelSeries.empty();
+      expect(empty.recordRound(player(1000), const []).hasRounds, isFalse);
+
+      final r1 = empty.recordRound(
+        const DuelPlayer(name: 'Deniz', correct: 8, total: 10, time: Duration(seconds: 40), points: 1400),
+        const [DuelPlayer(name: 'Ece', correct: 6, total: 10, time: Duration(seconds: 45), points: 1000)],
+      );
+      expect(r1.roundsPlayed, 1);
+      expect(r1.nextRoundNumber, 2);
+      expect(r1.isHeadToHead, isTrue);
+      expect(r1.me!.wins, 1);
+      expect(r1.topRival!.wins, 0);
+
+      // Draw within 25 points: neither gets a win, points still accumulate.
+      final r2 = r1.recordRound(
+        const DuelPlayer(name: 'Deniz', correct: 7, total: 10, time: Duration(seconds: 40), points: 1100),
+        const [DuelPlayer(name: 'Ece', correct: 7, total: 10, time: Duration(seconds: 39), points: 1110)],
+      );
+      expect(r2.roundsPlayed, 2);
+      expect(r2.me!.wins, 1);
+      expect(r2.me!.totalPoints, 2500);
+      expect(r2.topRival!.wins, 0);
+      expect(r2.topRival!.totalPoints, 2110);
+
+      // 3-player group round
+      final r3 = const DuelSeries.empty().recordRound(
+        const DuelPlayer(name: 'Deniz', correct: 7, total: 10, time: Duration(seconds: 40), points: 1100),
+        const [
+          DuelPlayer(name: 'Ece', correct: 9, total: 10, time: Duration(seconds: 30), points: 1600),
+          DuelPlayer(name: 'Mert', correct: 5, total: 10, time: Duration(seconds: 50), points: 800),
+        ],
+      );
+      expect(r3.isHeadToHead, isFalse);
+      expect(r3.standings.first.name, 'Ece');
+      expect(r3.standings.first.wins, 1);
+    });
   });
 
   group('points', () {

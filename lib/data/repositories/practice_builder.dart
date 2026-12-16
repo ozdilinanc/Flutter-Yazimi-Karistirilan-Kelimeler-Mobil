@@ -116,6 +116,43 @@ class PracticeBuilder {
         .toList();
   }
 
+  /// Four spellings per question: three correct words and one misspelled
+  /// target word. The user picks the misspelled one.
+  Future<List<PracticeQuestion>> findWrong({int count = sessionLength}) async {
+    final all = [...await words.getAllWords()]..shuffle(_rng);
+    if (all.length < 4) return const [];
+
+    final questions = <PracticeQuestion>[];
+    for (final target in all) {
+      if (questions.length >= count) break;
+      final wrong = target.primaryWrong;
+      if (wrong.isEmpty) continue;
+
+      final used = <String>{
+        target.correct.toLowerCase(),
+        wrong.toLowerCase(),
+      };
+      final distractors = <String>[];
+      // Pick 3 distinct correct words from random starting offsets.
+      final start = _rng.nextInt(all.length);
+      for (var offset = 0; offset < all.length && distractors.length < 3; offset++) {
+        final cand = all[(start + offset) % all.length].correct;
+        final lower = cand.toLowerCase();
+        if (used.add(lower)) distractors.add(cand);
+      }
+      if (distractors.length < 3) continue;
+
+      final options = <String>[wrong, ...distractors]..shuffle(_rng);
+      questions.add(PracticeQuestion(
+        kind: QuestionKind.findWrong,
+        options: options,
+        correctIndex: options.indexOf(wrong),
+        word: target,
+      ));
+    }
+    return questions;
+  }
+
   PracticeQuestion choice(WordModel w) {
     final correctFirst = _rng.nextBool();
     return PracticeQuestion(

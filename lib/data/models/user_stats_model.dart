@@ -5,6 +5,7 @@ class UserStatsModel {
   final int highClassicScore;
   final int highTrueFalseScore;
   final int highTimeAttackScore;
+  final int bestTimeAttackCorrect;
   final int maxCombo;
   final List<String> favoriteWordIds;
   final Map<String, int> mistakeCounts; // wordId -> count
@@ -23,6 +24,7 @@ class UserStatsModel {
     this.highClassicScore = 0,
     this.highTrueFalseScore = 0,
     this.highTimeAttackScore = 0,
+    this.bestTimeAttackCorrect = 0,
     this.maxCombo = 0,
     this.favoriteWordIds = const [],
     this.mistakeCounts = const {},
@@ -58,6 +60,7 @@ class UserStatsModel {
     int? highClassicScore,
     int? highTrueFalseScore,
     int? highTimeAttackScore,
+    int? bestTimeAttackCorrect,
     int? maxCombo,
     List<String>? favoriteWordIds,
     Map<String, int>? mistakeCounts,
@@ -74,6 +77,7 @@ class UserStatsModel {
       highClassicScore: highClassicScore ?? this.highClassicScore,
       highTrueFalseScore: highTrueFalseScore ?? this.highTrueFalseScore,
       highTimeAttackScore: highTimeAttackScore ?? this.highTimeAttackScore,
+      bestTimeAttackCorrect: bestTimeAttackCorrect ?? this.bestTimeAttackCorrect,
       maxCombo: maxCombo ?? this.maxCombo,
       favoriteWordIds: favoriteWordIds ?? this.favoriteWordIds,
       mistakeCounts: mistakeCounts ?? this.mistakeCounts,
@@ -93,6 +97,7 @@ class UserStatsModel {
       highClassicScore: json['highClassicScore'] as int? ?? 0,
       highTrueFalseScore: json['highTrueFalseScore'] as int? ?? 0,
       highTimeAttackScore: json['highTimeAttackScore'] as int? ?? 0,
+      bestTimeAttackCorrect: json['bestTimeAttackCorrect'] as int? ?? 0,
       maxCombo: json['maxCombo'] as int? ?? 0,
       favoriteWordIds: (json['favoriteWordIds'] as List<dynamic>?)
               ?.map((e) => e.toString())
@@ -123,6 +128,7 @@ class UserStatsModel {
       'highClassicScore': highClassicScore,
       'highTrueFalseScore': highTrueFalseScore,
       'highTimeAttackScore': highTimeAttackScore,
+      'bestTimeAttackCorrect': bestTimeAttackCorrect,
       'maxCombo': maxCombo,
       'favoriteWordIds': favoriteWordIds,
       'mistakeCounts': mistakeCounts,

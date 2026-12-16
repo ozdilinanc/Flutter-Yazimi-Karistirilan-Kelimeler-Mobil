@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/foundation.dart';
 import '../data/models/quiz_session_model.dart';
 import '../data/models/word_model.dart';
@@ -61,6 +62,20 @@ class TimeAttackViewModel extends ChangeNotifier {
   int? get feedbackOptionIndex => _feedbackOptionIndex;
   bool? get isFeedbackCorrect => _isFeedbackCorrect;
 
+  int _bestCorrect = 0;
+  int get bestCorrect => _bestCorrect;
+
+  int _previousBest = 0;
+  int get previousBest => _previousBest;
+
+  bool get isNewRecord => _correctCount > 0 && _correctCount > _previousBest;
+
+  Future<void> loadBest() async {
+    final stats = await statsRepository.getStats();
+    _bestCorrect = stats.bestTimeAttackCorrect;
+    notifyListeners();
+  }
+
   Future<void> startGame() async {
     _timer?.cancel();
     _secondsRemaining = initialDurationSeconds;
@@ -78,8 +93,12 @@ class TimeAttackViewModel extends ChangeNotifier {
     _isFeedbackCorrect = null;
     notifyListeners();
 
+    final stats = await statsRepository.getStats();
+    _bestCorrect = stats.bestTimeAttackCorrect;
+    _previousBest = stats.bestTimeAttackCorrect;
+
     // Generate large batch of questions for rapid play
-    _questions = await wordRepository.generateClassicQuestions(count: 60);
+    _questions = await wordRepository.generateClassicQuestions(count: 150);
 
     _startTimer();
     notifyListeners();
@@ -97,7 +116,9 @@ class TimeAttackViewModel extends ChangeNotifier {
   }
 
   void answer(int selectedIndex) {
-    if (!_isPlaying || _isGameOver || currentQuestion == null) return;
+    if (!_isPlaying || _isGameOver || currentQuestion == null || _feedbackOptionIndex != null) {
+      return;
+    }
 
     final isCorrect = selectedIndex == currentQuestion!.correctOptionIndex;
     _feedbackOptionIndex = selectedIndex;
@@ -155,6 +176,7 @@ class TimeAttackViewModel extends ChangeNotifier {
     );
 
     await statsRepository.recordQuizResult(_lastResult!);
+    _bestCorrect = max(_bestCorrect, _correctCount);
     notifyListeners();
   }
 

@@ -11,6 +11,7 @@ import 'package:yazimi_karistirilan_kelimeler/data/repositories/stats_repository
 import 'package:yazimi_karistirilan_kelimeler/data/repositories/word_repository.dart';
 import 'package:yazimi_karistirilan_kelimeler/viewmodels/learn_viewmodel.dart';
 import 'package:yazimi_karistirilan_kelimeler/viewmodels/practice_session_viewmodel.dart';
+import 'package:yazimi_karistirilan_kelimeler/viewmodels/time_attack_viewmodel.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -161,6 +162,34 @@ void main() {
       );
       await play(review, wrong: 0);
       expect((await stats.getStats()).mistakeCounts, isEmpty);
+    });
+
+    test('findWrong builds 4 distinct options with 1 misspelled target', () async {
+      final builder = PracticeBuilder(words: words, stats: stats, curriculum: curriculum);
+      final qs = await builder.findWrong();
+      expect(qs.length, PracticeBuilder.sessionLength);
+      for (final q in qs) {
+        expect(q.kind, QuestionKind.findWrong);
+        expect(q.options.length, 4);
+        expect(q.options.map((o) => o.toLowerCase()).toSet().length, 4);
+        expect(q.word, isNotNull);
+        expect(q.options[q.correctIndex], q.word!.primaryWrong);
+      }
+    });
+
+    test('TimeAttackViewModel tracks bestTimeAttackCorrect and ignores double-taps', () async {
+      final vm = TimeAttackViewModel(wordRepository: words, statsRepository: stats);
+      await vm.startGame();
+      final q0 = vm.currentQuestion!;
+      vm.answer(q0.correctOptionIndex);
+      vm.answer(q0.correctOptionIndex); // double-tap during 250ms feedback window
+      expect(vm.correctCount, 1);
+      expect(vm.isNewRecord, isTrue);
+      await vm.finishGame();
+      await vm.loadBest();
+      expect(vm.bestCorrect, 1);
+      expect((await stats.getStats()).bestTimeAttackCorrect, 1);
+      vm.dispose();
     });
   });
 

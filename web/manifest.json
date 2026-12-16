@@ -1,6 +1,6 @@
 {
-    "name": "Yazım Ustası",
-    "short_name": "Yazım Ustası",
+    "name": "Doğru Yazım",
+    "short_name": "Doğru Yazım",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FAF8F3",

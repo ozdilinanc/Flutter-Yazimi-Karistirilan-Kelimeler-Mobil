@@ -31,13 +31,13 @@ Her cevaptan sonra yalnızca doğru yazılışı görmekle kalmazsın; kelimenin
 Yanlış yaptığın kelimeler otomatik olarak "Hata listem" bölümünde birikir. O kelimeleri tekrar edip doğru bildiğinde listeden çıkar; zayıf noktaların kendiliğinden güçlenir.
 
 • HIZLI PRATİKLER VE 60 SANİYE MODU
-Vaktin az mı? Günlük tekrar, "Hangisi doğru?", "Doğru mu, yanlış mı?" ve zamana karşı 60 saniyelik hız turuyla reflekslerini test et.
+Vaktin az mı? Günlük tekrar, "Hangisi doğru?", "Doğru mu, yanlış mı?", "Yanlışı bul" ve zamana karşı 60 saniyelik hız turuyla reflekslerini test et.
 
 • ARKADAŞLARINLA YARIŞ (EN FAZLA 8 KİŞİ)
 Tek dokunuşla oda kur, 6 karakterlik kodu arkadaşlarına gönder ve aynı anda başla. Herkes aynı 10 soruyu çözer; sonunda sıralamayı ve kimin hangi soruda ne cevap verdiğini birlikte görürsünüz.
 
-• 1000+ KELİMELİK CEP SÖZLÜĞÜ, 22 KURAL VE WİDGET
-1000'den fazla yazımı karıştırılan kelimenin doğru/yanlış hali, anlamı ve örnek cümlesi her an elinin altında. Ayrıca "Günün kelimesi" ana ekran widget'ı ile uygulamayı açmadan bile her gün yeni bir doğru yazılış görürsün.
+• 1500+ KELİMELİK CEP SÖZLÜĞÜ, 22 KURAL VE WİDGET
+1500'den fazla yazımı karıştırılan kelimenin doğru/yanlış hali, anlamı ve örnek cümlesi her an elinin altında. Ayrıca "Günün kelimesi" ana ekran widget'ı ile uygulamayı açmadan bile her gün yeni bir doğru yazılış görürsün.
 
 • REKLAMSIZ, HESAPSIZ, ÇEVRİMDIŞI
 Üyelik yok, dikkat dağıtan reklamlar yok. Açık, koyu ve sarı tema seçenekleriyle tamamen okumaya ve öğrenmeye odaklı. Derslerin, sözlük ve ilerlemen telefonunda saklanır ve internet olmadan çalışır (yalnızca Arkadaşla yarış internet kullanır).

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../core/services/app_update_service.dart';
 import '../core/theme/palette.dart';
 import '../viewmodels/learn_viewmodel.dart';
 import '../viewmodels/stats_viewmodel.dart';
@@ -23,6 +24,7 @@ class _MainNavigationScaffoldState extends State<MainNavigationScaffold> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<LearnViewModel>().load();
       context.read<StatsViewModel>().loadStats();
+      AppUpdateService.instance.checkAndPrompt(context);
     });
   }
 

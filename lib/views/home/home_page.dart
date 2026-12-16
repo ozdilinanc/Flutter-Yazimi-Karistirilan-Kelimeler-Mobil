@@ -134,6 +134,13 @@ class _HomePageState extends State<HomePage> {
                   () => builder.quick(QuestionKind.judge), 'Doğru mu, yanlış mı?'),
             ),
             RowTile(
+              leading: const _RowIcon(Icons.find_in_page_outlined, 0),
+              title: 'Yanlışı bul',
+              subtitle: '4 kelimeden yanlış yazılanı seç',
+              onTap: () => _run(
+                  SessionKind.quickFindWrong, builder.findWrong, 'Yanlışı bul'),
+            ),
+            RowTile(
               leading: const _RowIcon(Icons.people_alt_outlined, 2),
               title: 'Arkadaşla yarış',
               subtitle: 'Aynı 10 soru, kim daha çok bilecek?',

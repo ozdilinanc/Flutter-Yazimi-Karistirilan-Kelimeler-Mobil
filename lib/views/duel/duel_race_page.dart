@@ -54,6 +54,7 @@ class _DuelRacePageState extends State<DuelRacePage> with SingleTickerProviderSt
   int _lastMine = 0;
   int? _lastTheirs;
   bool _leaving = false;
+  bool _advancing = false;
 
   DuelPlayer? get _ghost {
     final g = widget.ghost;
@@ -125,14 +126,20 @@ class _DuelRacePageState extends State<DuelRacePage> with SingleTickerProviderSt
 
   Future<void> _next() async {
     _advance?.cancel();
-    if (!_vm.answered || _leaving) return;
-    await _vm.next();
-    if (!mounted || _vm.outcome != null) {
-      if (mounted) setState(() {});
-      return;
+    if (!_vm.answered || _leaving || _advancing) return;
+    _advancing = true;
+    try {
+      if (!_vm.isLast) _clock.value = 0;
+      await _vm.next();
+      if (!mounted || _vm.outcome != null) {
+        if (mounted) setState(() {});
+        return;
+      }
+      setState(() {});
+      _startQuestion();
+    } finally {
+      _advancing = false;
     }
-    setState(() {});
-    _startQuestion();
   }
 
   Future<void> _confirmLeave() async {
@@ -260,7 +267,30 @@ class _DuelRacePageState extends State<DuelRacePage> with SingleTickerProviderSt
         ),
         Expanded(
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
+            duration: const Duration(milliseconds: 180),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeIn,
+            layoutBuilder: (currentChild, previousChildren) => Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                ...previousChildren,
+                if (currentChild != null) currentChild,
+              ],
+            ),
+            transitionBuilder: (child, animation) {
+              final incoming = child.key == ValueKey(i);
+              final slide = Tween<Offset>(
+                begin: incoming ? const Offset(0.05, 0) : const Offset(-0.04, 0),
+                end: Offset.zero,
+              ).animate(animation);
+              return IgnorePointer(
+                ignoring: !incoming,
+                child: FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(position: slide, child: child),
+                ),
+              );
+            },
             child: SingleChildScrollView(
               key: ValueKey(i),
               padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
@@ -270,14 +300,26 @@ class _DuelRacePageState extends State<DuelRacePage> with SingleTickerProviderSt
                   QuestionView(question: q, selected: _vm.selected, onAnswer: _answer),
                   if (_vm.answered) ...[
                     const SizedBox(height: 20),
-                    _Reveal(
-                      mine: _lastMine,
-                      timedOut: _answers.last.isTimeout,
-                      ghostName: ghost?.name,
-                      ghostPoints: _lastTheirs,
-                      ghostTimedOut: ghost != null && ghost.answers[i].isTimeout,
-                      onSkip: _next,
-                      last: _vm.isLast,
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: 1),
+                      duration: const Duration(milliseconds: 180),
+                      curve: Curves.easeOutCubic,
+                      builder: (context, t, child) => Opacity(
+                        opacity: t,
+                        child: Transform.translate(
+                          offset: Offset(0, 8 * (1 - t)),
+                          child: child,
+                        ),
+                      ),
+                      child: _Reveal(
+                        mine: _lastMine,
+                        timedOut: _answers.last.isTimeout,
+                        ghostName: ghost?.name,
+                        ghostPoints: _lastTheirs,
+                        ghostTimedOut: ghost != null && ghost.answers[i].isTimeout,
+                        onSkip: _next,
+                        last: _vm.isLast,
+                      ),
                     ),
                   ],
                 ],

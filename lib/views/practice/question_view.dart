@@ -29,22 +29,29 @@ class QuestionView extends StatelessWidget {
       children: [
         Eyebrow(q.prompt),
         const SizedBox(height: 20),
-        if (q.kind == QuestionKind.choice) ..._choiceOptions(context) else ..._judgeBody(context),
+        if (q.kind == QuestionKind.choice || q.kind == QuestionKind.findWrong)
+          ..._choiceOptions(context)
+        else
+          ..._judgeBody(context),
       ],
     );
   }
 
-  List<Widget> _choiceOptions(BuildContext context) => [
-        for (var i = 0; i < q.options.length; i++) ...[
-          if (i > 0) const SizedBox(height: 12),
-          OptionCard(
-            text: q.options[i],
-            serifSize: 28,
-            state: stateFor(i),
-            onTap: () => onAnswer(i),
-          ),
-        ],
-      ];
+  List<Widget> _choiceOptions(BuildContext context) {
+    final compact = q.options.length > 2;
+    return [
+      for (var i = 0; i < q.options.length; i++) ...[
+        if (i > 0) SizedBox(height: compact ? 10 : 12),
+        OptionCard(
+          text: q.options[i],
+          serifSize: compact ? 22 : 28,
+          compact: compact,
+          state: stateFor(i),
+          onTap: () => onAnswer(i),
+        ),
+      ],
+    ];
+  }
 
   List<Widget> _judgeBody(BuildContext context) {
     final p = Palette.of(context);
@@ -107,6 +114,7 @@ class OptionCard extends StatelessWidget {
 
   /// When set, the label is shown in the serif at this size (a spelling).
   final double? serifSize;
+  final bool compact;
 
   const OptionCard({
     super.key,
@@ -114,6 +122,7 @@ class OptionCard extends StatelessWidget {
     required this.state,
     required this.onTap,
     this.serifSize,
+    this.compact = false,
   });
 
   @override
@@ -158,7 +167,7 @@ class OptionCard extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: 20,
-              vertical: serifSize != null ? 22 : 18,
+              vertical: serifSize != null ? (compact ? 15 : 22) : 18,
             ),
             child: Row(
               mainAxisAlignment: serifSize != null

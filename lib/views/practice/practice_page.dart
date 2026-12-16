@@ -274,6 +274,10 @@ class _FeedbackPanel extends StatelessWidget {
 
     if (w != null) {
       children.addAll([
+        if (q.kind == QuestionKind.findWrong) ...[
+          const Eyebrow('Doğru yazılışı'),
+          const SizedBox(height: 4),
+        ],
         Text(w.correct, style: AppType.serif(size: 24, color: p.ink)),
         if (w.meaning.isNotEmpty) ...[
           const SizedBox(height: 4),

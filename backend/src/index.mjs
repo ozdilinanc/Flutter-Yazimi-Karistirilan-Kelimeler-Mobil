@@ -1,4 +1,4 @@
-// Friend quiz API for Yazım Ustası (Cloudflare Worker + D1).
+// Friend quiz API for Doğru Yazım (Cloudflare Worker + D1).
 //
 //   GET  /health
 //   PUT  /v1/rooms/:code            create a room (idempotent, says if new); X-Player becomes host

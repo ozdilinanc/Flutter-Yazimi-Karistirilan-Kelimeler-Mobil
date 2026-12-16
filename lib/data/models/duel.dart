@@ -137,6 +137,38 @@ class DuelCode {
     return s;
   }
 
+  /// Extracts a 6-character room code from either a bare code or an invite
+  /// message (e.g. from WhatsApp), avoiding false positives on ordinary
+  /// 6-letter Turkish words like "herkes" or "burada".
+  static String? extract(String input) {
+    final direct = normalize(input);
+    if (direct != null) return direct;
+
+    // 1. Explicit "kod" / "oda kodu" label anywhere in the text.
+    final labeled = RegExp(
+      r'(?:oda\s+)?kod(?:u|um)?\s*[:=\-]?\s*([A-Za-z0-9]{6})(?![A-Za-z0-9ğüşöçıİĞÜŞÖÇ])',
+      caseSensitive: false,
+    );
+    for (final m in labeled.allMatches(input)) {
+      final candidate = normalize(m.group(1)!);
+      if (candidate != null) return candidate;
+    }
+
+    // 2. Standalone 6-char ASCII tokens: prefer tokens with digits, then ALL-CAPS.
+    final tokenRe = RegExp(
+      r'(?<![A-Za-z0-9ğüşöçıİĞÜŞÖÇ])[A-Za-z0-9]{6}(?![A-Za-z0-9ğüşöçıİĞÜŞÖÇ])',
+    );
+    String? allCapsCandidate;
+    for (final m in tokenRe.allMatches(input)) {
+      final raw = m.group(0)!;
+      final candidate = normalize(raw);
+      if (candidate == null) continue;
+      if (RegExp(r'[2-9]').hasMatch(candidate)) return candidate;
+      if (raw == raw.toUpperCase()) allCapsCandidate ??= candidate;
+    }
+    return allCapsCandidate;
+  }
+
   static int seedOf(String code) {
     var n = 0;
     for (final c in code.split('')) {
@@ -172,6 +204,109 @@ class DuelLobby {
       isHost: json['host'] == true,
       startIn: startIn == null ? null : Duration(milliseconds: startIn),
       next: json['next'] as String?,
+    );
+  }
+}
+
+/// Cumulative stats for one player across a multi-round rematch series.
+class DuelSeriesEntry {
+  final String name;
+  final bool isMe;
+  final int wins;
+  final int totalPoints;
+  final int totalCorrect;
+  final int totalQuestions;
+
+  const DuelSeriesEntry({
+    required this.name,
+    required this.isMe,
+    required this.wins,
+    required this.totalPoints,
+    required this.totalCorrect,
+    required this.totalQuestions,
+  });
+}
+
+/// Client-side tracker for consecutive rematch rounds in a friend quiz.
+class DuelSeries {
+  final int roundsPlayed;
+  final List<DuelSeriesEntry> standings;
+
+  const DuelSeries({
+    required this.roundsPlayed,
+    required this.standings,
+  });
+
+  const DuelSeries.empty()
+      : roundsPlayed = 0,
+        standings = const [];
+
+  int get nextRoundNumber => roundsPlayed + 1;
+  bool get hasRounds => roundsPlayed > 0;
+  bool get isHeadToHead => standings.length == 2;
+  DuelSeriesEntry? get me {
+    for (final e in standings) {
+      if (e.isMe) return e;
+    }
+    return null;
+  }
+
+  DuelSeriesEntry? get topRival {
+    for (final e in standings) {
+      if (!e.isMe) return e;
+    }
+    return null;
+  }
+
+  /// Records a completed round. A player wins the round if they lead the
+  /// runner-up by at least 25 points (matching [DuelPlayerCompare.against]).
+  DuelSeries recordRound(DuelPlayer me, List<DuelPlayer> others) {
+    if (others.isEmpty) return this;
+
+    final all = <(DuelPlayer, bool)>[
+      (me, true),
+      for (final o in others) (o, false),
+    ]..sort((a, b) {
+        final byScore = b.$1.points.compareTo(a.$1.points);
+        return byScore != 0 ? byScore : a.$1.time.compareTo(b.$1.time);
+      });
+
+    final hasClearWinner =
+        all.length >= 2 && (all[0].$1.points - all[1].$1.points) >= 25;
+    final winnerKey = hasClearWinner
+        ? (all[0].$2 ? '__me__' : all[0].$1.name.toLowerCase())
+        : null;
+
+    final byKey = <String, DuelSeriesEntry>{
+      for (final e in standings) (e.isMe ? '__me__' : e.name.toLowerCase()): e,
+    };
+
+    for (final (player, isMe) in all) {
+      final key = isMe ? '__me__' : player.name.toLowerCase();
+      final prev = byKey[key];
+      final wonRound = winnerKey == key ? 1 : 0;
+      byKey[key] = DuelSeriesEntry(
+        name: player.name,
+        isMe: isMe,
+        wins: (prev?.wins ?? 0) + wonRound,
+        totalPoints: (prev?.totalPoints ?? 0) + player.points,
+        totalCorrect: (prev?.totalCorrect ?? 0) + player.correct,
+        totalQuestions: (prev?.totalQuestions ?? 0) + player.total,
+      );
+    }
+
+    final sorted = byKey.values.toList()
+      ..sort((a, b) {
+        final byWins = b.wins.compareTo(a.wins);
+        if (byWins != 0) return byWins;
+        final byPoints = b.totalPoints.compareTo(a.totalPoints);
+        if (byPoints != 0) return byPoints;
+        return a.isMe == b.isMe ? 0 : (a.isMe ? -1 : 1);
+      });
+
+    return DuelSeries(
+      roundsPlayed: roundsPlayed + 1,
+      standings: sorted,
     );
   }
 }

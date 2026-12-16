@@ -9,6 +9,8 @@ import '../components/ui.dart';
 class SessionResultView extends StatelessWidget {
   final SessionOutcome outcome;
   final String? title;
+  final String? highlight;
+  final bool showRetry;
   final VoidCallback onDone;
   final VoidCallback onRetry;
 
@@ -18,6 +20,8 @@ class SessionResultView extends StatelessWidget {
     required this.onDone,
     required this.onRetry,
     this.title,
+    this.highlight,
+    this.showRetry = false,
   });
 
   @override
@@ -77,6 +81,17 @@ class SessionResultView extends StatelessWidget {
               Center(child: Text(headline, style: t.titleLarge)),
               const SizedBox(height: 6),
               Text(body, style: t.bodyMedium, textAlign: TextAlign.center),
+              if (highlight != null) ...[
+                const SizedBox(height: 12),
+                Center(
+                  child: Text(
+                    highlight!,
+                    style: t.titleMedium!.copyWith(
+                      color: highlight!.startsWith('Yeni rekor') ? p.green : p.inkMuted,
+                    ),
+                  ),
+                ),
+              ],
               if (o.missedWords.isNotEmpty) ...[
                 const SizedBox(height: 36),
                 const Eyebrow('Gözden geçir'),
@@ -143,12 +158,15 @@ class SessionResultView extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          child: isLesson && !o.passed
+          child: (isLesson && !o.passed) || showRetry
               ? Column(
                   children: [
                     FilledButton(onPressed: onRetry, child: const Text('Tekrar dene')),
                     const SizedBox(height: 8),
-                    TextButton(onPressed: onDone, child: const Text('Sonra')),
+                    TextButton(
+                      onPressed: onDone,
+                      child: Text(isLesson ? 'Sonra' : 'Bitti'),
+                    ),
                   ],
                 )
               : FilledButton(

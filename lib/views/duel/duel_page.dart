@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../core/utils/name_filter.dart';
 import '../../core/theme/palette.dart';
@@ -28,6 +29,7 @@ class DuelPage extends StatefulWidget {
 class _DuelPageState extends State<DuelPage> {
   final _name = TextEditingController();
   String? _rematchFrom;
+  DuelSeries _series = const DuelSeries.empty();
 
   @override
   void initState() {
@@ -70,6 +72,7 @@ class _DuelPageState extends State<DuelPage> {
   /// room there, join that one instead of making a second.
   Future<void> _create({String? rematchOf}) async {
     if (_needName() || _busy) return;
+    if (rematchOf == null) _series = const DuelSeries.empty();
     final repo = context.read<DuelRepository>();
     setState(() => _busy = true);
     String? code;
@@ -102,6 +105,7 @@ class _DuelPageState extends State<DuelPage> {
 
   Future<void> _join() async {
     if (_needName() || _busy) return;
+    _series = const DuelSeries.empty();
     final repo = context.read<DuelRepository>();
     final code = await showDialog<String>(
       context: context,
@@ -129,7 +133,12 @@ class _DuelPageState extends State<DuelPage> {
     if (!mounted) return;
     final started = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) => DuelLobbyPage(code: code, name: name, repository: repo),
+        builder: (_) => DuelLobbyPage(
+          code: code,
+          name: name,
+          repository: repo,
+          series: _series.hasRounds ? _series : null,
+        ),
       ),
     );
     if (started == true && mounted) await _play(code, name);
@@ -170,6 +179,8 @@ class _DuelPageState extends State<DuelPage> {
             name: name,
             run: run,
             repository: repo,
+            series: _series.hasRounds ? _series : null,
+            onRecordRound: (me, rivals) => _series = _series.recordRound(me, rivals),
             onRematch: () {
               _rematchFrom = code;
               done();
@@ -258,6 +269,25 @@ class _JoinDialog extends StatefulWidget {
 class _JoinDialogState extends State<_JoinDialog> {
   final _controller = TextEditingController();
   String? _error;
+  String? _clipboardCode;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkClipboard();
+  }
+
+  Future<void> _checkClipboard() async {
+    try {
+      final data = await Clipboard.getData(Clipboard.kTextPlain);
+      final text = data?.text;
+      if (text == null || !mounted) return;
+      final code = DuelCode.extract(text);
+      if (code != null) setState(() => _clipboardCode = code);
+    } on Exception {
+      // Clipboard may be unavailable on some platforms/tests; ignore.
+    }
+  }
 
   @override
   void dispose() {
@@ -265,8 +295,23 @@ class _JoinDialogState extends State<_JoinDialog> {
     super.dispose();
   }
 
+  void _onChanged(String value) {
+    if (value.length > DuelCode.length) {
+      final extracted = DuelCode.extract(value);
+      if (extracted != null) {
+        _controller.value = TextEditingValue(
+          text: extracted,
+          selection: TextSelection.collapsed(offset: extracted.length),
+        );
+        if (_error != null) setState(() => _error = null);
+        return;
+      }
+    }
+    if (_error != null) setState(() => _error = null);
+  }
+
   void _submit() {
-    final code = DuelCode.normalize(_controller.text);
+    final code = DuelCode.extract(_controller.text);
     if (code == null) {
       setState(() => _error = 'Kod 6 harf ya da rakamdan oluşur.');
       return;
@@ -278,13 +323,34 @@ class _JoinDialogState extends State<_JoinDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text('Kodla katıl'),
-      content: TextField(
-        controller: _controller,
-        autofocus: true,
-        maxLength: DuelCode.length,
-        textCapitalization: TextCapitalization.characters,
-        decoration: InputDecoration(hintText: 'Örn. K7MQ2X', errorText: _error, counterText: ''),
-        onSubmitted: (_) => _submit(),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _controller,
+            autofocus: true,
+            textCapitalization: TextCapitalization.characters,
+            decoration: InputDecoration(hintText: 'Örn. K7MQ2X', errorText: _error),
+            onChanged: _onChanged,
+            onSubmitted: (_) => _submit(),
+          ),
+          if (_clipboardCode != null) ...[
+            const SizedBox(height: 12),
+            ActionChip(
+              avatar: const Icon(Icons.content_paste_rounded, size: 16),
+              label: Text('Panodan yapıştır: $_clipboardCode'),
+              onPressed: () {
+                final code = _clipboardCode!;
+                _controller.value = TextEditingValue(
+                  text: code,
+                  selection: TextSelection.collapsed(offset: code.length),
+                );
+                setState(() => _error = null);
+              },
+            ),
+          ],
+        ],
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('Vazgeç')),
